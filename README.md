@@ -28,3 +28,9 @@ Después abre la dirección local que indique la terminal (normalmente `http://1
 - 🌐 [proyectos-web](https://github.com/WilmerPrada/proyectos-web) — sitios completos con HTML, CSS y JavaScript
 - 📅 [proyectos-web-diarios](https://github.com/WilmerPrada/proyectos-web-diarios) — histórico de proyectos diarios
 - 👤 [Perfil de GitHub](https://github.com/WilmerPrada)
+
+---
+
+## © Derechos de autor
+
+© 2026 Wilmer Prada. Todos los derechos reservados.
