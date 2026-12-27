@@ -1,8 +1,8 @@
 # 🐍 Proyectos Python — Wilmer Prada
 
-**Desarrollador web · WordPress · Frontend y full stack · Madrid, España**
+**Desarrollador Python · Backend y full stack · Madrid, España**
 
-Proyectos web completos y profesionales construidos con **Python** (Flask y FastAPI), cada uno con su carpeta, varias páginas enlazadas entre sí, diseño responsive cuidado y funcionalidades reales: formularios que procesan datos, filtros, calculadoras y páginas de error propias. Todo el contenido es ficticio y original; el impacto visual se logra solo con CSS, sin imágenes externas.
+Mi repositorio principal. Aplicaciones y plataformas completas y profesionales construidas con **Python**: Flask y FastAPI, APIs, SQLite y bases de datos, lógica de servidor y automatización. Cada proyecto tiene su carpeta, varias páginas enlazadas entre sí, diseño responsive con Bootstrap y funcionalidades reales: formularios que procesan datos, filtros, calculadoras, gestión de registros y páginas de error propias. Todo el contenido es ficticio y original.
 
 ## 📂 Proyectos
 
