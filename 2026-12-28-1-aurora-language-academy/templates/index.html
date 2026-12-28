@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Aurora Language Academy — Speak with confidence{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="eyebrow" data-en="Small groups · Real conversation" data-es="Grupos pequeños · Conversación real">Small groups · Real conversation</p>
+        <h1 class="display-4 fw-bold" data-en="A new language, spoken from your very first class."
+            data-es="Un idioma nuevo, hablado desde tu primera clase.">A new language, spoken from your very first class.</h1>
+        <p class="lead" data-en="English, Spanish, French, German and Italian taught through stories, games and guided conversation — never through endless grammar tables alone."
+           data-es="Inglés, español, francés, alemán e italiano enseñados con historias, juegos y conversación guiada, nunca solo con tablas de gramática.">English, Spanish, French, German and Italian taught through stories, games and guided conversation — never through endless grammar tables alone.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-coral" href="{{ url_for('courses') }}" data-en="Explore courses" data-es="Explorar cursos">Explore courses</a>
+          <a class="btn btn-outline-light btn-outline-light-pill" href="{{ url_for('about') }}" data-en="Meet the teachers" data-es="Conoce a los profesores">Meet the teachers</a>
+        </div>
+      </div>
+      <div class="col-lg-5" aria-hidden="true">
+        <div class="speech"><span class="word">Hello!</span><br>
+          <span data-en="“I finally ordered coffee in English without pointing.”" data-es="«Por fin pedí un café en inglés sin señalar.»">“I finally ordered coffee in English without pointing.”</span></div>
+        <div class="speech"><span class="word">Bonjour!</span><br>
+          <span data-en="“Pronunciation practice changed everything for me.”" data-es="«Practicar la pronunciación lo cambió todo para mí.»">“Pronunciation practice changed everything for me.”</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><p class="stat-num mb-0" data-count="2400">0</p>
+        <p class="text-muted" data-en="happy students" data-es="estudiantes felices">happy students</p></div>
+      <div class="col-6 col-md-3"><p class="stat-num mb-0" data-count="5">0</p>
+        <p class="text-muted" data-en="languages" data-es="idiomas">languages</p></div>
+      <div class="col-6 col-md-3"><p class="stat-num mb-0" data-count="18">0</p>
+        <p class="text-muted" data-en="native-level teachers" data-es="profesores de nivel nativo">native-level teachers</p></div>
+      <div class="col-6 col-md-3"><p class="stat-num mb-0"><span data-count="96">0</span>%</p>
+        <p class="text-muted" data-en="would recommend us" data-es="nos recomendaría">would recommend us</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--coral)" data-en="Featured this term" data-es="Destacados este trimestre">Featured this term</p>
+    <h2 class="mb-4" data-en="Courses students love" data-es="Cursos que encantan">Courses students love</h2>
+    <div class="row g-4">
+      {% for course in featured %}
+      <div class="col-md-6 col-lg-4 course-col">{% include "_card.html" %}</div>
+      {% endfor %}
+    </div>
+    <p class="text-center mt-4"><a class="btn btn-coral" href="{{ url_for('courses') }}"
+      data-en="See all courses" data-es="Ver todos los cursos">See all courses</a></p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4" data-en="How learning works at Aurora" data-es="Así se aprende en Aurora">How learning works at Aurora</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="d-flex gap-3"><span class="step-num">1</span><div>
+        <h3 class="h5" data-en="Find your level" data-es="Encuentra tu nivel">Find your level</h3>
+        <p class="text-muted" data-en="A friendly 15-minute chat places you in the right group, no exam stress."
+           data-es="Una charla amistosa de 15 minutos te ubica en el grupo adecuado, sin estrés de examen.">A friendly 15-minute chat places you in the right group, no exam stress.</p></div></div></div>
+      <div class="col-md-4"><div class="d-flex gap-3"><span class="step-num">2</span><div>
+        <h3 class="h5" data-en="Speak every class" data-es="Habla en cada clase">Speak every class</h3>
+        <p class="text-muted" data-en="At least half of every session is guided speaking in pairs and small groups."
+           data-es="Al menos la mitad de cada sesión es práctica oral guiada en parejas y grupos pequeños.">At least half of every session is guided speaking in pairs and small groups.</p></div></div></div>
+      <div class="col-md-4"><div class="d-flex gap-3"><span class="step-num">3</span><div>
+        <h3 class="h5" data-en="Track your progress" data-es="Sigue tu progreso">Track your progress</h3>
+        <p class="text-muted" data-en="Monthly feedback shows exactly what you can do now — and what comes next."
+           data-es="La evaluación mensual muestra exactamente qué sabes hacer ahora y qué sigue.">Monthly feedback shows exactly what you can do now — and what comes next.</p></div></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

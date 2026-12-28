@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Contact — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <p class="eyebrow" data-en="Contact" data-es="Contacto">Contact</p>
+    <h1 class="display-5 fw-bold" data-en="Questions? Talk to us — in any language."
+        data-es="¿Preguntas? Habla con nosotros, en cualquier idioma.">Questions? Talk to us — in any language.</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h2 data-en="Visit the academy" data-es="Visita la academia">Visit the academy</h2>
+        <ul class="list-unstyled fs-5">
+          <li>📍 <span data-en="12 Sunrise Street (fictional address)" data-es="Calle Amanecer 12 (dirección ficticia)">12 Sunrise Street (fictional address)</span></li>
+          <li>🕘 <span data-en="Monday to Saturday · 9:00-21:00" data-es="Lunes a sábado · 9:00-21:00">Monday to Saturday · 9:00-21:00</span></li>
+          <li>💬 <span data-en="Free level chat every Friday afternoon" data-es="Charla gratuita de nivel cada viernes por la tarde">Free level chat every Friday afternoon</span></li>
+        </ul>
+        <p class="text-muted" data-en="This is a fictional practice website, so the form below does not send real email."
+           data-es="Este es un sitio ficticio de práctica, así que el formulario no envía correos reales.">This is a fictional practice website, so the form below does not send real email.</p>
+      </div>
+      <div class="col-lg-7">
+        {% if sent %}
+        <div class="alert alert-success" role="status"
+             data-en="Thanks! Your message was received (demo)."
+             data-es="¡Gracias! Tu mensaje fue recibido (demostración).">Thanks! Your message was received (demo).</div>
+        {% endif %}
+        {% if error %}
+        <div class="alert alert-danger" role="alert"
+             data-en="Please complete your name, a valid email and a message."
+             data-es="Completa tu nombre, un correo válido y un mensaje.">Please complete your name, a valid email and a message.</div>
+        {% endif %}
+        <form class="form-card p-4" method="post" action="{{ url_for('contact') }}">
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="name" data-en="Full name" data-es="Nombre completo">Full name</label>
+            <input class="form-control" id="name" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+            <input class="form-control" id="email" name="email" type="email" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-bold" for="message" data-en="Message" data-es="Mensaje">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="4" required
+                      data-en-ph="Which language would you like to learn?"
+                      data-es-ph="¿Qué idioma te gustaría aprender?"
+                      placeholder="Which language would you like to learn?"></textarea>
+          </div>
+          <button class="btn btn-coral w-100" type="submit" data-en="Send message" data-es="Enviar mensaje">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

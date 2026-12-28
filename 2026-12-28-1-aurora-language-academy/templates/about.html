@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}About us — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <p class="eyebrow" data-en="About us" data-es="Nosotros">About us</p>
+    <h1 class="display-5 fw-bold" data-en="An academy built around one idea: people learn by talking."
+        data-es="Una academia construida sobre una idea: se aprende hablando.">An academy built around one idea: people learn by talking.</h1>
+    <p class="lead" data-en="Aurora is a fictional academy, but its method is real: small groups, warm teachers and conversation from day one."
+       data-es="Aurora es una academia ficticia, pero su método es real: grupos pequeños, profesores cercanos y conversación desde el primer día.">Aurora is a fictional academy, but its method is real: small groups, warm teachers and conversation from day one.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4"><div class="form-card p-4 h-100"><p class="fs-1" aria-hidden="true">🗣️</p>
+        <h2 class="h5" data-en="Conversation first" data-es="Conversación primero">Conversation first</h2>
+        <p class="text-muted" data-en="Grammar serves speaking, never the other way around."
+           data-es="La gramática sirve para hablar, nunca al revés.">Grammar serves speaking, never the other way around.</p></div></div>
+      <div class="col-md-4"><div class="form-card p-4 h-100"><p class="fs-1" aria-hidden="true">🤝</p>
+        <h2 class="h5" data-en="Small and friendly" data-es="Pequeña y cercana">Small and friendly</h2>
+        <p class="text-muted" data-en="Eight students at most, so everyone speaks in every class."
+           data-es="Ocho estudiantes como máximo, para que todos hablen en cada clase.">Eight students at most, so everyone speaks in every class.</p></div></div>
+      <div class="col-md-4"><div class="form-card p-4 h-100"><p class="fs-1" aria-hidden="true">🌍</p>
+        <h2 class="h5" data-en="Culture included" data-es="Cultura incluida">Culture included</h2>
+        <p class="text-muted" data-en="Films, music and food nights make the language part of your life."
+           data-es="Cine, música y noches de comida hacen que el idioma sea parte de tu vida.">Films, music and food nights make the language part of your life.</p></div></div>
+    </div>
+
+    <h2 class="mb-4" data-en="Meet your teachers" data-es="Conoce a tus profesores">Meet your teachers</h2>
+    <div class="row g-4">
+      {% for teacher in teachers %}
+      <div class="col-md-6 col-lg-3">
+        <article class="form-card p-4 h-100">
+          <div class="avatar mb-3" aria-hidden="true">{{ teacher.initials }}</div>
+          <h3 class="h5">{{ teacher.name }}</h3>
+          <p class="fw-bold" style="color:var(--coral)" data-en="{{ teacher.role_en }}" data-es="{{ teacher.role_es }}">{{ teacher.role_en }}</p>
+          <p class="text-muted" data-en="{{ teacher.bio_en }}" data-es="{{ teacher.bio_es }}">{{ teacher.bio_en }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+
+    <p class="text-center mt-5"><a class="btn btn-coral" href="{{ url_for('enroll') }}"
+      data-en="Start learning today" data-es="Empieza a aprender hoy">Start learning today</a></p>
+  </div>
+</section>
+{% endblock %}

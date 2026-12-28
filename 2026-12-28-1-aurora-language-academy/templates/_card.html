@@ -1,0 +1,19 @@
+<article class="course-card" data-language="{{ course.language }}">
+  <div class="course-top accent-{{ course.accent }}" aria-hidden="true">{{ course.icon }}</div>
+  <div class="p-4 d-flex flex-column h-100">
+    <p class="eyebrow" style="color:var(--coral)" data-en="{{ course.language_en }}" data-es="{{ course.language_es }}">{{ course.language_en }}</p>
+    <h3 class="h5"><a class="text-decoration-none" style="color:var(--ink)" href="{{ url_for('course_detail', slug=course.slug) }}"
+        data-en="{{ course.title_en }}" data-es="{{ course.title_es }}">{{ course.title_en }}</a></h3>
+    <p class="text-muted" data-en="{{ course.summary_en }}" data-es="{{ course.summary_es }}">{{ course.summary_en }}</p>
+    <ul class="list-unstyled small text-muted mb-3">
+      <li>🎯 <span data-en="{{ course.level_en }}" data-es="{{ course.level_es }}">{{ course.level_en }}</span></li>
+      <li>🗓️ <span data-en="{{ course.schedule_en }}" data-es="{{ course.schedule_es }}">{{ course.schedule_en }}</span></li>
+      <li>⏳ {{ course.weeks }} <span data-en="weeks" data-es="semanas">weeks</span></li>
+    </ul>
+    <div class="mt-auto d-flex align-items-center justify-content-between">
+      <span class="price">{{ course.price }} €</span>
+      <a class="btn btn-coral btn-sm" href="{{ url_for('course_detail', slug=course.slug) }}"
+         data-en="See course" data-es="Ver curso">See course</a>
+    </div>
+  </div>
+</article>

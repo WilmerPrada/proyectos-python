@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Enroll — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <p class="eyebrow" data-en="Enrollment" data-es="Matrícula">Enrollment</p>
+    <h1 class="display-5 fw-bold" data-en="Save your seat in the next group."
+        data-es="Reserva tu plaza en el próximo grupo.">Save your seat in the next group.</h1>
+    <p class="lead" data-en="Demo form: your enrollment is processed by Flask and kept only in memory."
+       data-es="Formulario de demostración: tu matrícula la procesa Flask y se guarda solo en memoria.">Demo form: your enrollment is processed by Flask and kept only in memory.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        {% if confirmation %}
+        <div class="alert alert-success form-card p-4" role="status">
+          <h2 class="h4">🎉 <span data-en="You are in," data-es="Ya estás dentro,">You are in,</span> {{ confirmation.name }}!</h2>
+          <p><span data-en="Course:" data-es="Curso:">Course:</span>
+             <strong data-en="{{ confirmation.course.title_en }}" data-es="{{ confirmation.course.title_es }}">{{ confirmation.course.title_en }}</strong><br>
+             <span data-en="Schedule:" data-es="Horario:">Schedule:</span>
+             <span data-en="{{ confirmation.course.schedule_en }}" data-es="{{ confirmation.course.schedule_es }}">{{ confirmation.course.schedule_en }}</span><br>
+             <span data-en="Enrollment code:" data-es="Código de matrícula:">Enrollment code:</span>
+             <strong>{{ confirmation.code }}</strong></p>
+          <a class="btn btn-coral" href="{{ url_for('courses') }}" data-en="Browse more courses" data-es="Ver más cursos">Browse more courses</a>
+        </div>
+        {% endif %}
+        {% if error %}
+        <div class="alert alert-danger" role="alert"
+             data-en="Please complete your name, a valid email and a course."
+             data-es="Completa tu nombre, un correo válido y un curso.">Please complete your name, a valid email and a course.</div>
+        {% endif %}
+        <form class="form-card p-4" method="post" action="{{ url_for('enroll') }}">
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="name" data-en="Full name" data-es="Nombre completo">Full name</label>
+            <input class="form-control" id="name" name="name" required
+                   data-en-ph="e.g. Alex Rivera" data-es-ph="p. ej. Alex Rivera" placeholder="e.g. Alex Rivera">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+            <input class="form-control" id="email" name="email" type="email" required
+                   data-en-ph="you@example.com" data-es-ph="tu@ejemplo.com" placeholder="you@example.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="course" data-en="Course" data-es="Curso">Course</label>
+            <select class="form-select" id="course" name="course" required>
+              <option value="" data-en="Choose a course…" data-es="Elige un curso…">Choose a course…</option>
+              {% for course in courses %}
+              <option value="{{ course.slug }}" {% if course.slug == selected %}selected{% endif %}
+                      data-en="{{ course.title_en }} — {{ course.price }} €"
+                      data-es="{{ course.title_es }} — {{ course.price }} €">{{ course.title_en }} — {{ course.price }} €</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-bold" for="note" data-en="Anything we should know? (optional)"
+                   data-es="¿Algo que debamos saber? (opcional)">Anything we should know? (optional)</label>
+            <textarea class="form-control" id="note" name="note" rows="3"></textarea>
+          </div>
+          <button class="btn btn-coral w-100" type="submit" data-en="Confirm enrollment" data-es="Confirmar matrícula">Confirm enrollment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

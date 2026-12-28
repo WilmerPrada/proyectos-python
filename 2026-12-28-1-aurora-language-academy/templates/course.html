@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title_en }} — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <p class="eyebrow" data-en="{{ course.language_en }} · {{ course.level_en }}" data-es="{{ course.language_es }} · {{ course.level_es }}">{{ course.language_en }} · {{ course.level_en }}</p>
+    <h1 class="display-5 fw-bold"><span aria-hidden="true">{{ course.icon }}</span>
+      <span data-en="{{ course.title_en }}" data-es="{{ course.title_es }}">{{ course.title_en }}</span></h1>
+    <p class="lead" data-en="{{ course.summary_en }}" data-es="{{ course.summary_es }}">{{ course.summary_en }}</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h2 data-en="What you will do" data-es="Qué harás">What you will do</h2>
+        <ul class="fs-5">
+          <li data-en="Speak in every session with guided pair and group activities."
+              data-es="Hablar en cada sesión con actividades guiadas en parejas y grupos.">Speak in every session with guided pair and group activities.</li>
+          <li data-en="Learn vocabulary in context, through stories and real situations."
+              data-es="Aprender vocabulario en contexto, con historias y situaciones reales.">Learn vocabulary in context, through stories and real situations.</li>
+          <li data-en="Get personal feedback on pronunciation and fluency every month."
+              data-es="Recibir correcciones personales de pronunciación y fluidez cada mes.">Get personal feedback on pronunciation and fluency every month.</li>
+          <li data-en="Finish with a small final project you present to your group."
+              data-es="Terminar con un pequeño proyecto final que presentas a tu grupo.">Finish with a small final project you present to your group.</li>
+        </ul>
+        <h2 class="mt-5" data-en="Who it is for" data-es="Para quién es">Who it is for</h2>
+        <p class="text-muted fs-5" data-en="Learners at this level who want steady, enjoyable progress in a small group of at most eight people."
+           data-es="Estudiantes de este nivel que quieren avanzar con constancia y buen ambiente en un grupo de máximo ocho personas.">Learners at this level who want steady, enjoyable progress in a small group of at most eight people.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="form-card p-4">
+          <p class="price mb-1">{{ course.price }} €</p>
+          <p class="text-muted" data-en="Full course, materials included" data-es="Curso completo, materiales incluidos">Full course, materials included</p>
+          <ul class="list-unstyled">
+            <li>🎯 <span data-en="{{ course.level_en }}" data-es="{{ course.level_es }}">{{ course.level_en }}</span></li>
+            <li>🗓️ <span data-en="{{ course.schedule_en }}" data-es="{{ course.schedule_es }}">{{ course.schedule_en }}</span></li>
+            <li>⏳ {{ course.weeks }} <span data-en="weeks" data-es="semanas">weeks</span></li>
+            <li>👥 <span data-en="Maximum 8 students" data-es="Máximo 8 estudiantes">Maximum 8 students</span></li>
+          </ul>
+          <a class="btn btn-coral w-100" href="{{ url_for('enroll', course=course.slug) }}"
+             data-en="Enroll in this course" data-es="Matricularme en este curso">Enroll in this course</a>
+          <a class="btn btn-outline-secondary w-100 mt-2" href="{{ url_for('courses') }}"
+             data-en="Back to all courses" data-es="Volver a todos los cursos">Back to all courses</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mt-5 mb-4" data-en="You may also like" data-es="También te puede gustar">You may also like</h2>
+    <div class="row g-4">
+      {% for course in others %}
+      <div class="col-md-6 col-lg-4 course-col">{% include "_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

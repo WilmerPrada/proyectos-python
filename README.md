@@ -1,36 +1,39 @@
-# 🐍 Proyectos Python — Wilmer Prada
+[🌐 Traducir al español](https://translate.google.com/translate?sl=en&tl=es&u=https://github.com/WilmerPrada/proyectos-python/blob/main/README.md)
 
-**Desarrollador Python · Backend y full stack · Madrid, España**
+# 🐍 Python Projects — Wilmer Prada
 
-Mi repositorio principal. Aplicaciones y plataformas completas y profesionales construidas con **Python**: Flask y FastAPI, APIs, SQLite y bases de datos, lógica de servidor y automatización. Cada proyecto tiene su carpeta, varias páginas enlazadas entre sí, diseño responsive con Bootstrap y funcionalidades reales: formularios que procesan datos, filtros, calculadoras, gestión de registros y páginas de error propias. Todo el contenido es ficticio y original.
+**Python Developer · Backend & Full Stack · Madrid, Spain**
 
-## 📂 Proyectos
+My main repository. Complete, professional applications and platforms built with **Python**: Flask and FastAPI, APIs, SQLite and databases, server-side logic and automation. Each project has its own folder, several linked pages, a responsive Bootstrap design and real functionality: forms that process data, filters, calculators, record management and custom error pages. All content is fictional and original. Sites are in English with an ES/EN button to translate each page into Spanish.
 
-| Fecha | Proyecto | Tema | Tecnologías | Qué incluye |
+## 📂 Projects
+
+| Date | Project | Topic | Technologies | What it includes |
 |---|---|---|---|---|
-| 2026-12-27 | [Restaurante Brasa Verde](2026-12-27-2-restaurante-brasa-verde/) | Restaurante | Python · Flask · Jinja2 · CSS · JS | Carta con filtro por categoría, reserva funcional con confirmación y código, nosotros, contacto y 404 propia. Paleta verde bosque, crema y terracota |
-| 2026-12-27 | [Inmobiliaria Horizonte](2026-12-27-3-inmobiliaria-horizonte/) | Inmobiliaria | Python · FastAPI · Jinja2 · CSS · JS | Catálogo de 9 viviendas con filtros, ficha de detalle, calculadora de hipoteca, contacto funcional y 404 propia. Paleta azul marino y celeste |
+| 2026-12-28 | [Aurora Language Academy](2026-12-28-1-aurora-language-academy/) | Language academy | Python · Flask · Jinja2 · Bootstrap 5 · CSS · JS | Course catalogue with language filter, course detail pages, teachers, enrollment form with confirmation code, contact and custom 404. Violet, coral, amber and cream palette, with an ES/EN translator button |
+| 2026-12-27 | [Restaurante Brasa Verde](2026-12-27-2-restaurante-brasa-verde/) | Restaurant | Python · Flask · Jinja2 · CSS · JS | Menu with category filter, working reservation with confirmation and code, about, contact and custom 404. Forest green, cream and terracotta palette |
+| 2026-12-27 | [Inmobiliaria Horizonte](2026-12-27-3-inmobiliaria-horizonte/) | Real estate | Python · FastAPI · Jinja2 · CSS · JS | Catalogue of 9 homes with filters, detail page, mortgage calculator, working contact and custom 404. Navy and sky-blue palette |
 
-## ▶️ Cómo ejecutar un proyecto
+## ▶️ How to run a project
 
 ```bash
-cd 2026-12-27-2-restaurante-brasa-verde   # o la carpeta del proyecto
+cd 2026-12-28-1-aurora-language-academy   # or the project folder
 pip install -r requirements.txt
-python app.py        # Flask (Brasa Verde)
+python app.py        # Flask (Aurora, Brasa Verde)
 # uvicorn main:app --reload   # FastAPI (Horizonte)
 ```
 
-Después abre la dirección local que indique la terminal (normalmente `http://127.0.0.1:5000` en Flask o `http://127.0.0.1:8000` en FastAPI) y navega entre las páginas con el menú.
+Then open the local address shown in the terminal (usually `http://127.0.0.1:5000` for Flask or `http://127.0.0.1:8000` for FastAPI) and navigate between pages with the menu.
 
-## 🧭 Más trabajo
+## 🧭 More work
 
-- 🎨 [disenos-web](https://github.com/WilmerPrada/disenos-web) — escaparate visual de todos los diseños
-- 🌐 [proyectos-web](https://github.com/WilmerPrada/proyectos-web) — sitios completos con HTML, CSS y JavaScript
-- 📅 [proyectos-web-diarios](https://github.com/WilmerPrada/proyectos-web-diarios) — histórico de proyectos diarios
-- 👤 [Perfil de GitHub](https://github.com/WilmerPrada)
+- 🎨 [disenos-web](https://github.com/WilmerPrada/disenos-web) — visual showcase of all designs
+- 🌐 [proyectos-web](https://github.com/WilmerPrada/proyectos-web) — complete HTML, CSS and JavaScript sites
+- 📅 [proyectos-web-diarios](https://github.com/WilmerPrada/proyectos-web-diarios) — daily project archive
+- 👤 [GitHub profile](https://github.com/WilmerPrada)
 
 ---
 
-## © Derechos de autor
+## © Copyright
 
-© 2026 Wilmer Prada. Todos los derechos reservados.
+© 2026 Wilmer Prada. All rights reserved.

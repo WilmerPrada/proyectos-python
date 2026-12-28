@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5 text-center">
+  <div class="container py-5">
+    <p class="eyebrow">404</p>
+    <h1 class="display-4 fw-bold" data-en="This page speaks a language we do not know."
+        data-es="Esta página habla un idioma que no conocemos.">This page speaks a language we do not know.</h1>
+    <p class="lead" data-en="The page you are looking for does not exist, but our courses do."
+       data-es="La página que buscas no existe, pero nuestros cursos sí.">The page you are looking for does not exist, but our courses do.</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a class="btn btn-coral" href="{{ url_for('home') }}" data-en="Back home" data-es="Volver al inicio">Back home</a>
+      <a class="btn btn-outline-light btn-outline-light-pill" href="{{ url_for('courses') }}"
+         data-en="See courses" data-es="Ver cursos">See courses</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

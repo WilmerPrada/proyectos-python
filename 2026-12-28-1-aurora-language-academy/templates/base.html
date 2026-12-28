@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Aurora Language Academy{% endblock %}</title>
+  <meta name="description" content="Aurora Language Academy - a fictional Flask practice website by Wilmer Prada.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-aurora sticky-top" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">🌅</span> Aurora
+        <span class="d-none d-sm-inline fw-normal" data-en="Language Academy" data-es="Academia de idiomas">Language Academy</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}" data-en="Home" data-es="Inicio">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('courses') }}" data-en="Courses" data-es="Cursos">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}" data-en="About us" data-es="Nosotros">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}" data-en="Contact" data-es="Contacto">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-coral btn-sm px-3" href="{{ url_for('enroll') }}" data-en="Enroll now" data-es="Matricúlate">Enroll now</a></li>
+          <li class="nav-item ms-lg-2"><button id="langToggle" type="button" aria-label="Traducir al español">ES</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="py-5 mt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <p class="h5 text-white">🌅 Aurora <span data-en="Language Academy" data-es="Academia de idiomas">Language Academy</span></p>
+        <p data-en="A fictional academy created as a design and Python practice project. Every course, teacher and price is invented."
+           data-es="Una academia ficticia creada como práctica de diseño y Python. Todos los cursos, profesores y precios son inventados.">A fictional academy created as a design and Python practice project. Every course, teacher and price is invented.</p>
+      </div>
+      <div class="col-md-3">
+        <p class="h6 text-white" data-en="Explore" data-es="Explora">Explore</p>
+        <ul class="list-unstyled">
+          <li><a href="{{ url_for('courses') }}" data-en="Courses" data-es="Cursos">Courses</a></li>
+          <li><a href="{{ url_for('about') }}" data-en="About us" data-es="Nosotros">About us</a></li>
+          <li><a href="{{ url_for('enroll') }}" data-en="Enroll now" data-es="Matricúlate">Enroll now</a></li>
+          <li><a href="{{ url_for('contact') }}" data-en="Contact" data-es="Contacto">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <p class="h6 text-white" data-en="Built with" data-es="Hecho con">Built with</p>
+        <p>Python · Flask · Jinja2 · Bootstrap 5 · CSS · JavaScript</p>
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <p class="mb-0">© {{ year }} Wilmer Prada. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

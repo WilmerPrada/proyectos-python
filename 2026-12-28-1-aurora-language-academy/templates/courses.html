@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Courses — Aurora Language Academy{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <p class="eyebrow" data-en="All courses" data-es="Todos los cursos">All courses</p>
+    <h1 class="display-5 fw-bold" data-en="Pick your language. We bring the conversation."
+        data-es="Elige tu idioma. Nosotros ponemos la conversación.">Pick your language. We bring the conversation.</h1>
+    <p class="lead" data-en="Filter by language and open any course to see its schedule, level and price."
+       data-es="Filtra por idioma y abre cualquier curso para ver horario, nivel y precio.">Filter by language and open any course to see its schedule, level and price.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter">
+      <button type="button" class="btn filter-btn active" data-filter="all" data-en="All" data-es="Todos">All</button>
+      <button type="button" class="btn filter-btn" data-filter="english" data-en="English" data-es="Inglés">English</button>
+      <button type="button" class="btn filter-btn" data-filter="spanish" data-en="Spanish" data-es="Español">Spanish</button>
+      <button type="button" class="btn filter-btn" data-filter="french" data-en="French" data-es="Francés">French</button>
+      <button type="button" class="btn filter-btn" data-filter="german" data-en="German" data-es="Alemán">German</button>
+      <button type="button" class="btn filter-btn" data-filter="italian" data-en="Italian" data-es="Italiano">Italian</button>
+    </div>
+    <div class="row g-4">
+      {% for course in courses %}
+      <div class="col-md-6 col-lg-4 course-col">{% include "_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
