@@ -1,0 +1,14 @@
+<article class="card nd-card h-100">
+  <div class="card-body d-flex flex-column">
+    <div class="nd-card-icon" aria-hidden="true">{{ t.icon }}</div>
+    <h3 class="h5 card-title" data-en="{{ t.name_en }}" data-es="{{ t.name_es }}">{{ t.name_en }}</h3>
+    <p class="card-text flex-grow-1" data-en="{{ t.short_en }}" data-es="{{ t.short_es }}">{{ t.short_en }}</p>
+    <p class="nd-card-meta">
+      <span class="nd-price"><span data-en="from" data-es="desde">from</span> {{ t.price }} €</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ t.minutes }} <span data-en="min" data-es="min">min</span></span>
+    </p>
+    <a class="btn nd-btn-outline mt-2" href="{{ url_for('treatment_detail', slug=t.slug) }}"
+       data-en="View treatment" data-es="Ver tratamiento">View treatment</a>
+  </div>
+</article>

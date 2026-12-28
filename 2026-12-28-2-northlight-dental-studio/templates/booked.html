@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Appointment confirmed — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="nd-confirm">
+        <div class="nd-confirm-icon" aria-hidden="true">✅</div>
+        <h1 data-en="Appointment requested" data-es="Cita solicitada">Appointment requested</h1>
+        <p data-en="Thank you. Keep your confirmation code — in a real clinic you would also receive an email reminder."
+           data-es="Gracias. Guarda tu código de confirmación: en una clínica real también recibirías un recordatorio por correo.">Thank you. Keep your confirmation code — in a real clinic you would also receive an email reminder.</p>
+        <p class="nd-code">{{ a.code }}</p>
+        <dl class="nd-confirm-list">
+          <div><dt data-en="Name" data-es="Nombre">Name</dt><dd>{{ a.name }}</dd></div>
+          <div><dt data-en="Treatment" data-es="Tratamiento">Treatment</dt>
+               <dd data-en="{{ t.name_en }}" data-es="{{ t.name_es }}">{{ t.name_en }}</dd></div>
+          <div><dt data-en="Day" data-es="Día">Day</dt><dd>{{ a.date }}</dd></div>
+          <div><dt data-en="Time" data-es="Hora">Time</dt><dd>{{ a.time }}</dd></div>
+          {% if a.notes %}<div><dt data-en="Notes" data-es="Notas">Notes</dt><dd>{{ a.notes }}</dd></div>{% endif %}
+        </dl>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+          <a class="btn nd-btn-primary" href="{{ url_for('index') }}" data-en="Back to home" data-es="Volver al inicio">Back to home</a>
+          <a class="btn nd-btn-outline" href="{{ url_for('treatments') }}" data-en="Browse treatments" data-es="Ver tratamientos">Browse treatments</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

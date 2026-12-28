@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Contact — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <p class="nd-eyebrow" data-en="Visit us" data-es="Visítanos">Visit us</p>
+  <h1 data-en="Contact" data-es="Contacto">Contact</h1>
+  <p class="lead nd-muted" data-en="Northlight is a fictional studio, so these details are illustrative — the fastest way to reach us in this demo is the booking form."
+     data-es="Northlight es un estudio ficticio, así que estos datos son ilustrativos: la forma más rápida de contactarnos en esta demo es el formulario de reserva.">Northlight is a fictional studio, so these details are illustrative — the fastest way to reach us in this demo is the booking form.</p>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-4">
+      <article class="card nd-card h-100"><div class="card-body">
+        <div class="nd-card-icon" aria-hidden="true">📍</div>
+        <h2 class="h5" data-en="Where we are" data-es="Dónde estamos">Where we are</h2>
+        <p data-en="12 Aurora Lane, ground floor. Step-free access and a calm waiting room with natural light."
+           data-es="Calle Aurora 12, planta baja. Acceso sin escalones y una sala de espera tranquila con luz natural.">12 Aurora Lane, ground floor. Step-free access and a calm waiting room with natural light.</p>
+      </div></article>
+    </div>
+    <div class="col-md-4">
+      <article class="card nd-card h-100"><div class="card-body">
+        <div class="nd-card-icon" aria-hidden="true">🕘</div>
+        <h2 class="h5" data-en="Opening hours" data-es="Horario">Opening hours</h2>
+        <ul class="list-unstyled mb-0">
+          <li data-en="Monday to Friday · 09:00–20:00" data-es="Lunes a viernes · 09:00–20:00">Monday to Friday · 09:00–20:00</li>
+          <li data-en="Saturday · 10:00–14:00" data-es="Sábado · 10:00–14:00">Saturday · 10:00–14:00</li>
+          <li data-en="Sunday · Closed" data-es="Domingo · Cerrado">Sunday · Closed</li>
+        </ul>
+      </div></article>
+    </div>
+    <div class="col-md-4">
+      <article class="card nd-card h-100"><div class="card-body">
+        <div class="nd-card-icon" aria-hidden="true">🚨</div>
+        <h2 class="h5" data-en="Dental emergency?" data-es="¿Urgencia dental?">Dental emergency?</h2>
+        <p data-en="Severe pain, swelling or a knocked-out tooth should never wait. Book the earliest slot and tell us in the notes."
+           data-es="Un dolor fuerte, hinchazón o un diente arrancado nunca deben esperar. Reserva el primer hueco y cuéntanoslo en las notas.">Severe pain, swelling or a knocked-out tooth should never wait. Book the earliest slot and tell us in the notes.</p>
+        <a class="btn nd-btn-outline" href="{{ url_for('book') }}" data-en="Book the earliest slot" data-es="Reservar el primer hueco">Book the earliest slot</a>
+      </div></article>
+    </div>
+  </div>
+
+  <div class="nd-cta mt-5">
+    <h2 data-en="Questions before booking?" data-es="¿Preguntas antes de reservar?">Questions before booking?</h2>
+    <p data-en="Start with a check-up: we examine, explain your options with prices, and you decide with no pressure."
+       data-es="Empieza con una revisión: examinamos, te explicamos las opciones con precios y decides sin presión.">Start with a check-up: we examine, explain your options with prices, and you decide with no pressure.</p>
+    <a class="btn nd-btn-light btn-lg" href="{{ url_for('book', treatment='check-up-and-cleaning') }}"
+       data-en="Book a check-up" data-es="Reservar una revisión">Book a check-up</a>
+  </div>
+</section>
+{% endblock %}

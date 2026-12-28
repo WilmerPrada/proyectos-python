@@ -10,6 +10,7 @@ My main repository. Complete, professional applications and platforms built with
 
 | Date | Project | Topic | Technologies | What it includes |
 |---|---|---|---|---|
+| 2026-12-28 | [Northlight Dental Studio](2026-12-28-2-northlight-dental-studio/) | Dental clinic | Python · Flask · Jinja2 · Bootstrap 5 · CSS · JS | Treatment catalogue of 9 treatments with category filter, detail pages with step-by-step process, team, appointment form with server-side validation and confirmation code, contact and custom 404. Deep teal, mint, warm sand and coral palette, with an ES/EN translator button |
 | 2026-12-28 | [Aurora Language Academy](2026-12-28-1-aurora-language-academy/) | Language academy | Python · Flask · Jinja2 · Bootstrap 5 · CSS · JS | Course catalogue with language filter, course detail pages, teachers, enrollment form with confirmation code, contact and custom 404. Violet, coral, amber and cream palette, with an ES/EN translator button |
 | 2026-12-27 | [Restaurante Brasa Verde](2026-12-27-2-restaurante-brasa-verde/) | Restaurant | Python · Flask · Jinja2 · CSS · JS | Menu with category filter, working reservation with confirmation and code, about, contact and custom 404. Forest green, cream and terracotta palette |
 | 2026-12-27 | [Inmobiliaria Horizonte](2026-12-27-3-inmobiliaria-horizonte/) | Real estate | Python · FastAPI · Jinja2 · CSS · JS | Catalogue of 9 homes with filters, detail page, mortgage calculator, working contact and custom 404. Navy and sky-blue palette |
@@ -17,9 +18,9 @@ My main repository. Complete, professional applications and platforms built with
 ## ▶️ How to run a project
 
 ```bash
-cd 2026-12-28-1-aurora-language-academy   # or the project folder
+cd 2026-12-28-2-northlight-dental-studio   # or the project folder
 pip install -r requirements.txt
-python app.py        # Flask (Aurora, Brasa Verde)
+python app.py        # Flask (Northlight, Aurora, Brasa Verde)
 # uvicorn main:app --reload   # FastAPI (Horizonte)
 ```
 

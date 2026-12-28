@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Northlight Dental Studio — Calm, modern dentistry{% endblock %}
+{% block content %}
+<header class="nd-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="nd-eyebrow" data-en="Fictional clinic · Python &amp; Flask project" data-es="Clínica ficticia · Proyecto en Python y Flask">Fictional clinic · Python &amp; Flask project</p>
+        <h1 data-en="A calmer way to look after your smile" data-es="Una forma más tranquila de cuidar tu sonrisa">A calmer way to look after your smile</h1>
+        <p class="lead" data-en="Clear prices before we start, gentle techniques and time to ask questions. Browse our treatments and book your visit online in under a minute."
+           data-es="Precios claros antes de empezar, técnicas suaves y tiempo para preguntar. Explora nuestros tratamientos y reserva tu visita en línea en menos de un minuto.">
+           Clear prices before we start, gentle techniques and time to ask questions. Browse our treatments and book your visit online in under a minute.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn nd-btn-primary btn-lg" href="{{ url_for('book') }}" data-en="Book a visit" data-es="Reservar visita">Book a visit</a>
+          <a class="btn nd-btn-ghost btn-lg" href="{{ url_for('treatments') }}" data-en="See treatments" data-es="Ver tratamientos">See treatments</a>
+        </div>
+        <dl class="nd-stats">
+          <div><dt><span data-count="15">0</span>+</dt><dd data-en="years of practice" data-es="años de práctica">years of practice</dd></div>
+          <div><dt><span data-count="9">0</span></dt><dd data-en="treatments online" data-es="tratamientos en línea">treatments online</dd></div>
+          <div><dt><span data-count="98">0</span>%</dt><dd data-en="patients who return" data-es="pacientes que vuelven">patients who return</dd></div>
+        </dl>
+      </div>
+      <div class="col-lg-6" aria-hidden="true">
+        <div class="nd-hero-art">
+          <div class="nd-tooth">🦷</div>
+          <div class="nd-float nd-float-a">✨ <span data-en="Whitening" data-es="Blanqueamiento">Whitening</span></div>
+          <div class="nd-float nd-float-b">😁 <span data-en="Invisible aligners" data-es="Alineadores invisibles">Invisible aligners</span></div>
+          <div class="nd-float nd-float-c">🪥 <span data-en="Check-up from 45 €" data-es="Revisión desde 45 €">Check-up from 45 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="container nd-section">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="nd-eyebrow" data-en="Most requested" data-es="Los más pedidos">Most requested</p>
+      <h2 data-en="Featured treatments" data-es="Tratamientos destacados">Featured treatments</h2>
+    </div>
+    <a class="nd-link-arrow" href="{{ url_for('treatments') }}" data-en="View all treatments →" data-es="Ver todos los tratamientos →">View all treatments →</a>
+  </div>
+  <div class="row g-4">
+    {% for t in featured %}
+    <div class="col-md-4">{% include "_card.html" %}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="nd-band">
+  <div class="container">
+    <h2 class="mb-4" data-en="How a visit works" data-es="Cómo es una visita">How a visit works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="nd-step"><span>1</span>
+          <h3 class="h5" data-en="Book online" data-es="Reserva en línea">Book online</h3>
+          <p data-en="Choose a treatment, a day and a time. You get a confirmation code straight away."
+             data-es="Elige tratamiento, día y hora. Recibes un código de confirmación al momento.">Choose a treatment, a day and a time. You get a confirmation code straight away.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="nd-step"><span>2</span>
+          <h3 class="h5" data-en="We listen first" data-es="Primero escuchamos">We listen first</h3>
+          <p data-en="Every plan starts with your concerns, a gentle examination and clear options with prices."
+             data-es="Cada plan empieza con tus inquietudes, una exploración suave y opciones claras con precios.">Every plan starts with your concerns, a gentle examination and clear options with prices.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="nd-step"><span>3</span>
+          <h3 class="h5" data-en="Care that continues" data-es="Cuidado que continúa">Care that continues</h3>
+          <p data-en="Home-care advice and a review rhythm that keeps small problems small."
+             data-es="Consejos para casa y un ritmo de revisiones que mantiene pequeños los problemas pequeños.">Home-care advice and a review rhythm that keeps small problems small.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container nd-section">
+  <p class="nd-eyebrow" data-en="People" data-es="Personas">People</p>
+  <h2 class="mb-4" data-en="Meet the team" data-es="Conoce al equipo">Meet the team</h2>
+  <div class="row g-4">
+    {% for member in team %}
+    <div class="col-md-4">
+      <article class="card nd-card h-100"><div class="card-body">
+        <div class="nd-avatar" aria-hidden="true">{{ member.initials }}</div>
+        <h3 class="h5 mt-3">{{ member.name }}</h3>
+        <p class="nd-role" data-en="{{ member.role_en }}" data-es="{{ member.role_es }}">{{ member.role_en }}</p>
+        <p data-en="{{ member.bio_en }}" data-es="{{ member.bio_es }}">{{ member.bio_en }}</p>
+      </div></article>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="mt-4"><a class="nd-link-arrow" href="{{ url_for('team') }}" data-en="See the whole team →" data-es="Ver todo el equipo →">See the whole team →</a></p>
+</section>
+
+<section class="container pb-5">
+  <div class="nd-cta">
+    <h2 data-en="Ready when you are" data-es="Cuando tú quieras">Ready when you are</h2>
+    <p data-en="Pick a time that suits you — mornings, afternoons and Saturday slots are available."
+       data-es="Elige la hora que te convenga: hay huecos por la mañana, por la tarde y los sábados.">Pick a time that suits you — mornings, afternoons and Saturday slots are available.</p>
+    <a class="btn nd-btn-light btn-lg" href="{{ url_for('book') }}" data-en="Book a visit" data-es="Reservar visita">Book a visit</a>
+  </div>
+</section>
+{% endblock %}

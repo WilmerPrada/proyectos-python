@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Team — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <p class="nd-eyebrow" data-en="People" data-es="Personas">People</p>
+  <h1 data-en="Meet the team" data-es="Conoce al equipo">Meet the team</h1>
+  <p class="lead nd-muted" data-en="A small, stable team — the person who plans your treatment is the person who carries it out."
+     data-es="Un equipo pequeño y estable: la persona que planifica tu tratamiento es la que lo realiza.">A small, stable team — the person who plans your treatment is the person who carries it out.</p>
+  <div class="row g-4 mt-2">
+    {% for member in team %}
+    <div class="col-md-6 col-lg-3">
+      <article class="card nd-card h-100"><div class="card-body">
+        <div class="nd-avatar" aria-hidden="true">{{ member.initials }}</div>
+        <h2 class="h5 mt-3">{{ member.name }}</h2>
+        <p class="nd-role" data-en="{{ member.role_en }}" data-es="{{ member.role_es }}">{{ member.role_en }}</p>
+        <p data-en="{{ member.bio_en }}" data-es="{{ member.bio_es }}">{{ member.bio_en }}</p>
+      </div></article>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="nd-band-inner mt-5">
+    <h2 data-en="Our way of working" data-es="Nuestra forma de trabajar">Our way of working</h2>
+    <div class="row g-4 mt-1">
+      <div class="col-md-4"><h3 class="h5" data-en="No surprises" data-es="Sin sorpresas">No surprises</h3>
+        <p data-en="Options and prices in writing before any treatment begins."
+           data-es="Opciones y precios por escrito antes de empezar cualquier tratamiento.">Options and prices in writing before any treatment begins.</p></div>
+      <div class="col-md-4"><h3 class="h5" data-en="Gentle by default" data-es="Suavidad por defecto">Gentle by default</h3>
+        <p data-en="Anaesthesia, pauses and a stop signal you control at all times."
+           data-es="Anestesia, pausas y una señal de parada que tú controlas en todo momento.">Anaesthesia, pauses and a stop signal you control at all times.</p></div>
+      <div class="col-md-4"><h3 class="h5" data-en="Prevention first" data-es="Prevención primero">Prevention first</h3>
+        <p data-en="We would rather help you avoid a filling than sell you one."
+           data-es="Preferimos ayudarte a evitar un empaste que venderte uno.">We would rather help you avoid a filling than sell you one.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Treatments — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <p class="nd-eyebrow" data-en="Catalogue" data-es="Catálogo">Catalogue</p>
+  <h1 data-en="Our treatments" data-es="Nuestros tratamientos">Our treatments</h1>
+  <p class="lead nd-muted" data-en="Transparent starting prices and honest durations. Filter by category to find what you need."
+     data-es="Precios iniciales transparentes y duraciones honestas. Filtra por categoría para encontrar lo que necesitas.">Transparent starting prices and honest durations. Filter by category to find what you need.</p>
+
+  <nav class="nd-filters" aria-label="Treatment categories">
+    <a class="btn nd-filter {% if active == 'all' %}active{% endif %}" href="{{ url_for('treatments') }}"
+       data-en="All" data-es="Todos">All</a>
+    {% for c in categories %}
+    <a class="btn nd-filter {% if active == c.slug %}active{% endif %}"
+       href="{{ url_for('treatments', category=c.slug) }}" data-en="{{ c.en }}" data-es="{{ c.es }}">{{ c.en }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="row g-4 mt-2">
+    {% for t in treatments %}
+    <div class="col-md-6 col-lg-4">{% include "_card.html" %}</div>
+    {% else %}
+    <p data-en="No treatments in this category yet." data-es="Aún no hay tratamientos en esta categoría.">No treatments in this category yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

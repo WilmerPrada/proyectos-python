@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Book a visit — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <p class="nd-eyebrow" data-en="Appointments" data-es="Citas">Appointments</p>
+      <h1 data-en="Book a visit" data-es="Reservar visita">Book a visit</h1>
+      <p class="nd-muted" data-en="This demo form is processed by Python (Flask) on the server and returns a confirmation code. Nothing is stored permanently."
+         data-es="Este formulario de demostración lo procesa Python (Flask) en el servidor y devuelve un código de confirmación. Nada se guarda de forma permanente.">This demo form is processed by Python (Flask) on the server and returns a confirmation code. Nothing is stored permanently.</p>
+
+      {% if errors %}
+      <div class="alert nd-alert" role="alert">
+        <span data-en="Please check the highlighted fields and try again."
+              data-es="Revisa los campos marcados e inténtalo de nuevo.">Please check the highlighted fields and try again.</span>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('book') }}" class="nd-form" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label>
+          <input class="form-control {% if 'name' in errors %}is-invalid{% endif %}" id="name" name="name"
+                 value="{{ form.name }}" autocomplete="name" required
+                 data-en-ph="e.g. Alex Rivera" data-es-ph="p. ej. Alex Rivera" placeholder="e.g. Alex Rivera">
+          <div class="invalid-feedback" data-en="Please tell us your name." data-es="Dinos tu nombre, por favor.">Please tell us your name.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="treatment" data-en="Treatment" data-es="Tratamiento">Treatment</label>
+          <select class="form-select {% if 'treatment' in errors %}is-invalid{% endif %}" id="treatment" name="treatment" required>
+            <option value="" data-en="Choose a treatment…" data-es="Elige un tratamiento…">Choose a treatment…</option>
+            {% for t in treatments %}
+            <option value="{{ t.slug }}" {% if form.treatment == t.slug %}selected{% endif %}
+                    data-en="{{ t.name_en }} — from {{ t.price }} €" data-es="{{ t.name_es }} — desde {{ t.price }} €">{{ t.name_en }} — from {{ t.price }} €</option>
+            {% endfor %}
+          </select>
+          <div class="invalid-feedback" data-en="Choose a treatment." data-es="Elige un tratamiento.">Choose a treatment.</div>
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="date" data-en="Day" data-es="Día">Day</label>
+            <input class="form-control {% if 'date' in errors %}is-invalid{% endif %}" type="date" id="date" name="date"
+                   value="{{ form.date }}" min="{{ today }}" required>
+            <div class="invalid-feedback" data-en="Pick today or a future day." data-es="Elige hoy o un día futuro.">Pick today or a future day.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="time" data-en="Time" data-es="Hora">Time</label>
+            <select class="form-select {% if 'time' in errors %}is-invalid{% endif %}" id="time" name="time" required>
+              <option value="" data-en="Choose a time…" data-es="Elige una hora…">Choose a time…</option>
+              {% for slot in slots %}
+              <option value="{{ slot }}" {% if form.time == slot %}selected{% endif %}>{{ slot }}</option>
+              {% endfor %}
+            </select>
+            <div class="invalid-feedback" data-en="Choose a time." data-es="Elige una hora.">Choose a time.</div>
+          </div>
+        </div>
+        <div class="mb-3 mt-3">
+          <label class="form-label" for="notes">
+            <span data-en="Anything we should know?" data-es="¿Algo que debamos saber?">Anything we should know?</span>
+            <span class="nd-muted" data-en="(optional)" data-es="(opcional)">(optional)</span>
+          </label>
+          <textarea class="form-control" id="notes" name="notes" rows="3"
+                    data-en-ph="Sensitivity, anxiety, a broken tooth…" data-es-ph="Sensibilidad, ansiedad, un diente roto…"
+                    placeholder="Sensitivity, anxiety, a broken tooth…">{{ form.notes }}</textarea>
+        </div>
+        <button class="btn nd-btn-primary btn-lg w-100" type="submit"
+                data-en="Request appointment" data-es="Solicitar cita">Request appointment</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

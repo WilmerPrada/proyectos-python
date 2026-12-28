@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ t.name_en }} — Northlight Dental Studio{% endblock %}
+{% block content %}
+<section class="container nd-section">
+  <p><a class="nd-link-arrow" href="{{ url_for('treatments') }}" data-en="← All treatments" data-es="← Todos los tratamientos">← All treatments</a></p>
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <div class="nd-card-icon nd-card-icon-lg" aria-hidden="true">{{ t.icon }}</div>
+      <h1 data-en="{{ t.name_en }}" data-es="{{ t.name_es }}">{{ t.name_en }}</h1>
+      <p class="lead" data-en="{{ t.short_en }}" data-es="{{ t.short_es }}">{{ t.short_en }}</p>
+      <p data-en="{{ t.detail_en }}" data-es="{{ t.detail_es }}">{{ t.detail_en }}</p>
+      <h2 class="h4 mt-4" data-en="What happens, step by step" data-es="Qué ocurre, paso a paso">What happens, step by step</h2>
+      <ol class="nd-steps-list">
+        {% for i in range(t.steps_en | length) %}
+        <li data-en="{{ t.steps_en[i] }}" data-es="{{ t.steps_es[i] }}">{{ t.steps_en[i] }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="col-lg-5">
+      <aside class="nd-summary">
+        <h2 class="h5" data-en="At a glance" data-es="De un vistazo">At a glance</h2>
+        <dl>
+          <div><dt data-en="Starting price" data-es="Precio inicial">Starting price</dt><dd>{{ t.price }} €</dd></div>
+          <div><dt data-en="Typical duration" data-es="Duración habitual">Typical duration</dt><dd>{{ t.minutes }} <span data-en="minutes" data-es="minutos">minutes</span></dd></div>
+          <div><dt data-en="Category" data-es="Categoría">Category</dt>
+            <dd>{% for c in categories %}{% if c.slug == t.category %}<span data-en="{{ c.en }}" data-es="{{ c.es }}">{{ c.en }}</span>{% endif %}{% endfor %}</dd></div>
+        </dl>
+        <a class="btn nd-btn-primary btn-lg w-100" href="{{ url_for('book', treatment=t.slug) }}"
+           data-en="Book this treatment" data-es="Reservar este tratamiento">Book this treatment</a>
+        <p class="nd-small" data-en="Final price is always confirmed with you before treatment begins."
+           data-es="El precio final siempre se confirma contigo antes de empezar el tratamiento.">Final price is always confirmed with you before treatment begins.</p>
+      </aside>
+    </div>
+  </div>
+
+  {% if related %}
+  <h2 class="mt-5 mb-4" data-en="Related treatments" data-es="Tratamientos relacionados">Related treatments</h2>
+  <div class="row g-4">
+    {% for t in related %}
+    <div class="col-md-4">{% include "_card.html" %}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
