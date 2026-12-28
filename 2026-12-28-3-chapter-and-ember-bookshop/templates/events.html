@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Events — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="Gatherings" data-es="Encuentros">Gatherings</p>
+    <h1 class="section-title" data-en="Events at the bookshop" data-es="Eventos en la librería">Events at the bookshop</h1>
+    <p class="lead mb-0" data-en="Poetry nights, reading clubs and story corners — free for everyone, always."
+       data-es="Noches de poesía, clubes de lectura y rincones de cuentos: gratis para todo el mundo, siempre.">Poetry nights, reading clubs and story corners — free for everyone, always.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    {% for event in events %}
+    <div class="col-md-6">
+      <article class="event-card h-100">
+        <p class="event-icon" aria-hidden="true">{{ event.icon }}</p>
+        <h2 class="h4" data-en="{{ event.title_en }}" data-es="{{ event.title_es }}">{{ event.title_en }}</h2>
+        <p class="event-when" data-en="{{ event.when_en }}" data-es="{{ event.when_es }}">{{ event.when_en }}</p>
+        <p data-en="{{ event.desc_en }}" data-es="{{ event.desc_es }}">{{ event.desc_en }}</p>
+        <a class="btn btn-outline-burgundy btn-sm" href="{{ url_for('contact') }}"
+           data-en="Ask about this event" data-es="Preguntar por este evento">Ask about this event</a>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="info-panel mt-5">
+    <h2 class="h4" data-en="Host your own gathering" data-es="Organiza tu propio encuentro">Host your own gathering</h2>
+    <p class="mb-3" data-en="Our reading room seats twenty and can be booked free of charge by local book clubs, writing groups and schools."
+       data-es="Nuestra sala de lectura tiene sitio para veinte personas y pueden reservarla gratis clubes de lectura, grupos de escritura y colegios.">Our reading room seats twenty and can be booked free of charge by local book clubs, writing groups and schools.</p>
+    <a class="btn btn-burgundy" href="{{ url_for('contact') }}"
+       data-en="Book the reading room" data-es="Reservar la sala de lectura">Book the reading room</a>
+  </div>
+</section>
+{% endblock %}

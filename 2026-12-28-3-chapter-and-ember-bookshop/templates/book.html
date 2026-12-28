@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}" data-en="Home" data-es="Inicio">Home</a></li>
+      <li class="breadcrumb-item"><a href="{{ url_for('catalogue') }}" data-en="Catalogue" data-es="Catálogo">Catalogue</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ book.title }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5 mt-1">
+    <div class="col-md-5 col-lg-4">
+      <div class="cover cover-large {{ book.cover }}" aria-hidden="true">
+        <span class="cover-frame">
+          <span class="cover-genre" data-en="{{ genres[book.genre].en }}" data-es="{{ genres[book.genre].es }}">{{ genres[book.genre].en }}</span>
+          <span class="cover-title">{{ book.title }}</span>
+          <span class="cover-rule"></span>
+          <span class="cover-author">{{ book.author }}</span>
+        </span>
+        {% if book.badge_en %}
+        <span class="cover-badge" data-en="{{ book.badge_en }}" data-es="{{ book.badge_es }}">{{ book.badge_en }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-7 col-lg-8">
+      <p class="eyebrow">{{ genres[book.genre].icon }}
+        <span data-en="{{ genres[book.genre].en }}" data-es="{{ genres[book.genre].es }}">{{ genres[book.genre].en }}</span></p>
+      <h1 class="section-title">{{ book.title }}</h1>
+      <p class="book-author fs-5"><span data-en="by" data-es="de">by</span> {{ book.author }} · {{ book.year }}</p>
+      <p class="rating fs-5" aria-label="Rating {{ book.rating }}">★★★★★ <span class="rating-num">{{ book.rating }}</span></p>
+      <p class="lead" data-en="{{ book.desc_en }}" data-es="{{ book.desc_es }}">{{ book.desc_en }}</p>
+
+      <dl class="row book-facts mt-4">
+        <dt class="col-sm-4" data-en="Pages" data-es="Páginas">Pages</dt>
+        <dd class="col-sm-8">{{ book.pages }}</dd>
+        <dt class="col-sm-4" data-en="Published" data-es="Publicado">Published</dt>
+        <dd class="col-sm-8">{{ book.year }}</dd>
+        <dt class="col-sm-4" data-en="Availability" data-es="Disponibilidad">Availability</dt>
+        <dd class="col-sm-8">
+          {% if book.stock > 3 %}
+          <span class="stock-ok" data-en="In stock ({{ book.stock }} copies)" data-es="En stock ({{ book.stock }} ejemplares)">In stock ({{ book.stock }} copies)</span>
+          {% else %}
+          <span class="stock-low" data-en="Only {{ book.stock }} copies left" data-es="Solo quedan {{ book.stock }} ejemplares">Only {{ book.stock }} copies left</span>
+          {% endif %}
+        </dd>
+        <dt class="col-sm-4" data-en="Price" data-es="Precio">Price</dt>
+        <dd class="col-sm-8 price">€{{ "%.2f"|format(book.price) }}</dd>
+      </dl>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-burgundy btn-lg" href="{{ url_for('reserve', book=book.slug) }}"
+           data-en="Reserve this book" data-es="Reservar este libro">Reserve this book</a>
+        <a class="btn btn-outline-burgundy btn-lg" href="{{ url_for('catalogue', genre=book.genre) }}"
+           data-en="More like this" data-es="Más como este">More like this</a>
+      </div>
+      <p class="small text-muted mt-3"
+         data-en="Reservations are kept behind the counter for three days. Pay when you collect."
+         data-es="Las reservas se guardan tras el mostrador durante tres días. Paga al recoger.">Reservations are kept behind the counter for three days. Pay when you collect.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title mt-5 mb-4" data-en="You may also enjoy" data-es="También te puede gustar">You may also enjoy</h2>
+  <div class="row g-4">
+    {% for book in related %}
+    <div class="col-md-6 col-lg-4">{% include "_book_card.html" %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Contact — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="Say hello" data-es="Salúdanos">Say hello</p>
+    <h1 class="section-title" data-en="Contact the bookshop" data-es="Contacta con la librería">Contact the bookshop</h1>
+    <p class="lead mb-0" data-en="Orders, events, recommendations or a book you half-remember: write to us."
+       data-es="Pedidos, eventos, recomendaciones o un libro que recuerdas a medias: escríbenos.">Orders, events, recommendations or a book you half-remember: write to us.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <aside class="info-panel">
+        <h2 class="h4" data-en="The shop" data-es="La librería">The shop</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">📍 <span data-en="14 Lantern Lane, Old Town" data-es="Calle del Farol 14, casco antiguo">14 Lantern Lane, Old Town</span></li>
+          <li class="mb-2">🕰️ <span data-en="Mon–Sat 9:30–20:00 · Sun 10:00–14:00" data-es="Lun–sáb 9:30–20:00 · Dom 10:00–14:00">Mon–Sat 9:30–20:00 · Sun 10:00–14:00</span></li>
+          <li class="mb-2">🚲 <span data-en="Bike racks by the door" data-es="Aparcabicis junto a la puerta">Bike racks by the door</span></li>
+          <li>🐕 <span data-en="Dogs welcome, treats provided" data-es="Perros bienvenidos, premios incluidos">Dogs welcome, treats provided</span></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="col-lg-7">
+      {% if sent %}
+      <div class="alert alert-success" role="status">
+        <strong data-en="Message received!" data-es="¡Mensaje recibido!">Message received!</strong>
+        <span data-en="Thank you for writing — we reply within one working day."
+              data-es="Gracias por escribirnos: respondemos en un día laborable.">Thank you for writing — we reply within one working day.</span>
+      </div>
+      {% endif %}
+      <form method="post" action="{{ url_for('contact') }}" novalidate class="form-panel">
+        <div class="mb-3">
+          <label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label>
+          <input class="form-control {% if errors.name %}is-invalid{% endif %}" id="name" name="name"
+                 value="{{ values.name }}" autocomplete="name" required>
+          {% if errors.name %}<div class="invalid-feedback" data-en="Please tell us your name." data-es="Cuéntanos tu nombre, por favor.">Please tell us your name.</div>{% endif %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+          <input class="form-control {% if errors.email %}is-invalid{% endif %}" id="email" name="email" type="email"
+                 value="{{ values.email }}" autocomplete="email" required>
+          {% if errors.email %}<div class="invalid-feedback" data-en="Please enter a valid email address." data-es="Introduce un correo válido, por favor.">Please enter a valid email address.</div>{% endif %}
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="message" data-en="Message" data-es="Mensaje">Message</label>
+          <textarea class="form-control {% if errors.message %}is-invalid{% endif %}" id="message" name="message"
+                    rows="5" required
+                    placeholder="I am looking for a book about…" data-en-ph="I am looking for a book about…"
+                    data-es-ph="Busco un libro sobre…">{{ values.message }}</textarea>
+          {% if errors.message %}<div class="invalid-feedback" data-en="Please write a few more words." data-es="Escribe unas palabras más, por favor.">Please write a few more words.</div>{% endif %}
+        </div>
+        <button class="btn btn-burgundy btn-lg w-100" type="submit"
+                data-en="Send message" data-es="Enviar mensaje">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

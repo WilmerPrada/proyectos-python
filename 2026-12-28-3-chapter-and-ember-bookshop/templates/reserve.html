@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Reserve a book — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="Click &amp; collect" data-es="Reserva y recoge">Click &amp; collect</p>
+    <h1 class="section-title" data-en="Reserve a book" data-es="Reservar un libro">Reserve a book</h1>
+    <p class="lead mb-0" data-en="We keep your copy behind the counter for three days. Pay when you collect — no card needed now."
+       data-es="Guardamos tu ejemplar tras el mostrador durante tres días. Paga al recoger, sin tarjeta ahora.">We keep your copy behind the counter for three days. Pay when you collect — no card needed now.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <form method="post" action="{{ url_for('reserve') }}" novalidate class="form-panel">
+        <div class="mb-3">
+          <label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label>
+          <input class="form-control {% if errors.name %}is-invalid{% endif %}" id="name" name="name"
+                 value="{{ values.name }}" autocomplete="name" required
+                 placeholder="e.g. Alex Reader" data-en-ph="e.g. Alex Reader" data-es-ph="p. ej. Alex Lector">
+          {% if errors.name %}<div class="invalid-feedback" data-en="Please tell us your name." data-es="Cuéntanos tu nombre, por favor.">Please tell us your name.</div>{% endif %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+          <input class="form-control {% if errors.email %}is-invalid{% endif %}" id="email" name="email" type="email"
+                 value="{{ values.email }}" autocomplete="email" required
+                 placeholder="you@example.com" data-en-ph="you@example.com" data-es-ph="tu@ejemplo.com">
+          {% if errors.email %}<div class="invalid-feedback" data-en="Please enter a valid email address." data-es="Introduce un correo válido, por favor.">Please enter a valid email address.</div>{% endif %}
+        </div>
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="book" data-en="Book" data-es="Libro">Book</label>
+            <select class="form-select {% if errors.book %}is-invalid{% endif %}" id="book" name="book" required>
+              <option value="" data-en="Choose a book…" data-es="Elige un libro…">Choose a book…</option>
+              {% for book in books %}
+              <option value="{{ book.slug }}" {% if values.book == book.slug %}selected{% endif %}>
+                {{ book.title }} — {{ book.author }} (€{{ "%.2f"|format(book.price) }})
+              </option>
+              {% endfor %}
+            </select>
+            {% if errors.book %}<div class="invalid-feedback" data-en="Please choose a book from the catalogue." data-es="Elige un libro del catálogo, por favor.">Please choose a book from the catalogue.</div>{% endif %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="copies" data-en="Copies (1–5)" data-es="Ejemplares (1–5)">Copies (1–5)</label>
+            <input class="form-control {% if errors.copies %}is-invalid{% endif %}" id="copies" name="copies"
+                   type="number" min="1" max="5" value="{{ values.copies }}" required>
+            {% if errors.copies %}<div class="invalid-feedback" data-en="Between 1 and 5 copies." data-es="Entre 1 y 5 ejemplares.">Between 1 and 5 copies.</div>{% endif %}
+          </div>
+        </div>
+        <div class="mb-4 mt-3">
+          <label class="form-label" for="note" data-en="Note (optional)" data-es="Nota (opcional)">Note (optional)</label>
+          <textarea class="form-control" id="note" name="note" rows="3"
+                    placeholder="Gift wrapping, a dedication…" data-en-ph="Gift wrapping, a dedication…"
+                    data-es-ph="Envoltorio de regalo, una dedicatoria…">{{ values.note }}</textarea>
+        </div>
+        <button class="btn btn-burgundy btn-lg w-100" type="submit"
+                data-en="Confirm reservation" data-es="Confirmar reserva">Confirm reservation</button>
+        <p class="small text-muted text-center mt-3 mb-0"
+           data-en="Demo form: nothing is sent anywhere; reservations live in the server's memory."
+           data-es="Formulario de demostración: no se envía nada; las reservas viven en la memoria del servidor.">Demo form: nothing is sent anywhere; reservations live in the server's memory.</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

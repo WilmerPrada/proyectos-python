@@ -1,0 +1,25 @@
+<article class="card book-card h-100">
+  <a class="cover {{ book.cover }}" href="{{ url_for('book_detail', slug=book.slug) }}"
+     aria-label="{{ book.title }}">
+    <span class="cover-frame">
+      <span class="cover-genre" data-en="{{ genres[book.genre].en }}" data-es="{{ genres[book.genre].es }}">{{ genres[book.genre].en }}</span>
+      <span class="cover-title">{{ book.title }}</span>
+      <span class="cover-rule" aria-hidden="true"></span>
+      <span class="cover-author">{{ book.author }}</span>
+    </span>
+    {% if book.badge_en %}
+    <span class="cover-badge" data-en="{{ book.badge_en }}" data-es="{{ book.badge_es }}">{{ book.badge_en }}</span>
+    {% endif %}
+  </a>
+  <div class="card-body d-flex flex-column">
+    <h3 class="h5 card-title mb-1">
+      <a class="book-link" href="{{ url_for('book_detail', slug=book.slug) }}">{{ book.title }}</a>
+    </h3>
+    <p class="book-author mb-2"><span data-en="by" data-es="de">by</span> {{ book.author }}</p>
+    <p class="card-text book-desc" data-en="{{ book.desc_en }}" data-es="{{ book.desc_es }}">{{ book.desc_en }}</p>
+    <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+      <span class="price">€{{ "%.2f"|format(book.price) }}</span>
+      <span class="rating" aria-label="Rating {{ book.rating }}">★ {{ book.rating }}</span>
+    </div>
+  </div>
+</article>

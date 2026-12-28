@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}About — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="Our story" data-es="Nuestra historia">Our story</p>
+    <h1 class="section-title" data-en="A bookshop with a fireplace" data-es="Una librería con chimenea">A bookshop with a fireplace</h1>
+    <p class="lead mb-0" data-en="Chapter &amp; Ember opened in 2008 in a former bakery on Lantern Lane. The ovens are gone; the warmth stayed."
+       data-es="Chapter &amp; Ember abrió en 2008 en una antigua panadería de la calle del Farol. Los hornos se fueron; el calor se quedó.">Chapter &amp; Ember opened in 2008 in a former bakery on Lantern Lane. The ovens are gone; the warmth stayed.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <h2 class="h3" data-en="How we choose our books" data-es="Cómo elegimos nuestros libros">How we choose our books</h2>
+      <p data-en="Every title on our shelves was read, argued over and loved by at least one of our booksellers. We stock the classics, champion new voices and keep a whole wall for local authors."
+         data-es="Cada título de nuestras estanterías fue leído, discutido y amado por al menos uno de nuestros libreros. Tenemos los clásicos, apoyamos voces nuevas y dedicamos una pared entera a autores locales.">Every title on our shelves was read, argued over and loved by at least one of our booksellers. We stock the classics, champion new voices and keep a whole wall for local authors.</p>
+      <p data-en="If we do not have the book you are looking for, we will order it and call you when it arrives — usually within two days."
+         data-es="Si no tenemos el libro que buscas, lo pediremos y te llamaremos cuando llegue, normalmente en dos días.">If we do not have the book you are looking for, we will order it and call you when it arrives — usually within two days.</p>
+
+      <h2 class="h3 mt-5" data-en="What we believe" data-es="En qué creemos">What we believe</h2>
+      <ul class="belief-list">
+        <li data-en="Reading slowly is a skill worth protecting." data-es="Leer despacio es una habilidad que merece protegerse.">Reading slowly is a skill worth protecting.</li>
+        <li data-en="A bookshop should be a living room for its neighbourhood." data-es="Una librería debe ser el salón de su barrio.">A bookshop should be a living room for its neighbourhood.</li>
+        <li data-en="Children who choose their own books become adults who read." data-es="Los niños que eligen sus libros se convierten en adultos que leen.">Children who choose their own books become adults who read.</li>
+        <li data-en="Recommendations beat algorithms, every time." data-es="Las recomendaciones ganan a los algoritmos, siempre.">Recommendations beat algorithms, every time.</li>
+      </ul>
+    </div>
+    <div class="col-lg-5">
+      <aside class="info-panel">
+        <h2 class="h4" data-en="Visit us" data-es="Visítanos">Visit us</h2>
+        <ul class="list-unstyled mb-4">
+          <li>📍 <span data-en="14 Lantern Lane, Old Town" data-es="Calle del Farol 14, casco antiguo">14 Lantern Lane, Old Town</span></li>
+          <li>🕰️ <span data-en="Mon–Sat 9:30–20:00 · Sun 10:00–14:00" data-es="Lun–sáb 9:30–20:00 · Dom 10:00–14:00">Mon–Sat 9:30–20:00 · Sun 10:00–14:00</span></li>
+          <li>☕ <span data-en="Reading room and tea corner upstairs" data-es="Sala de lectura y rincón de té en la planta alta">Reading room and tea corner upstairs</span></li>
+          <li>♿ <span data-en="Step-free access on the ground floor" data-es="Acceso sin escalones en la planta baja">Step-free access on the ground floor</span></li>
+        </ul>
+        <a class="btn btn-burgundy w-100" href="{{ url_for('contact') }}"
+           data-en="Contact the shop" data-es="Contactar con la librería">Contact the shop</a>
+      </aside>
+      <aside class="quote-panel mt-4">
+        <blockquote class="mb-2" data-en="“The kind of place that makes a street feel like home.”"
+                    data-es="«El tipo de lugar que hace que una calle se sienta como casa».">“The kind of place that makes a street feel like home.”</blockquote>
+        <figcaption data-en="— A regular since 2009" data-es="— Una clienta desde 2009">— A regular since 2009</figcaption>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

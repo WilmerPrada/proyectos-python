@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reservation confirmed — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 text-center">
+      <p class="success-icon" aria-hidden="true">🔖</p>
+      <h1 class="section-title" data-en="Your book is waiting for you" data-es="Tu libro te está esperando">Your book is waiting for you</h1>
+      <p class="lead">
+        <span data-en="Thank you," data-es="Gracias,">Thank you,</span> {{ reservation.name }}.
+        <span data-en="We have set aside" data-es="Hemos apartado">We have set aside</span>
+        <strong>{{ reservation.copies }} × “{{ reservation.book }}”</strong>
+        <span data-en="behind the counter for three days." data-es="tras el mostrador durante tres días.">behind the counter for three days.</span>
+      </p>
+      <p class="reservation-code">
+        <span data-en="Reservation code" data-es="Código de reserva">Reservation code</span>:
+        <strong>{{ reservation.code }}</strong>
+      </p>
+      <p data-en="Show this code at the counter when you collect your book. Pay in store — card or cash."
+         data-es="Muestra este código en el mostrador al recoger tu libro. Paga en tienda, con tarjeta o en efectivo.">Show this code at the counter when you collect your book. Pay in store — card or cash.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+        <a class="btn btn-burgundy" href="{{ url_for('catalogue') }}"
+           data-en="Keep browsing" data-es="Seguir explorando">Keep browsing</a>
+        <a class="btn btn-outline-burgundy" href="{{ url_for('index') }}"
+           data-en="Back home" data-es="Volver al inicio">Back home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

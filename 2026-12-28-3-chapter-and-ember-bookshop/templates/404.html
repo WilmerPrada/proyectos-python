@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="container py-5 text-center">
+  <p class="empty-icon" aria-hidden="true">📕</p>
+  <h1 class="section-title" data-en="This chapter is missing" data-es="Falta este capítulo">This chapter is missing</h1>
+  <p class="lead" data-en="The page you are looking for has slipped off the shelf (error 404)."
+     data-es="La página que buscas se ha caído de la estantería (error 404).">The page you are looking for has slipped off the shelf (error 404).</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    <a class="btn btn-burgundy" href="{{ url_for('index') }}" data-en="Back home" data-es="Volver al inicio">Back home</a>
+    <a class="btn btn-outline-burgundy" href="{{ url_for('catalogue') }}" data-en="Browse the catalogue" data-es="Ver el catálogo">Browse the catalogue</a>
+  </div>
+</section>
+{% endblock %}

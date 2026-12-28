@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5 py-5">
+      <div class="col-lg-6">
+        <p class="eyebrow" data-en="Independent bookshop · Est. 2008" data-es="Librería independiente · Desde 2008">Independent bookshop · Est. 2008</p>
+        <h1 class="hero-title">
+          <span data-en="Find the book" data-es="Encuentra el libro">Find the book</span><br>
+          <em data-en="that finds you." data-es="que te encuentra a ti.">that finds you.</em>
+        </h1>
+        <p class="lead hero-lead"
+           data-en="Shelves of fiction, mystery, fantasy and poetry, a reading room with armchairs by the fire, and booksellers who actually read the books."
+           data-es="Estanterías de ficción, misterio, fantasía y poesía, una sala de lectura con sillones junto al fuego y libreros que de verdad leen los libros.">Shelves of fiction, mystery, fantasy and poetry, a reading room with armchairs by the fire, and booksellers who actually read the books.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-burgundy btn-lg" href="{{ url_for('catalogue') }}"
+             data-en="Browse the catalogue" data-es="Ver el catálogo">Browse the catalogue</a>
+          <a class="btn btn-outline-burgundy btn-lg" href="{{ url_for('events') }}"
+             data-en="This month's events" data-es="Eventos del mes">This month's events</a>
+        </div>
+        <ul class="hero-points list-unstyled mt-4">
+          <li data-en="✓ Reserve online, collect in store" data-es="✓ Reserva en línea y recoge en tienda">✓ Reserve online, collect in store</li>
+          <li data-en="✓ Reading clubs every week" data-es="✓ Clubes de lectura cada semana">✓ Reading clubs every week</li>
+          <li data-en="✓ Gift wrapping always free" data-es="✓ Envoltorio de regalo siempre gratis">✓ Gift wrapping always free</li>
+        </ul>
+      </div>
+      <div class="col-lg-6" aria-hidden="true">
+        <div class="shelf-scene">
+          <div class="shelf-row">
+            <span class="spine spine-1"></span><span class="spine spine-2"></span>
+            <span class="spine spine-3"></span><span class="spine spine-4"></span>
+            <span class="spine spine-5 lean"></span><span class="spine spine-6"></span>
+            <span class="spine spine-7"></span>
+          </div>
+          <div class="shelf-board"></div>
+          <div class="shelf-row">
+            <span class="spine spine-8"></span><span class="spine spine-9"></span>
+            <span class="spine spine-10"></span><span class="stack"></span>
+            <span class="spine spine-11"></span><span class="spine spine-12"></span>
+          </div>
+          <div class="shelf-board"></div>
+          <p class="shelf-note" data-en="“A room without books is like a body without a soul.”"
+             data-es="«Una habitación sin libros es como un cuerpo sin alma».">“A room without books is like a body without a soul.”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="row text-center g-4 py-4">
+      <div class="col-6 col-md-3">
+        <p class="stat-num"><span data-count="{{ stats.titles }}">0</span>+</p>
+        <p class="stat-label" data-en="Titles on our shelves" data-es="Títulos en las estanterías">Titles on our shelves</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-num"><span data-count="{{ stats.events }}">0</span></p>
+        <p class="stat-label" data-en="Events every year" data-es="Eventos cada año">Events every year</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-num"><span data-count="{{ stats.readers }}">0</span></p>
+        <p class="stat-label" data-en="Reading club members" data-es="Miembros del club de lectura">Reading club members</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-num"><span data-count="{{ stats.years }}">0</span></p>
+        <p class="stat-label" data-en="Years on Lantern Lane" data-es="Años en la calle del Farol">Years on Lantern Lane</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+      <p class="eyebrow" data-en="This week" data-es="Esta semana">This week</p>
+      <h2 class="section-title" data-en="Loved by our booksellers" data-es="Los favoritos de nuestros libreros">Loved by our booksellers</h2>
+    </div>
+    <a class="btn btn-outline-burgundy" href="{{ url_for('catalogue') }}"
+       data-en="See all books →" data-es="Ver todos los libros →">See all books →</a>
+  </div>
+  <div class="row g-4">
+    {% for book in featured %}
+    <div class="col-md-6 col-lg-4">{% include "_book_card.html" %}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="genres-band">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="Wander the shelves" data-es="Pasea por las estanterías">Wander the shelves</p>
+    <h2 class="section-title mb-4" data-en="Browse by genre" data-es="Explora por género">Browse by genre</h2>
+    <div class="row g-3">
+      {% for key, genre in genres.items() %}
+      <div class="col-6 col-md-4 col-lg-2">
+        <a class="genre-tile" href="{{ url_for('catalogue', genre=key) }}">
+          <span class="genre-icon" aria-hidden="true">{{ genre.icon }}</span>
+          <span data-en="{{ genre.en }}" data-es="{{ genre.es }}">{{ genre.en }}</span>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <p class="eyebrow" data-en="More than a shop" data-es="Más que una tienda">More than a shop</p>
+  <h2 class="section-title mb-4" data-en="Gatherings among the shelves" data-es="Encuentros entre estanterías">Gatherings among the shelves</h2>
+  <div class="row g-4">
+    {% for event in events %}
+    <div class="col-md-4">
+      <article class="event-card h-100">
+        <p class="event-icon" aria-hidden="true">{{ event.icon }}</p>
+        <h3 class="h5" data-en="{{ event.title_en }}" data-es="{{ event.title_es }}">{{ event.title_en }}</h3>
+        <p class="event-when" data-en="{{ event.when_en }}" data-es="{{ event.when_es }}">{{ event.when_en }}</p>
+        <p data-en="{{ event.desc_en }}" data-es="{{ event.desc_es }}">{{ event.desc_en }}</p>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4">
+    <a class="btn btn-burgundy" href="{{ url_for('events') }}"
+       data-en="All events" data-es="Todos los eventos">All events</a>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container py-5 text-center">
+    <h2 class="cta-title" data-en="Looking for a particular title?" data-es="¿Buscas un título concreto?">Looking for a particular title?</h2>
+    <p class="cta-text" data-en="Reserve any book from the catalogue and we will keep it behind the counter for three days."
+       data-es="Reserva cualquier libro del catálogo y te lo guardaremos tras el mostrador durante tres días.">Reserve any book from the catalogue and we will keep it behind the counter for three days.</p>
+    <a class="btn btn-brass btn-lg" href="{{ url_for('reserve') }}"
+       data-en="Reserve a book" data-es="Reservar un libro">Reserve a book</a>
+  </div>
+</section>
+
+{% endblock %}

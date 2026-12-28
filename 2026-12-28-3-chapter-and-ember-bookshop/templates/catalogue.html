@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Catalogue — Chapter &amp; Ember{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container py-5">
+    <p class="eyebrow" data-en="The shelves" data-es="Las estanterías">The shelves</p>
+    <h1 class="section-title" data-en="Book catalogue" data-es="Catálogo de libros">Book catalogue</h1>
+    <p class="lead mb-0" data-en="Filter by genre or search by title and author. Every book can be reserved for collection."
+       data-es="Filtra por género o busca por título y autor. Todos los libros se pueden reservar para recoger.">Filter by genre or search by title and author. Every book can be reserved for collection.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <form class="row g-2 align-items-end mb-4" method="get" action="{{ url_for('catalogue') }}" role="search">
+    <div class="col-md-5">
+      <label class="form-label" for="q" data-en="Search title or author" data-es="Buscar título o autor">Search title or author</label>
+      <input class="form-control" id="q" name="q" type="search" value="{{ query }}"
+             placeholder="e.g. Marwick" data-en-ph="e.g. Marwick" data-es-ph="p. ej. Marwick">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="genre" data-en="Genre" data-es="Género">Genre</label>
+      <select class="form-select" id="genre" name="genre">
+        <option value="" data-en="All genres" data-es="Todos los géneros">All genres</option>
+        {% for key, genre in genres.items() %}
+        <option value="{{ key }}" {% if active_genre == key %}selected{% endif %}
+                data-en="{{ genre.en }}" data-es="{{ genre.es }}">{{ genre.en }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn btn-burgundy flex-grow-1" type="submit" data-en="Search" data-es="Buscar">Search</button>
+      <a class="btn btn-outline-burgundy" href="{{ url_for('catalogue') }}" data-en="Clear" data-es="Limpiar">Clear</a>
+    </div>
+  </form>
+
+  <div class="d-flex flex-wrap gap-2 mb-4" aria-label="Genre shortcuts">
+    <a class="chip {% if not active_genre %}chip-active{% endif %}" href="{{ url_for('catalogue') }}"
+       data-en="All" data-es="Todos">All</a>
+    {% for key, genre in genres.items() %}
+    <a class="chip {% if active_genre == key %}chip-active{% endif %}"
+       href="{{ url_for('catalogue', genre=key) }}">{{ genre.icon }}
+      <span data-en="{{ genre.en }}" data-es="{{ genre.es }}">{{ genre.en }}</span></a>
+    {% endfor %}
+  </div>
+
+  <p class="results-note">
+    <strong>{{ books|length }}</strong>
+    <span data-en="book(s) found" data-es="libro(s) encontrado(s)">book(s) found</span>
+  </p>
+
+  {% if books %}
+  <div class="row g-4">
+    {% for book in books %}
+    <div class="col-md-6 col-lg-4">{% include "_book_card.html" %}</div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state text-center py-5">
+    <p class="empty-icon" aria-hidden="true">🕸️</p>
+    <h2 class="h4" data-en="That shelf is empty" data-es="Esa estantería está vacía">That shelf is empty</h2>
+    <p data-en="No books match your search. Try another title, author or genre."
+       data-es="Ningún libro coincide con tu búsqueda. Prueba con otro título, autor o género.">No books match your search. Try another title, author or genre.</p>
+    <a class="btn btn-burgundy" href="{{ url_for('catalogue') }}" data-en="Show everything" data-es="Mostrar todo">Show everything</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
