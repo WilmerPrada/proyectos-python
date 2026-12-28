@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}StockPilot{% endblock %} · StockPilot</title>
+<meta name="description" content="StockPilot: a short professional inventory platform built with Python, Flask and SQLite by Wilmer Prada.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sp-nav sticky-top">
+ <div class="container">
+  <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">📦 StockPilot</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav">
+   <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}" data-en="Dashboard" data-es="Panel">Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('products') }}" data-en="Products" data-es="Productos">Products</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('suppliers') }}" data-en="Suppliers" data-es="Proveedores">Suppliers</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('movements') }}" data-en="Movements" data-es="Movimientos">Movements</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('help_page') }}" data-en="Help" data-es="Ayuda">Help</a></li>
+   </ul>
+   <a class="btn btn-warning btn-sm fw-bold me-2" href="{{ url_for('product_new') }}" data-en="+ New product" data-es="+ Nuevo producto">+ New product</a>
+   <button id="langToggle" type="button" class="btn btn-outline-light btn-sm fw-bold" aria-label="Traducir al español">ES</button>
+  </div>
+ </div>
+</nav>
+<main class="container py-4">
+{% with messages=get_flashed_messages(with_categories=true) %}
+ {% for cat,msg in messages %}<div class="alert alert-{{cat}} alert-dismissible fade show" role="alert">{{msg}}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer class="sp-footer"><div class="container d-flex flex-wrap justify-content-between gap-2">
+<span>© 2026 Wilmer Prada. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></span>
+<span data-en="Fictional demo data · Python · Flask · SQLite · Bootstrap 5" data-es="Datos ficticios de demostración · Python · Flask · SQLite · Bootstrap 5">Fictional demo data · Python · Flask · SQLite · Bootstrap 5</span>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+</body></html>

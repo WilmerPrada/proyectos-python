@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}{{product.name}}{% endblock %}{% block content %}
+<a href="{{url_for('products')}}" class="small">← <span data-en="Back to products" data-es="Volver a productos">Back to products</span></a>
+<div class="row g-4 mt-1"><div class="col-lg-7"><div class="card h-100"><div class="card-body p-4">
+ <span class="badge text-bg-dark">{{product.sku}}</span>
+ <span class="badge {{'text-bg-danger' if product.stock<=product.reorder_level else 'text-bg-success'}}">{{product.stock}} <span data-en="in stock" data-es="en stock">in stock</span></span>
+ <h1 class="h2 mt-2">{{product.name}}</h1>
+ <dl class="row mb-0">
+  <dt class="col-sm-4" data-en="Category" data-es="Categoría">Category</dt><dd class="col-sm-8">{{product.category_name}}</dd>
+  <dt class="col-sm-4" data-en="Supplier" data-es="Proveedor">Supplier</dt><dd class="col-sm-8">{{product.supplier_name}}</dd>
+  <dt class="col-sm-4" data-en="Price" data-es="Precio">Price</dt><dd class="col-sm-8">€{{'%.2f'|format(product.price)}}</dd>
+  <dt class="col-sm-4" data-en="Stock value" data-es="Valor en stock">Stock value</dt><dd class="col-sm-8">€{{'%.2f'|format(product.price*product.stock)}}</dd>
+  <dt class="col-sm-4" data-en="Reorder level" data-es="Nivel de reposición">Reorder level</dt><dd class="col-sm-8">{{product.reorder_level}}</dd>
+  <dt class="col-sm-4" data-en="Location" data-es="Ubicación">Location</dt><dd class="col-sm-8">{{product.location or '—'}}</dd>
+ </dl>
+ <div class="d-flex gap-2 mt-3">
+  <a class="btn btn-warning fw-bold" href="{{url_for('product_edit',product_id=product.id)}}" data-en="Edit product" data-es="Editar producto">Edit product</a>
+  <form method="post" action="{{url_for('product_delete',product_id=product.id)}}" onsubmit="return confirm('Delete this product?')"><button class="btn btn-outline-danger" data-en="Delete" data-es="Eliminar">Delete</button></form>
+ </div>
+</div></div></div>
+<div class="col-lg-5">
+ <div class="card mb-4"><div class="card-body">
+  <h2 class="h5" data-en="Record a stock movement" data-es="Registrar un movimiento">Record a stock movement</h2>
+  <form method="post" action="{{url_for('product_move',product_id=product.id)}}"><div class="row g-2">
+   <div class="col-5"><select class="form-select" name="kind" aria-label="Type"><option value="in" data-en="Stock in" data-es="Entrada">Stock in</option><option value="out" data-en="Stock out" data-es="Salida">Stock out</option></select></div>
+   <div class="col-3"><input class="form-control" type="number" name="quantity" min="1" required aria-label="Quantity"></div>
+   <div class="col-4 d-grid"><button class="btn btn-dark" data-en="Save" data-es="Guardar">Save</button></div>
+   <div class="col-12"><input class="form-control" name="note" maxlength="120" data-en-ph="Note (optional)" data-es-ph="Nota (opcional)" placeholder="Note (optional)"></div>
+  </div></form>
+ </div></div>
+ <div class="card"><div class="card-body"><h2 class="h5" data-en="Movement history" data-es="Historial de movimientos">Movement history</h2>
+ <ul class="list-group list-group-flush">{% for m in movements %}<li class="list-group-item d-flex justify-content-between"><span>{{m.note}}<div class="text-muted small">{{m.created_at}}</div></span><span class="badge {{'text-bg-success' if m.quantity>=0 else 'text-bg-secondary'}}">{{'%+d'|format(m.quantity)}}</span></li>{% else %}<li class="list-group-item text-muted" data-en="No movements yet." data-es="Aún no hay movimientos.">No movements yet.</li>{% endfor %}</ul>
+ </div></div>
+</div></div>{% endblock %}

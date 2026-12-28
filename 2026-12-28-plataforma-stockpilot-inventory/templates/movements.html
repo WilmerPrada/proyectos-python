@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Movements{% endblock %}{% block content %}
+<h1 class="h3 mb-3" data-en="Stock movements" data-es="Movimientos de stock">Stock movements</h1>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th data-en="Date" data-es="Fecha">Date</th><th data-en="Product" data-es="Producto">Product</th><th data-en="Type" data-es="Tipo">Type</th><th class="text-end" data-en="Quantity" data-es="Cantidad">Quantity</th><th data-en="Note" data-es="Nota">Note</th></tr></thead>
+<tbody>{% for m in movements %}<tr><td class="text-muted small">{{m.created_at}}</td><td><a href="{{url_for('product_detail',product_id=m.product_id)}}">{{m.product_name}}</a> <code>{{m.sku}}</code></td><td>{{m.kind}}</td><td class="text-end"><span class="badge {{'text-bg-success' if m.quantity>=0 else 'text-bg-secondary'}}">{{'%+d'|format(m.quantity)}}</span></td><td>{{m.note}}</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

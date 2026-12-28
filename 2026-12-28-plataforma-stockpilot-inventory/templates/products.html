@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Products{% endblock %}{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+ <h1 class="h3 mb-0" data-en="Products" data-es="Productos">Products</h1>
+ <a class="btn btn-warning fw-bold" href="{{url_for('product_new')}}" data-en="+ New product" data-es="+ Nuevo producto">+ New product</a></div>
+<form class="card card-body mb-3" method="get" role="search"><div class="row g-2">
+ <div class="col-md-5"><input class="form-control" name="q" value="{{q}}" data-en-ph="Search name, SKU or location…" data-es-ph="Busca nombre, SKU o ubicación…" placeholder="Search name, SKU or location…" aria-label="Search"></div>
+ <div class="col-md-3"><select class="form-select" name="category" aria-label="Category"><option value="" data-en="All categories" data-es="Todas las categorías">All categories</option>{% for c in categories %}<option value="{{c.id}}" {{'selected' if category==c.id|string}}>{{c.name}}</option>{% endfor %}</select></div>
+ <div class="col-md-2"><select class="form-select" name="status" aria-label="Status"><option value="" data-en="Any status" data-es="Cualquier estado">Any status</option><option value="low" {{'selected' if status=='low'}} data-en="Low stock" data-es="Stock bajo">Low stock</option><option value="ok" {{'selected' if status=='ok'}} data-en="In stock" data-es="En stock">In stock</option></select></div>
+ <div class="col-md-2 d-grid"><button class="btn btn-dark" data-en="Filter" data-es="Filtrar">Filter</button></div>
+</div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th>SKU</th><th data-en="Product" data-es="Producto">Product</th><th data-en="Category" data-es="Categoría">Category</th><th data-en="Supplier" data-es="Proveedor">Supplier</th><th class="text-end" data-en="Price" data-es="Precio">Price</th><th class="text-end">Stock</th><th></th></tr></thead>
+<tbody>{% for p in products %}<tr>
+<td><code>{{p.sku}}</code></td><td><a class="fw-semibold" href="{{url_for('product_detail',product_id=p.id)}}">{{p.name}}</a><div class="text-muted small">{{p.location}}</div></td>
+<td>{{p.category_name}}</td><td>{{p.supplier_name}}</td><td class="text-end">€{{'%.2f'|format(p.price)}}</td>
+<td class="text-end"><span class="badge {{'text-bg-danger' if p.stock<=p.reorder_level else 'text-bg-success'}}">{{p.stock}}</span></td>
+<td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{{url_for('product_edit',product_id=p.id)}}" data-en="Edit" data-es="Editar">Edit</a></td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted py-4" data-en="No products match your filters." data-es="Ningún producto coincide con tus filtros.">No products match your filters.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

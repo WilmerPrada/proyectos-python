@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+ <p class="eyebrow" data-en="Inventory platform" data-es="Plataforma de inventario">Inventory platform</p>
+ <h1 data-en="Know what you have. Reorder before you run out." data-es="Sabe lo que tienes. Repón antes de quedarte sin stock.">Know what you have. Reorder before you run out.</h1>
+ <p class="lead mb-0" data-en="Products, suppliers and every stock movement, stored in SQLite and managed from a clean, fast interface." data-es="Productos, proveedores y cada movimiento de stock, guardados en SQLite y gestionados desde una interfaz limpia y rápida.">Products, suppliers and every stock movement, stored in SQLite and managed from a clean, fast interface.</p>
+</section>
+<div class="row g-3 mb-4">
+ {% for label,es,value,icon in [("Products","Productos",stats.products,"🧾"),("Units in stock","Unidades en stock",stats.units,"📦"),("Stock value (€)","Valor del stock (€)","%.2f"|format(stats.value),"💶"),("Low-stock alerts","Alertas de stock bajo",stats.low,"⚠️"),("Suppliers","Proveedores",stats.suppliers,"🚚"),("Movements","Movimientos",stats.movements,"🔁")] %}
+ <div class="col-6 col-lg-2"><div class="stat card h-100"><div class="card-body"><div class="fs-3">{{icon}}</div><div class="fs-3 fw-bold">{{value}}</div><div class="text-muted small" data-en="{{label}}" data-es="{{es}}">{{label}}</div></div></div></div>
+ {% endfor %}
+</div>
+<div class="row g-4">
+ <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+  <h2 class="h5" data-en="⚠️ Needs reordering" data-es="⚠️ Necesita reposición">⚠️ Needs reordering</h2>
+  {% if low_stock %}<ul class="list-group list-group-flush">{% for p in low_stock %}<li class="list-group-item d-flex justify-content-between"><a href="{{url_for('product_detail',product_id=p.id)}}">{{p.name}}</a><span class="badge text-bg-danger">{{p.stock}} / {{p.reorder_level}}</span></li>{% endfor %}</ul>
+  {% else %}<p class="text-muted" data-en="Everything is above its reorder level." data-es="Todo está por encima de su nivel de reposición.">Everything is above its reorder level.</p>{% endif %}
+ </div></div></div>
+ <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+  <h2 class="h5" data-en="🔁 Latest movements" data-es="🔁 Últimos movimientos">🔁 Latest movements</h2>
+  <ul class="list-group list-group-flush">{% for m in recent %}<li class="list-group-item d-flex justify-content-between"><span>{{m.product_name}} <small class="text-muted">{{m.sku}}</small></span><span class="badge {{'text-bg-success' if m.quantity>=0 else 'text-bg-secondary'}}">{{'%+d'|format(m.quantity)}}</span></li>{% endfor %}</ul>
+ </div></div></div>
+</div>{% endblock %}
