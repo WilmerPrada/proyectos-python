@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ episode.title[lang] }} — Waveform{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<a class="back-link" href="{{ url_for('episodes') }}"><i class="bi bi-arrow-left"></i> {{ t.back }}</a>
+<div class="row g-5 align-items-center mt-2">
+<div class="col-lg-7 reveal">
+<p class="kicker">#{{ episode.number }} · {{ episode.category }} · {{ episode.date }}</p>
+<h1 class="display-mega smaller">{{ episode.title[lang] }}</h1>
+<p class="hero-lead">{{ episode.summary[lang] }}</p>
+<p class="guest big"><i class="bi bi-mic-fill"></i> {{ t.guests }}: <strong>{{ episode.guest }}</strong> · {{ episode.duration }} {{ t.minutes }}</p>
+</div>
+<div class="col-lg-5 reveal"><article class="featured-card grad-{{ episode.gradient }}">
+<div class="waveform" aria-hidden="true">{% for i in range(28) %}<span style="--i:{{ i }}"></span>{% endfor %}</div>
+<div class="player" data-player>
+<button class="btn btn-light play-btn" type="button" data-play aria-label="{{ t.play }}"><i class="bi bi-play-fill"></i></button>
+<div class="player-track"><div class="player-progress" data-progress></div></div>
+<span data-time>00:00 / {{ episode.duration }}:00</span></div>
+</article></div></div></div></section>
+<section class="section pt-2"><div class="container"><div class="row g-5">
+<div class="col-lg-7 reveal"><h2 class="display-section">{{ t.show_notes }}</h2>
+<ul class="notes-list">{% for note in episode.notes[lang] %}<li><i class="bi bi-check-circle-fill"></i> {{ note }}</li>{% endfor %}</ul></div>
+<div class="col-lg-5 reveal"><h2 class="display-section">{{ t.latest }}</h2>
+{% for item in related %}<a class="related-item" href="{{ url_for('episode_detail', slug=item.slug) }}">
+<span class="related-art grad-{{ item.gradient }}">#{{ item.number }}</span>
+<span><strong>{{ item.title[lang] }}</strong><small>{{ item.category }} · {{ item.duration }} {{ t.minutes }}</small></span>
+<i class="bi bi-arrow-up-right"></i></a>{% endfor %}</div>
+</div></div></section>
+{% endblock %}
