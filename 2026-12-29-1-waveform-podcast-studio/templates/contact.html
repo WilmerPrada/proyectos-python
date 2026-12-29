@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ t.nav_contact }} — Waveform{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container reveal">
+<p class="kicker"><i class="bi bi-envelope-fill"></i> WAVEFORM</p>
+<h1 class="display-mega">{{ t.contact_title }}</h1></div></section>
+<section class="section pt-2"><div class="container"><div class="row g-5">
+<div class="col-lg-5 reveal"><article class="featured-card grad-violet h-100">
+<div class="waveform" aria-hidden="true">{% for i in range(24) %}<span style="--i:{{ i }}"></span>{% endfor %}</div>
+<h2>{% if lang=='es' %}¿Invitado, patrocinio o una gran historia?{% else %}Guest, sponsorship or a great story?{% endif %}</h2>
+<p>{% if lang=='es' %}Escríbenos y el equipo de producción te responderá en 2 días laborables.{% else %}Write to us and the production team will reply within 2 business days.{% endif %}</p>
+<p class="guest"><i class="bi bi-geo-alt-fill"></i> Madrid, España</p></article></div>
+<div class="col-lg-7 reveal"><form class="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="name">{{ t.name }}</label>
+<input class="form-control form-control-lg" id="name" name="name" required></div>
+<div class="col-md-6"><label class="form-label" for="email">{{ t.email }}</label>
+<input class="form-control form-control-lg" id="email" name="email" type="email" required></div>
+<div class="col-12"><label class="form-label" for="topic">{{ t.topic }}</label>
+<select class="form-select form-select-lg" id="topic" name="topic">
+<option>{% if lang=='es' %}Proponer un invitado{% else %}Suggest a guest{% endif %}</option>
+<option>{% if lang=='es' %}Patrocinio{% else %}Sponsorship{% endif %}</option>
+<option>{% if lang=='es' %}Prensa{% else %}Press{% endif %}</option>
+<option>{% if lang=='es' %}Otro{% else %}Other{% endif %}</option></select></div>
+<div class="col-12"><label class="form-label" for="message">{{ t.message }}</label>
+<textarea class="form-control form-control-lg" id="message" name="message" rows="6" required minlength="10"></textarea></div>
+<div class="col-12"><button class="btn btn-wave btn-lg w-100" type="submit"><i class="bi bi-send-fill"></i> {{ t.send }}</button></div>
+</div></form></div></div></div></section>
+{% endblock %}
