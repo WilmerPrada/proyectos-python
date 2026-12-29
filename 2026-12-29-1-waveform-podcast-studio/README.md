@@ -75,3 +75,8 @@ gunicorn app:app
 ## © Copyright
 
 Copyright © 2026 Wilmer Prada. All rights reserved.
+
+
+## ▶️ Live demo
+
+**[Open the live demo](https://wilmerprada.github.io/proyectos-web/2026-12-29-1-waveform-podcast-studio/)** — an executable HTML/CSS/JavaScript version of this design, published with GitHub Pages from the [proyectos-web](https://github.com/WilmerPrada/proyectos-web/tree/main/2026-12-29-1-waveform-podcast-studio) repository. It replicates the fluid responsive layout and striking display lettering, with episode search and filtering, show notes, a simulated player, hosts, contact form validation and an ES/EN toggle.
