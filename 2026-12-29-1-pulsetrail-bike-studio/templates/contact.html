@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Contact — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+<p class="eyebrow" data-en="Contact" data-es="Contacto">Contact</p>
+<h1 data-en="Ask the studio" data-es="Pregunta al taller">Ask the studio</h1>
+</div></section>
+<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-7">
+{% if sent %}<div class="alert alert-success" role="alert" data-en="Message received. We usually reply within one working day." data-es="Mensaje recibido. Solemos responder en un día laborable.">Message received. We usually reply within one working day.</div>{% endif %}
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<form method="post" novalidate class="form-card">
+<div class="mb-3"><label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label><input id="name" name="name" class="form-control" autocomplete="name"></div>
+<div class="mb-3"><label class="form-label" for="email" data-en="Email" data-es="Correo electrónico">Email</label><input id="email" name="email" type="email" class="form-control" autocomplete="email"></div>
+<div class="mb-3"><label class="form-label" for="message" data-en="Message" data-es="Mensaje">Message</label><textarea id="message" name="message" rows="5" class="form-control"></textarea></div>
+<button class="btn btn-accent btn-lg w-100" type="submit" data-en="Send message" data-es="Enviar mensaje">Send message</button>
+</form>
+</div></div></div></section>
+{% endblock %}

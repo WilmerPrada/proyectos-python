@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+<a class="back-link" href="{{ url_for('services') }}" data-en="← All services" data-es="← Todos los servicios">← All services</a>
+<h1 class="mt-2">{{ service.icon }} {{ service.name }}</h1>
+<p class="lead">{{ service.summary }}</p>
+<p><span class="badge text-bg-light">{{ service.category }}</span> <span class="badge text-bg-light">{{ service.duration }}</span> <strong class="price light">€{{ service.price }}</strong></p>
+</div></section>
+<section class="section"><div class="container"><div class="row g-5">
+<div class="col-lg-7"><h2 data-en="What is included" data-es="Qué incluye">What is included</h2>
+<ul class="check-list">{% for item in service.details %}<li>{{ item }}</li>{% endfor %}</ul>
+<p class="text-secondary" data-en="We confirm the final price with you before any extra work. Parts, if needed, are quoted separately." data-es="Confirmamos el precio final contigo antes de cualquier trabajo extra. Las piezas, si hacen falta, se presupuestan aparte.">We confirm the final price with you before any extra work. Parts, if needed, are quoted separately.</p></div>
+<div class="col-lg-5"><div class="booking-box">
+<h2 class="h4" data-en="Ready to ride?" data-es="¿Listo para rodar?">Ready to ride?</h2>
+<p data-en="Pick a day and we will keep a workstand — or a bike — with your name on it." data-es="Elige un día y te guardaremos un caballete, o una bicicleta, con tu nombre.">Pick a day and we will keep a workstand — or a bike — with your name on it.</p>
+<a class="btn btn-accent btn-lg w-100" href="{{ url_for('book', service=service.slug) }}" data-en="Book this service" data-es="Reservar este servicio">Book this service</a>
+</div></div>
+</div>
+{% if related %}<h2 class="mt-5 mb-4" data-en="You may also like" data-es="También te puede interesar">You may also like</h2>
+<div class="row g-4">{% for s in related %}<div class="col-md-4">{% include "_card.html" %}</div>{% endfor %}</div>{% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}About — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+<p class="eyebrow" data-en="About us" data-es="Nosotros">About us</p>
+<h1 data-en="A small studio with muddy shoes and honest advice" data-es="Un taller pequeño, con zapatillas con barro y consejos honestos">A small studio with muddy shoes and honest advice</h1>
+</div></section>
+<section class="section"><div class="container"><div class="row g-5">
+<div class="col-lg-7">
+<p class="lead" data-en="PulseTrail started as a weekend repair stand. Twelve years on, we still believe a bike should be explained, not sold." data-es="PulseTrail empezó como un puesto de reparación de fin de semana. Doce años después, seguimos creyendo que una bicicleta se explica, no se vende.">PulseTrail started as a weekend repair stand. Twelve years on, we still believe a bike should be explained, not sold.</p>
+<p data-en="Every repair ends with a safety check and a short report. Every rental leaves with lights, a lock and a route that fits your day. And every fitting is written down, so your next bike can start from the same numbers." data-es="Cada reparación termina con una revisión de seguridad y un informe breve. Cada alquiler sale con luces, candado y una ruta a tu medida. Y cada ajuste queda por escrito, para que tu próxima bicicleta parta de los mismos números.">Every repair ends with a safety check and a short report. Every rental leaves with lights, a lock and a route that fits your day. And every fitting is written down, so your next bike can start from the same numbers.</p>
+</div>
+<div class="col-lg-5"><div class="booking-box">
+<h2 class="h4" data-en="How we work" data-es="Cómo trabajamos">How we work</h2>
+<ul class="check-list">
+<li data-en="Price confirmed before extra work" data-es="Precio confirmado antes de trabajos extra">Price confirmed before extra work</li>
+<li data-en="Old parts returned to you" data-es="Te devolvemos las piezas viejas">Old parts returned to you</li>
+<li data-en="Free re-check within 14 days" data-es="Revisión gratuita en 14 días">Free re-check within 14 days</li>
+</ul>
+<a class="btn btn-accent" href="{{ url_for('book') }}" data-en="Book a visit" data-es="Reservar una visita">Book a visit</a>
+</div></div>
+</div></div></section>
+{% endblock %}

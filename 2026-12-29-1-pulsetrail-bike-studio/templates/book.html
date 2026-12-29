@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Book — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+<p class="eyebrow" data-en="Booking" data-es="Reserva">Booking</p>
+<h1 data-en="Book a service or rental" data-es="Reserva un servicio o alquiler">Book a service or rental</h1>
+</div></section>
+<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-7">
+<form method="post" novalidate class="form-card">
+<div class="mb-3"><label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label>
+<input id="name" name="name" class="form-control {% if errors.name %}is-invalid{% endif %}" value="{{ values.get('name','') }}" autocomplete="name">
+{% if errors.name %}<div class="invalid-feedback">{{ errors.name }}</div>{% endif %}</div>
+<div class="mb-3"><label class="form-label" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+<input id="email" name="email" type="email" class="form-control {% if errors.email %}is-invalid{% endif %}" value="{{ values.get('email','') }}" autocomplete="email">
+{% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}</div>
+<div class="row"><div class="col-md-7 mb-3"><label class="form-label" for="service" data-en="Service" data-es="Servicio">Service</label>
+<select id="service" name="service" class="form-select {% if errors.service %}is-invalid{% endif %}">
+<option value="">Choose…</option>
+{% for s in services %}<option value="{{ s.slug }}" {% if values.get('service') == s.slug or preselect == s.slug %}selected{% endif %}>{{ s.name }} — €{{ s.price }}</option>{% endfor %}
+</select>{% if errors.service %}<div class="invalid-feedback">{{ errors.service }}</div>{% endif %}</div>
+<div class="col-md-5 mb-3"><label class="form-label" for="day" data-en="Day" data-es="Día">Day</label>
+<input id="day" name="day" type="date" min="{{ today }}" class="form-control {% if errors.day %}is-invalid{% endif %}" value="{{ values.get('day','') }}">
+{% if errors.day %}<div class="invalid-feedback">{{ errors.day }}</div>{% endif %}</div></div>
+<div class="mb-3"><label class="form-label" for="notes" data-en="Notes (optional)" data-es="Notas (opcional)">Notes (optional)</label>
+<textarea id="notes" name="notes" rows="3" class="form-control">{{ values.get('notes','') }}</textarea></div>
+<button class="btn btn-accent btn-lg w-100" type="submit" data-en="Confirm booking" data-es="Confirmar reserva">Confirm booking</button>
+</form>
+</div></div></div></section>
+{% endblock %}

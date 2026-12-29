@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="section top-space"><div class="container text-center">
+<p class="display-1 fw-bold" aria-hidden="true">404</p>
+<h1 data-en="This trail does not exist" data-es="Esta ruta no existe">This trail does not exist</h1>
+<p class="lead" data-en="The page may have moved. Head back to the studio and choose another route." data-es="La página puede haberse movido. Vuelve al taller y elige otra ruta.">The page may have moved. Head back to the studio and choose another route.</p>
+<a class="btn btn-accent btn-lg" href="{{ url_for('home') }}" data-en="Back to home" data-es="Volver al inicio">Back to home</a>
+</div></section>
+{% endblock %}

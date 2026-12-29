@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Services — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+<p class="eyebrow" data-en="Catalogue" data-es="Catálogo">Catalogue</p>
+<h1 data-en="Services & rentals" data-es="Servicios y alquileres">Services &amp; rentals</h1>
+<p class="lead" data-en="Filter by category or search — every price is shown before you book." data-es="Filtra por categoría o busca: cada precio se muestra antes de reservar.">Filter by category or search — every price is shown before you book.</p>
+</div></section>
+<section class="section"><div class="container">
+<form class="row g-2 mb-4" method="get" role="search">
+<div class="col-md-5"><label class="visually-hidden" for="q">Search services</label><input id="q" class="form-control" name="q" value="{{ query }}" placeholder="Search services…"></div>
+<div class="col-md-4"><label class="visually-hidden" for="category">Category</label>
+<select id="category" class="form-select" name="category">{% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-3 d-grid"><button class="btn btn-dark" type="submit" data-en="Filter" data-es="Filtrar">Filter</button></div>
+</form>
+{% if services %}<div class="row g-4">{% for s in services %}<div class="col-md-4 reveal">{% include "_card.html" %}</div>{% endfor %}</div>
+{% else %}<div class="alert alert-warning" role="alert" data-en="No services match that search. Try another word or category." data-es="Ningún servicio coincide con esa búsqueda. Prueba otra palabra o categoría.">No services match that search. Try another word or category.</div>{% endif %}
+</div></section>
+{% endblock %}

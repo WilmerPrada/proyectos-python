@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Booking confirmed — PulseTrail Bike Studio{% endblock %}
+{% block content %}
+<section class="section top-space"><div class="container"><div class="row justify-content-center"><div class="col-lg-7 text-center">
+<p class="display-4" aria-hidden="true">✅</p>
+<h1 data-en="Booking confirmed" data-es="Reserva confirmada">Booking confirmed</h1>
+<p class="lead"><span data-en="Thanks" data-es="Gracias">Thanks</span>, {{ booking.name }}. <strong>{{ service.name }}</strong> · {{ booking.day }}</p>
+<p><span data-en="Your confirmation code is" data-es="Tu código de confirmación es">Your confirmation code is</span> <code class="code">{{ booking.code }}</code></p>
+<a class="btn btn-accent btn-lg" href="{{ url_for('home') }}" data-en="Back to home" data-es="Volver al inicio">Back to home</a>
+</div></div></div></section>
+{% endblock %}
