@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ t.nav_hosts }} — Waveform{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container reveal">
+<p class="kicker"><i class="bi bi-mic-fill"></i> WAVEFORM</p>
+<h1 class="display-mega">{{ t.hosts_title }}</h1></div></section>
+<section class="section pt-2"><div class="container"><div class="row g-4">
+{% for host in hosts %}<div class="col-md-6 col-lg-4 reveal"><article class="host-card h-100">
+<div class="host-avatar grad-{{ host.gradient }}">{{ host.initials }}</div>
+<h2>{{ host.name }}</h2><p class="host-role">{{ host.role[lang] }}</p><p>{{ host.bio[lang] }}</p>
+<div class="waveform small" aria-hidden="true">{% for i in range(16) %}<span style="--i:{{ i }}"></span>{% endfor %}</div>
+</article></div>{% endfor %}</div></div></section>
+{% endblock %}
