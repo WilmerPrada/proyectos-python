@@ -1,3 +1,4 @@
+# © Wilmer Prada. All rights reserved.
 """Waveform Podcast Studio - a bilingual Flask podcast website.
 
 Copyright (c) 2026 Wilmer Prada. All rights reserved.
