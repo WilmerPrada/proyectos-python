@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ "New course" if mode == "new" else "Edit course" }} · LearnTrack Academy{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3"
+    data-en="{{ 'New course' if mode == 'new' else 'Edit course' }}"
+    data-es="{{ 'Nuevo curso' if mode == 'new' else 'Editar curso' }}">{{ "New course" if mode == "new" else "Edit course" }}</h1>
+
+<form method="post" novalidate class="card lt-card"><div class="card-body row g-3">
+  <div class="col-md-8">
+    <label class="form-label" for="title" data-en="Title *" data-es="Título *">Title *</label>
+    <input class="form-control {% if 'title' in errors %}is-invalid{% endif %}"
+           id="title" name="title" required minlength="3"
+           value="{{ course.get('title', '') }}"
+           data-en-ph="e.g. Python from Zero" data-es-ph="ej. Python desde cero"
+           placeholder="e.g. Python from Zero">
+    <div class="invalid-feedback" data-en="At least 3 characters." data-es="Al menos 3 caracteres.">At least 3 characters.</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="instructor" data-en="Instructor *" data-es="Docente *">Instructor *</label>
+    <input class="form-control {% if 'instructor' in errors %}is-invalid{% endif %}"
+           id="instructor" name="instructor" required minlength="3"
+           value="{{ course.get('instructor', '') }}">
+    <div class="invalid-feedback" data-en="At least 3 characters." data-es="Al menos 3 caracteres.">At least 3 characters.</div>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label" for="category" data-en="Category *" data-es="Categoría *">Category *</label>
+    <select class="form-select {% if 'category' in errors %}is-invalid{% endif %}" id="category" name="category" required>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if course.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label" for="level" data-en="Level *" data-es="Nivel *">Level *</label>
+    <select class="form-select {% if 'level' in errors %}is-invalid{% endif %}" id="level" name="level" required>
+      {% for lv in levels %}
+        <option value="{{ lv }}" {% if course.get('level') == lv %}selected{% endif %}>{{ lv }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="seats" data-en="Seats *" data-es="Plazas *">Seats *</label>
+    <input class="form-control {% if 'seats' in errors %}is-invalid{% endif %}"
+           id="seats" name="seats" type="number" min="1" required
+           value="{{ course.get('seats', 20) }}">
+    <div class="invalid-feedback" data-en="A positive number." data-es="Un número positivo.">A positive number.</div>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="price" data-en="Price (€) *" data-es="Precio (€) *">Price (€) *</label>
+    <input class="form-control {% if 'price' in errors %}is-invalid{% endif %}"
+           id="price" name="price" type="number" min="0" step="0.01" required
+           value="{{ course.get('price', '') }}">
+    <div class="invalid-feedback" data-en="Zero or more." data-es="Cero o más.">Zero or more.</div>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="starts_on" data-en="Starts on *" data-es="Fecha de inicio *">Starts on *</label>
+    <input class="form-control {% if 'starts_on' in errors %}is-invalid{% endif %}"
+           id="starts_on" name="starts_on" type="date" required
+           value="{{ course.get('starts_on', '') }}">
+    <div class="invalid-feedback" data-en="Pick a valid date." data-es="Elige una fecha válida.">Pick a valid date.</div>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="description" data-en="Description" data-es="Descripción">Description</label>
+    <textarea class="form-control" id="description" name="description" rows="3">{{ course.get('description', '') }}</textarea>
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn lt-btn" type="submit" data-en="Save course" data-es="Guardar curso">Save course</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('courses') }}"
+       data-en="Cancel" data-es="Cancelar">Cancel</a>
+  </div>
+</div></form>
+{% endblock %}

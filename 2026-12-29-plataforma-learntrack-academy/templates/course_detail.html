@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} · LearnTrack Academy{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{{ url_for('courses') }}"
+      data-en="Courses" data-es="Cursos">Courses</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ course.title }}</li>
+</ol></nav>
+
+<section class="card lt-card mb-3"><div class="card-body">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <h1 class="h3">{{ course.title }}</h1>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('course_edit', course_id=course.id) }}"
+         data-en="Edit" data-es="Editar">Edit</a>
+      <form method="post" action="{{ url_for('course_delete', course_id=course.id) }}"
+            onsubmit="return confirm(document.documentElement.lang === 'es' ? '¿Eliminar este curso y sus matrículas?' : 'Delete this course and its enrollments?');">
+        <button class="btn btn-outline-danger btn-sm" type="submit"
+                data-en="Delete" data-es="Eliminar">Delete</button>
+      </form>
+    </div>
+  </div>
+  <p class="text-muted">{{ course.description }}</p>
+  <ul class="list-unstyled row">
+    <li class="col-sm-6 col-lg-3">🏷️ {{ course.category }} · {{ course.level }}</li>
+    <li class="col-sm-6 col-lg-3">👩‍🏫 {{ course.instructor }}</li>
+    <li class="col-sm-6 col-lg-3">📅 <span data-en="Starts" data-es="Inicio">Starts</span> {{ course.starts_on }}</li>
+    <li class="col-sm-6 col-lg-3">💶 €{{ "%.2f"|format(course.price) }}</li>
+  </ul>
+  <div class="d-flex justify-content-between small">
+    <span data-en="Seats taken" data-es="Plazas ocupadas">Seats taken</span>
+    <span>{{ confirmed }} / {{ course.seats }}</span>
+  </div>
+  <div class="progress" role="progressbar" aria-valuenow="{{ confirmed }}"
+       aria-valuemin="0" aria-valuemax="{{ course.seats }}" aria-label="{{ course.title }}">
+    <div class="progress-bar" style="width: {{ (100 * confirmed / course.seats)|round(1) }}%"></div>
+  </div>
+</div></section>
+
+<section class="card lt-card"><div class="card-body">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="h5 mb-0" data-en="Enrolled students" data-es="Alumnos matriculados">Enrolled students</h2>
+    <a class="btn lt-btn btn-sm" href="{{ url_for('enrollments') }}"
+       data-en="Enroll a student" data-es="Matricular un alumno">Enroll a student</a>
+  </div>
+  <div class="table-responsive mt-3">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th data-en="Student" data-es="Alumno">Student</th>
+        <th data-en="City" data-es="Ciudad">City</th>
+        <th data-en="Status" data-es="Estado">Status</th>
+        <th data-en="Enrolled on" data-es="Matriculado el">Enrolled on</th>
+        <th><span class="visually-hidden" data-en="Actions" data-es="Acciones">Actions</span></th>
+      </tr></thead>
+      <tbody>
+        {% for r in roster %}
+        <tr>
+          <td><strong>{{ r.full_name }}</strong><br><span class="text-muted small">{{ r.email }}</span></td>
+          <td>{{ r.city }}</td>
+          <td><span class="badge lt-badge-{{ r.status|lower }}">{{ r.status }}</span></td>
+          <td>{{ r.enrolled_on }}</td>
+          <td class="text-end">
+            <form method="post" class="d-inline"
+                  action="{{ url_for('enrollment_delete', enrollment_id=r.id) }}"
+                  onsubmit="return confirm(document.documentElement.lang === 'es' ? '¿Quitar esta matrícula?' : 'Remove this enrollment?');">
+              <button class="btn btn-outline-danger btn-sm" type="submit"
+                      data-en="Remove" data-es="Quitar">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted"
+            data-en="Nobody is enrolled yet." data-es="Aún no hay matriculados.">Nobody is enrolled yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · LearnTrack Academy{% endblock %}
+{% block content %}
+<section class="lt-hero mb-4">
+  <h1 class="fw-bold" data-en="Courses, students and enrollments — in one place."
+      data-es="Cursos, alumnos y matrículas, en un solo lugar.">Courses, students and enrollments — in one place.</h1>
+  <p class="lead mb-3"
+     data-en="A short professional platform built with Python, Flask and SQLite. Every number below comes from the live database."
+     data-es="Una plataforma corta y profesional hecha con Python, Flask y SQLite. Cada cifra viene de la base de datos en vivo.">A short professional platform built with Python, Flask and SQLite. Every number below comes from the live database.</p>
+  <a class="btn btn-warning fw-bold" href="{{ url_for('course_new') }}"
+     data-en="+ New course" data-es="+ Nuevo curso">+ New course</a>
+  <a class="btn btn-outline-light" href="{{ url_for('enrollments') }}"
+     data-en="Enroll a student" data-es="Matricular un alumno">Enroll a student</a>
+</section>
+
+<section class="row g-3 mb-4" aria-label="Key figures">
+  <div class="col-6 col-lg-3"><div class="card lt-stat text-center py-3">
+    <div class="display-6">{{ stats.courses }}</div>
+    <div data-en="Courses" data-es="Cursos">Courses</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card lt-stat text-center py-3">
+    <div class="display-6">{{ stats.students }}</div>
+    <div data-en="Students" data-es="Alumnos">Students</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card lt-stat text-center py-3">
+    <div class="display-6">{{ stats.enrollments }}</div>
+    <div data-en="Confirmed enrollments" data-es="Matrículas confirmadas">Confirmed enrollments</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card lt-stat text-center py-3">
+    <div class="display-6">€{{ "%.0f"|format(stats.revenue) }}</div>
+    <div data-en="Enrollment value" data-es="Valor de matrículas">Enrollment value</div></div></div>
+</section>
+
+<section class="row g-3">
+  <div class="col-lg-6">
+    <div class="card lt-card"><div class="card-body">
+      <h2 class="h5" data-en="Most popular courses" data-es="Cursos más populares">Most popular courses</h2>
+      {% for c in popular %}
+        <div class="d-flex justify-content-between mt-3">
+          <a href="{{ url_for('course_detail', course_id=c.id) }}">{{ c.title }}</a>
+          <span class="text-muted">{{ c.enrolled }} / {{ c.seats }}</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuenow="{{ c.enrolled }}"
+             aria-valuemin="0" aria-valuemax="{{ c.seats }}" aria-label="{{ c.title }}">
+          <div class="progress-bar" style="width: {{ (100 * c.enrolled / c.seats)|round(1) }}%"></div>
+        </div>
+      {% else %}
+        <p class="text-muted" data-en="No courses yet." data-es="Aún no hay cursos.">No courses yet.</p>
+      {% endfor %}
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card lt-card"><div class="card-body">
+      <h2 class="h5" data-en="Latest enrollments" data-es="Matrículas recientes">Latest enrollments</h2>
+      <ul class="list-group list-group-flush">
+        {% for e in recent %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span><strong>{{ e.full_name }}</strong> →
+              <a href="{{ url_for('course_detail', course_id=e.course_id) }}">{{ e.course_title }}</a></span>
+            <span class="badge lt-badge-{{ e.status|lower }}">{{ e.status }}</span>
+          </li>
+        {% else %}
+          <li class="list-group-item px-0 text-muted"
+              data-en="No enrollments yet." data-es="Aún no hay matrículas.">No enrollments yet.</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</section>
+{% endblock %}

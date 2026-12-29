@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Enrollments · LearnTrack Academy{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3" data-en="Enrollments" data-es="Matrículas">Enrollments</h1>
+
+<form method="post" class="card lt-card mb-3"><div class="card-body row g-2">
+  <div class="col-md-4">
+    <label class="form-label" for="course_id" data-en="Course *" data-es="Curso *">Course *</label>
+    <select class="form-select" id="course_id" name="course_id" required>
+      <option value="" data-en="Choose a course…" data-es="Elige un curso…">Choose a course…</option>
+      {% for c in courses %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="student_id" data-en="Student *" data-es="Alumno *">Student *</label>
+    <select class="form-select" id="student_id" name="student_id" required>
+      <option value="" data-en="Choose a student…" data-es="Elige un alumno…">Choose a student…</option>
+      {% for s in students %}<option value="{{ s.id }}">{{ s.full_name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="status" data-en="Status" data-es="Estado">Status</label>
+    <select class="form-select" id="status" name="status">
+      {% for st in statuses %}<option value="{{ st }}">{{ st }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2 d-flex align-items-end">
+    <button class="btn lt-btn w-100" type="submit" data-en="Enroll" data-es="Matricular">Enroll</button>
+  </div>
+  <p class="text-muted small mb-0"
+     data-en="If the course is full, a confirmed enrollment becomes waitlisted automatically."
+     data-es="Si el curso está completo, una matrícula confirmada pasa automáticamente a lista de espera.">If the course is full, a confirmed enrollment becomes waitlisted automatically.</p>
+</div></form>
+
+<div class="mb-3 d-flex flex-wrap gap-2" role="group" aria-label="Status filter">
+  <a class="btn btn-sm {% if not status_filter %}lt-btn{% else %}btn-outline-secondary{% endif %}"
+     href="{{ url_for('enrollments') }}" data-en="All" data-es="Todas">All</a>
+  {% for st in statuses %}
+    <a class="btn btn-sm {% if status_filter == st %}lt-btn{% else %}btn-outline-secondary{% endif %}"
+       href="{{ url_for('enrollments', status=st) }}">{{ st }}</a>
+  {% endfor %}
+</div>
+
+<section class="card lt-card"><div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th data-en="Student" data-es="Alumno">Student</th>
+        <th data-en="Course" data-es="Curso">Course</th>
+        <th data-en="Status" data-es="Estado">Status</th>
+        <th data-en="Enrolled on" data-es="Matriculado el">Enrolled on</th>
+        <th data-en="Change status" data-es="Cambiar estado">Change status</th>
+        <th><span class="visually-hidden" data-en="Actions" data-es="Acciones">Actions</span></th>
+      </tr></thead>
+      <tbody>
+        {% for e in enrollments %}
+        <tr>
+          <td><strong>{{ e.full_name }}</strong></td>
+          <td><a href="{{ url_for('course_detail', course_id=e.course_id) }}">{{ e.course_title }}</a></td>
+          <td><span class="badge lt-badge-{{ e.status|lower }}">{{ e.status }}</span></td>
+          <td>{{ e.enrolled_on }}</td>
+          <td>
+            <form method="post" class="d-flex gap-1"
+                  action="{{ url_for('enrollment_status', enrollment_id=e.id) }}">
+              <select class="form-select form-select-sm" name="status"
+                      aria-label="Status for {{ e.full_name }}">
+                {% for st in statuses %}
+                  <option value="{{ st }}" {% if st == e.status %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-outline-primary btn-sm" type="submit"
+                      data-en="Save" data-es="Guardar">Save</button>
+            </form>
+          </td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('enrollment_delete', enrollment_id=e.id) }}"
+                  onsubmit="return confirm(document.documentElement.lang === 'es' ? '¿Quitar esta matrícula?' : 'Remove this enrollment?');">
+              <button class="btn btn-outline-danger btn-sm" type="submit"
+                      data-en="Remove" data-es="Quitar">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted"
+            data-en="No enrollments with this status."
+            data-es="No hay matrículas con este estado.">No enrollments with this status.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Students · LearnTrack Academy{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0" data-en="Students" data-es="Alumnos">Students</h1>
+  <a class="btn lt-btn" href="{{ url_for('student_new') }}"
+     data-en="+ New student" data-es="+ Nuevo alumno">+ New student</a>
+</div>
+
+<form method="get" class="card lt-card mb-3"><div class="card-body row g-2">
+  <div class="col-md-9">
+    <label class="form-label" for="q" data-en="Search name, email or city"
+           data-es="Buscar por nombre, correo o ciudad">Search name, email or city</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}"
+           data-en-ph="e.g. Madrid" data-es-ph="ej. Madrid" placeholder="e.g. Madrid">
+  </div>
+  <div class="col-md-3 d-flex align-items-end">
+    <button class="btn lt-btn w-100" type="submit" data-en="Search" data-es="Buscar">Search</button>
+  </div>
+</div></form>
+
+<section class="card lt-card"><div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th data-en="Student" data-es="Alumno">Student</th>
+        <th data-en="City" data-es="Ciudad">City</th>
+        <th data-en="Joined" data-es="Alta">Joined</th>
+        <th data-en="Enrollments" data-es="Matrículas">Enrollments</th>
+        <th><span class="visually-hidden" data-en="Actions" data-es="Acciones">Actions</span></th>
+      </tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td><strong>{{ s.full_name }}</strong><br><span class="text-muted small">{{ s.email }}</span></td>
+          <td>{{ s.city }}</td>
+          <td>{{ s.joined_on }}</td>
+          <td><span class="badge text-bg-light">{{ s.enrolled }}</span></td>
+          <td class="text-end">
+            <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('student_edit', student_id=s.id) }}"
+               data-en="Edit" data-es="Editar">Edit</a>
+            <form method="post" class="d-inline" action="{{ url_for('student_delete', student_id=s.id) }}"
+                  onsubmit="return confirm(document.documentElement.lang === 'es' ? '¿Eliminar este alumno y sus matrículas?' : 'Delete this student and their enrollments?');">
+              <button class="btn btn-outline-danger btn-sm" type="submit"
+                      data-en="Delete" data-es="Eliminar">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted"
+            data-en="No students match your search."
+            data-es="Ningún alumno coincide con la búsqueda.">No students match your search.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div></section>
+{% endblock %}

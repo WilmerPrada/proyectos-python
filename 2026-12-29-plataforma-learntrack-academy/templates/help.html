@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Help · LearnTrack Academy{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3" data-en="Help" data-es="Ayuda">Help</h1>
+<section class="card lt-card"><div class="card-body">
+  <h2 class="h5" data-en="What is LearnTrack Academy?" data-es="¿Qué es LearnTrack Academy?">What is LearnTrack Academy?</h2>
+  <p data-en="A short demo platform for a fictional academy. It manages courses, students and enrollments in a real SQLite database with three related tables."
+     data-es="Una plataforma corta de demostración para una academia ficticia. Gestiona cursos, alumnos y matrículas en una base de datos SQLite real con tres tablas relacionadas.">A short demo platform for a fictional academy. It manages courses, students and enrollments in a real SQLite database with three related tables.</p>
+
+  <h2 class="h5 mt-4" data-en="How to use it" data-es="Cómo usarla">How to use it</h2>
+  <ol>
+    <li data-en="Create a course from Courses → New course."
+        data-es="Crea un curso desde Cursos → Nuevo curso.">Create a course from Courses → New course.</li>
+    <li data-en="Add students from Students → New student. Emails must be unique."
+        data-es="Añade alumnos desde Alumnos → Nuevo alumno. Los correos deben ser únicos.">Add students from Students → New student. Emails must be unique.</li>
+    <li data-en="Enroll a student from Enrollments. Full courses send new confirmed enrollments to the waitlist."
+        data-es="Matricula un alumno desde Matrículas. Los cursos completos envían las nuevas matrículas confirmadas a lista de espera.">Enroll a student from Enrollments. Full courses send new confirmed enrollments to the waitlist.</li>
+    <li data-en="Use the ES / EN button in the navigation to switch the whole interface between English and Spanish."
+        data-es="Usa el botón ES / EN de la navegación para cambiar toda la interfaz entre inglés y español.">Use the ES / EN button in the navigation to switch the whole interface between English and Spanish.</li>
+  </ol>
+
+  <h2 class="h5 mt-4" data-en="Data" data-es="Datos">Data</h2>
+  <p class="mb-0"
+     data-en="All sample courses, students and emails are fictional. The database file is created on first run and is not committed to Git."
+     data-es="Todos los cursos, alumnos y correos de ejemplo son ficticios. El archivo de base de datos se crea al iniciar y no se sube a Git.">All sample courses, students and emails are fictional. The database file is created on first run and is not committed to Git.</p>
+</div></section>
+{% endblock %}

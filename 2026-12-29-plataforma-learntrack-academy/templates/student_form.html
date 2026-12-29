@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ "New student" if mode == "new" else "Edit student" }} · LearnTrack Academy{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3"
+    data-en="{{ 'New student' if mode == 'new' else 'Edit student' }}"
+    data-es="{{ 'Nuevo alumno' if mode == 'new' else 'Editar alumno' }}">{{ "New student" if mode == "new" else "Edit student" }}</h1>
+
+<form method="post" novalidate class="card lt-card"><div class="card-body row g-3">
+  <div class="col-md-5">
+    <label class="form-label" for="full_name" data-en="Full name *" data-es="Nombre completo *">Full name *</label>
+    <input class="form-control {% if 'full_name' in errors %}is-invalid{% endif %}"
+           id="full_name" name="full_name" required minlength="3"
+           value="{{ student.get('full_name', '') }}">
+    <div class="invalid-feedback" data-en="At least 3 characters." data-es="Al menos 3 caracteres.">At least 3 characters.</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="email" data-en="Email *" data-es="Correo *">Email *</label>
+    <input class="form-control {% if 'email' in errors or 'email_taken' in errors %}is-invalid{% endif %}"
+           id="email" name="email" type="email" required
+           value="{{ student.get('email', '') }}"
+           data-en-ph="name@example.com" data-es-ph="nombre@ejemplo.com"
+           placeholder="name@example.com">
+    <div class="invalid-feedback">
+      {% if 'email_taken' in errors %}
+        <span data-en="That email is already registered."
+              data-es="Ese correo ya está registrado.">That email is already registered.</span>
+      {% else %}
+        <span data-en="Enter a valid email." data-es="Escribe un correo válido.">Enter a valid email.</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label" for="city" data-en="City" data-es="Ciudad">City</label>
+    <input class="form-control" id="city" name="city" value="{{ student.get('city', '') }}">
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn lt-btn" type="submit" data-en="Save student" data-es="Guardar alumno">Save student</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('students') }}"
+       data-en="Cancel" data-es="Cancelar">Cancel</a>
+  </div>
+</div></form>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Courses · LearnTrack Academy{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0" data-en="Courses" data-es="Cursos">Courses</h1>
+  <a class="btn lt-btn" href="{{ url_for('course_new') }}"
+     data-en="+ New course" data-es="+ Nuevo curso">+ New course</a>
+</div>
+
+<form method="get" class="card lt-card mb-3"><div class="card-body row g-2">
+  <div class="col-md-5">
+    <label class="form-label" for="q" data-en="Search title or instructor"
+           data-es="Buscar por título o docente">Search title or instructor</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}"
+           data-en-ph="e.g. Python" data-es-ph="ej. Python" placeholder="e.g. Python">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label" for="category" data-en="Category" data-es="Categoría">Category</label>
+    <select class="form-select" id="category" name="category">
+      <option value="" data-en="All categories" data-es="Todas las categorías">All categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="level" data-en="Level" data-es="Nivel">Level</label>
+    <select class="form-select" id="level" name="level">
+      <option value="" data-en="All levels" data-es="Todos los niveles">All levels</option>
+      {% for lv in levels %}
+        <option value="{{ lv }}" {% if lv == level %}selected{% endif %}>{{ lv }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2 d-flex align-items-end">
+    <button class="btn lt-btn w-100" type="submit" data-en="Filter" data-es="Filtrar">Filter</button>
+  </div>
+</div></form>
+
+<div class="row g-3">
+  {% for c in courses %}
+  <div class="col-md-6 col-xl-4">
+    <article class="card lt-card h-100"><div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between">
+        <span class="badge text-bg-light">{{ c.category }}</span>
+        <span class="badge text-bg-secondary">{{ c.level }}</span>
+      </div>
+      <h2 class="h5 mt-2"><a href="{{ url_for('course_detail', course_id=c.id) }}">{{ c.title }}</a></h2>
+      <p class="text-muted mb-2">{{ c.description }}</p>
+      <ul class="list-unstyled small mb-3">
+        <li>👩‍🏫 {{ c.instructor }}</li>
+        <li>📅 <span data-en="Starts" data-es="Inicio">Starts</span> {{ c.starts_on }}</li>
+        <li>💶 €{{ "%.2f"|format(c.price) }}</li>
+        <li>🪑 {{ c.enrolled }} / {{ c.seats }}
+          <span data-en="seats taken" data-es="plazas ocupadas">seats taken</span></li>
+      </ul>
+      <div class="progress mb-3" role="progressbar" aria-valuenow="{{ c.enrolled }}"
+           aria-valuemin="0" aria-valuemax="{{ c.seats }}" aria-label="{{ c.title }}">
+        <div class="progress-bar" style="width: {{ (100 * c.enrolled / c.seats)|round(1) }}%"></div>
+      </div>
+      <div class="mt-auto d-flex gap-2">
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('course_detail', course_id=c.id) }}"
+           data-en="Details" data-es="Detalle">Details</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('course_edit', course_id=c.id) }}"
+           data-en="Edit" data-es="Editar">Edit</a>
+      </div>
+    </div></article>
+  </div>
+  {% else %}
+  <p class="text-muted" data-en="No courses match your filters."
+     data-es="Ningún curso coincide con los filtros.">No courses match your filters.</p>
+  {% endfor %}
+</div>
+{% endblock %}

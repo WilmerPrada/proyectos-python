@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 · LearnTrack Academy{% endblock %}
+{% block content %}
+<section class="text-center py-5">
+  <div class="display-1 fw-bold lt-accent">404</div>
+  <h1 class="h3" data-en="This page skipped class." data-es="Esta página faltó a clase.">This page skipped class.</h1>
+  <p class="text-muted"
+     data-en="The page you are looking for does not exist or was moved."
+     data-es="La página que buscas no existe o se movió.">The page you are looking for does not exist or was moved.</p>
+  <a class="btn lt-btn" href="{{ url_for('dashboard') }}"
+     data-en="Back to dashboard" data-es="Volver al panel">Back to dashboard</a>
+</section>
+{% endblock %}
