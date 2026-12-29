@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t.nav_episodes }} — Waveform Podcast Studio{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container reveal">
+<p class="kicker"><i class="bi bi-collection-play-fill"></i> WAVEFORM</p>
+<h1 class="display-mega">{{ t.all_episodes }}</h1>
+<form class="filter-bar" method="get" action="{{ url_for('episodes') }}">
+<div class="input-group input-group-lg flex-grow-1"><span class="input-group-text"><i class="bi bi-search"></i></span>
+<input class="form-control" type="search" name="q" value="{{ query }}" placeholder="{{ t.search }}" aria-label="{{ t.search }}"></div>
+<select class="form-select form-select-lg" name="category" aria-label="Category">
+<option value="">{{ t.all_episodes }}</option>
+{% for c in categories %}<option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<button class="btn btn-wave btn-lg" type="submit"><i class="bi bi-funnel-fill"></i></button></form>
+</div></section>
+<section class="section pt-2"><div class="container">
+{% if episodes %}<div class="row g-4">{% for episode in episodes %}
+<div class="col-md-6 col-lg-4 reveal"><article class="episode-card h-100">
+<div class="episode-art grad-{{ episode.gradient }}"><span class="episode-number">#{{ episode.number }}</span>
+<div class="waveform small" aria-hidden="true">{% for i in range(18) %}<span style="--i:{{ i }}"></span>{% endfor %}</div></div>
+<div class="episode-body"><p class="episode-meta">{{ episode.category }} · {{ episode.date }} · {{ episode.duration }} {{ t.minutes }}</p>
+<h3><a href="{{ url_for('episode_detail', slug=episode.slug) }}">{{ episode.title[lang] }}</a></h3>
+<p>{{ episode.summary[lang] }}</p><p class="guest"><i class="bi bi-mic-fill"></i> {{ episode.guest }}</p>
+<a class="listen-link" href="{{ url_for('episode_detail', slug=episode.slug) }}"><i class="bi bi-play-circle-fill"></i> {{ t.listen }}</a>
+</div></article></div>{% endfor %}</div>
+{% else %}<div class="empty-state reveal"><i class="bi bi-soundwave"></i><p>{{ t.no_results }}</p>
+<a class="btn btn-wave" href="{{ url_for('episodes') }}">{{ t.all_episodes }}</a></div>{% endif %}
+</div></section>
+{% endblock %}
