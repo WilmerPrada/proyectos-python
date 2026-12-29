@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Pricing{% endblock %}{% block content %}
+<section class="page-hero container text-center reveal"><p class="eyebrow">Pricing</p><h1 data-en="Simple plans, no surprises" data-es="Planes simples, sin sorpresas">Simple plans, no surprises</h1>
+<div class="form-check form-switch d-inline-flex gap-2 align-items-center mt-3"><input class="form-check-input" type="checkbox" id="yearly"><label class="form-check-label" for="yearly" data-en="Yearly billing (2 months free)" data-es="Pago anual (2 meses gratis)">Yearly billing (2 months free)</label></div></section>
+<section class="container pb-5"><div class="row g-4 align-items-stretch">{% for p in plans %}<div class="col-md-4 reveal"><article class="plan-card tilt h-100 {% if loop.index==2 %}featured{% endif %}">
+<h3>{{ p.name }}</h3><p>{{ p.tag }}</p><p class="price">€<span class="plan-price" data-monthly="{{ p.price }}">{{ p.price }}</span><small data-en="/month" data-es="/mes">/month</small></p>
+<ul>{% for x in p.features %}<li>{{ x }}</li>{% endfor %}</ul><a class="btn {% if loop.index==2 %}btn-light{% else %}btn-dark{% endif %} rounded-pill w-100" href="{{ url_for('contact') }}" data-en="Choose {{ p.name }}" data-es="Elegir {{ p.name }}">Choose {{ p.name }}</a></article></div>{% endfor %}</div>
+<p class="text-center text-muted mt-4" data-en="Fictional prices for a design exercise." data-es="Precios ficticios para un ejercicio de diseño.">Fictional prices for a design exercise.</p></section>
+{% endblock %}

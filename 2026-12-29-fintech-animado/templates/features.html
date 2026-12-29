@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Features{% endblock %}{% block content %}
+<section class="page-hero container reveal"><p class="eyebrow">Features</p><h1 data-en="Built for money that moves" data-es="Hecho para dinero que se mueve">Built for money that moves</h1><p class="lead" data-en="Six core tools, one calm interface." data-es="Seis herramientas esenciales, una interfaz tranquila.">Six core tools, one calm interface.</p></section>
+<section class="container pb-5"><div class="row g-4">{% for f in features %}<div class="col-md-6 col-lg-4 reveal"><article class="feature-card tilt h-100"><div class="icon">{{ f.icon }}</div><h3 data-en="{{ f.title }}" data-es="{{ f.es }}">{{ f.title }}</h3><p data-en="{{ f.text }}" data-es="{{ f.text_es }}">{{ f.text }}</p><a href="{{ url_for('pricing') }}" data-en="See plans →" data-es="Ver planes →">See plans →</a></article></div>{% endfor %}</div></section>
+{% endblock %}

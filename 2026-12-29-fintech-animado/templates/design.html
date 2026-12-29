@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}About this design{% endblock %}{% block content %}
+<section class="page-hero container reveal"><p class="eyebrow">About this design</p><h1>About this design</h1>
+<p class="lead">Velora is an original, fictional fintech concept designed and built by Wilmer Prada. It explores the visual language of modern fintech marketing pages — a large hero, floating product cards, clean sections and rounded buttons — without copying any real brand, logo, text or code.</p></section>
+<section class="container pb-5 design-notes">
+<div class="row g-4">
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Concept</h3><p>A calm, confident money app for travellers and everyday savers. The name, palette (ink, violet, coral and mint on soft off-white), copy and figures are invented for this exercise.</p></article></div>
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Style</h3><p>Oversized display typography, pill-shaped buttons, generous white space, gradient orbs, a phone mockup drawn in pure CSS, floating exchange-rate and card-status chips, and a metal payment card with a soft shadow.</p></article></div>
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Motion &amp; animation</h3><ul><li><strong>Reveal on scroll</strong> — sections fade and rise with an IntersectionObserver.</li><li><strong>Animated counters</strong> — hero statistics count up when visible.</li><li><strong>Hover tilt</strong> — cards tilt gently in 3D following the pointer.</li><li><strong>Floating cards</strong> — chips bob on a slow CSS keyframe loop.</li><li><strong>Currency ticker</strong> — an infinite marquee of fictional exchange rates.</li><li><strong>Mini chart</strong> — bars grow when the hero loads.</li></ul><p>All motion respects <code>prefers-reduced-motion</code>.</p></article></div>
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Interactivity</h3><ul><li>Live currency-converter demo with fictional rates.</li><li>Monthly/yearly pricing toggle (yearly = two months free).</li><li>ES/EN language button translating the whole interface.</li><li>Validated contact form processed by Flask.</li></ul></article></div>
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Technologies</h3><p>Python with Flask and Jinja2 templates, Bootstrap 5 for layout and components, custom CSS for the visual identity and animations, and vanilla JavaScript for motion and interactivity. No external images: every visual is CSS.</p></article></div>
+<div class="col-md-6 reveal"><article class="feature-card h-100"><h3>Folder structure</h3><pre>app.py
+requirements.txt
+README.md
+templates/  base, index, features,
+            pricing, about, design,
+            contact, 404
+static/css/ style.css
+static/js/  app.js
+static/img/ (CSS-drawn visuals)</pre></article></div>
+<div class="col-12 reveal"><article class="feature-card"><h3>How to run it</h3><pre>pip install -r requirements.txt
+python app.py</pre><p>Then open <code>http://127.0.0.1:5000</code> and navigate with the menu. Routes: <code>/</code>, <code>/features</code>, <code>/pricing</code>, <code>/about</code>, <code>/design</code>, <code>/contact</code>, plus a custom 404 page.</p></article></div>
+</div></section>{% endblock %}
