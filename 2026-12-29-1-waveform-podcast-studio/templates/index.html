@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Waveform Podcast Studio — {{ t.tagline }}{% endblock %}
+{% block content %}
+<section class="hero"><div class="container"><div class="row align-items-center g-5">
+<div class="col-lg-7 reveal">
+<p class="kicker"><span class="pulse-dot"></span> {{ t.hero_kicker }}</p>
+<h1 class="display-mega">{{ t.hero_title }}</h1>
+<p class="hero-lead">{{ t.hero_text }}</p>
+<div class="d-flex flex-wrap gap-3 mt-4">
+<a class="btn btn-wave btn-lg" href="{{ url_for('episode_detail', slug=featured.slug) }}"><i class="bi bi-play-fill"></i> {{ t.listen }}</a>
+<a class="btn btn-ghost btn-lg" href="{{ url_for('episodes') }}">{{ t.browse }} <i class="bi bi-arrow-right"></i></a></div>
+<div class="stats row mt-5">{% for value, label in t.stats %}<div class="col-3"><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+</div>
+<div class="col-lg-5 reveal"><article class="featured-card grad-{{ featured.gradient }}">
+<p class="featured-label"><i class="bi bi-stars"></i> {{ t.featured }}</p>
+<div class="waveform" aria-hidden="true">{% for i in range(28) %}<span style="--i:{{ i }}"></span>{% endfor %}</div>
+<p class="episode-meta">#{{ featured.number }} · {{ featured.category }} · {{ featured.duration }} {{ t.minutes }}</p>
+<h2>{{ featured.title[lang] }}</h2><p>{{ featured.summary[lang] }}</p>
+<p class="guest"><i class="bi bi-mic-fill"></i> {{ t.guests }}: {{ featured.guest }}</p>
+<a class="btn btn-light btn-lg play-btn" href="{{ url_for('episode_detail', slug=featured.slug) }}" aria-label="{{ t.play }}"><i class="bi bi-play-fill"></i></a>
+</article></div></div></div>
+<div class="marquee" aria-hidden="true"><div>TECHNOLOGY ✦ CULTURE ✦ SCIENCE ✦ DESIGN ✦ BUSINESS ✦ STORIES ✦ TECHNOLOGY ✦ CULTURE ✦ SCIENCE ✦ DESIGN ✦ BUSINESS ✦ STORIES ✦</div></div>
+</section>
+<section class="section"><div class="container">
+<div class="section-head reveal"><h2 class="display-section">{{ t.latest }}</h2>
+<a class="btn btn-ghost" href="{{ url_for('episodes') }}">{{ t.all_episodes }} <i class="bi bi-arrow-up-right"></i></a></div>
+<div class="row g-4">{% for episode in episodes %}
+<div class="col-md-6 col-lg-4 reveal"><article class="episode-card h-100">
+<div class="episode-art grad-{{ episode.gradient }}"><span class="episode-number">#{{ episode.number }}</span>
+<div class="waveform small" aria-hidden="true">{% for i in range(18) %}<span style="--i:{{ i }}"></span>{% endfor %}</div></div>
+<div class="episode-body"><p class="episode-meta">{{ episode.category }} · {{ episode.date }} · {{ episode.duration }} {{ t.minutes }}</p>
+<h3><a href="{{ url_for('episode_detail', slug=episode.slug) }}">{{ episode.title[lang] }}</a></h3>
+<p>{{ episode.summary[lang] }}</p>
+<a class="listen-link" href="{{ url_for('episode_detail', slug=episode.slug) }}"><i class="bi bi-play-circle-fill"></i> {{ t.listen }}</a>
+</div></article></div>{% endfor %}</div>
+</div></section>
+{% endblock %}
