@@ -119,3 +119,12 @@ a{color:#f9a8d4}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Waveform bar heights (varied pattern) */
+.waveform span{height:55%}
+.waveform span:nth-child(2n){height:82%}
+.waveform span:nth-child(3n){height:38%}
+.waveform span:nth-child(4n){height:96%}
+.waveform span:nth-child(5n){height:64%}
+.waveform span:nth-child(7n){height:28%}
+.waveform span:nth-child(9n){height:74%}
