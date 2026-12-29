@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ t.nav_about }} — Waveform{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container reveal">
+<p class="kicker"><i class="bi bi-broadcast"></i> WAVEFORM PODCAST STUDIO</p>
+<h1 class="display-mega">{{ t.about_title }}</h1>
+<p class="hero-lead">{% if lang=='es' %}Nacimos en Madrid con una convicción: una buena conversación puede cambiar una semana, una carrera o una ciudad entera. Grabamos en español e inglés para una audiencia curiosa en todo el mundo.{% else %}We were born in Madrid with one conviction: a great conversation can change a week, a career or an entire city. We record in Spanish and English for a curious audience worldwide.{% endif %}</p>
+</div></section>
+<section class="section pt-2"><div class="container"><div class="row g-4">
+{% set cards = [
+ ('bi-mic-fill', 'Escuchar primero' if lang=='es' else 'Listen first', 'Preguntas abiertas, silencios respetados e invitados que pueden terminar su idea.' if lang=='es' else 'Open questions, respected silences and guests who can finish their thought.'),
+ ('bi-translate', 'Dos idiomas, una voz' if lang=='es' else 'Two languages, one voice', 'Cada temporada se produce en español e inglés, sin perder el acento de cada historia.' if lang=='es' else 'Every season is produced in Spanish and English without losing each story accent.'),
+ ('bi-cpu-fill', 'Tecnología con alma' if lang=='es' else 'Technology with soul', 'Python, Flask y diseño web moderno al servicio de una experiencia de escucha fluida.' if lang=='es' else 'Python, Flask and modern web design in service of a fluid listening experience.')
+] %}
+{% for icon, title, body in cards %}<div class="col-md-4 reveal"><article class="value-card h-100">
+<i class="bi {{ icon }}"></i><h2>{{ title }}</h2><p>{{ body }}</p></article></div>{% endfor %}
+</div>
+<div class="stats row mt-5 reveal">{% for value, label in t.stats %}<div class="col-3"><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+</div></section>
+{% endblock %}
