@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Contact — Form &amp; Field Architecture Studio{% endblock %}
+{% block description %}Request a consultation with the fictional Form & Field architecture studio. The form is validated in Python and returns a confirmation code.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Contact" data-es="Contacto">Contact</p>
+    <h1 data-en="Start a project" data-es="Empezar un proyecto">Start a project</h1>
+    <p class="lead" data-en="Tell us about the site and what you hope to build. This fictional form is validated on the server with Python and returns a confirmation code — nothing is stored or sent."
+       data-es="Cuéntanos el lugar y lo que esperas construir. Este formulario ficticio se valida en el servidor con Python y devuelve un código de confirmación: no se guarda ni se envía nada.">
+      Tell us about the site and what you hope to build. This fictional form is validated on the server with Python and returns a confirmation code — nothing is stored or sent.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        {% if confirmation %}
+        <div class="alert alert-success confirmation" role="status">
+          <h2 class="h4" data-en="Request received ✓" data-es="Solicitud recibida ✓">Request received ✓</h2>
+          <p data-en="Thank you, {{ form.name }}. Your consultation request for a {{ form.project_type }} project has been noted."
+             data-es="Gracias, {{ form.name }}. Tu solicitud de consulta para un proyecto de tipo {{ form.project_type }} ha quedado registrada.">
+            Thank you, {{ form.name }}. Your consultation request for a {{ form.project_type }} project has been noted.</p>
+          <p><span data-en="Your confirmation code is" data-es="Tu código de confirmación es">Your confirmation code is</span>
+             <strong class="confirmation-code">{{ confirmation }}</strong></p>
+          <a class="btn btn-dark" href="{{ url_for('projects') }}" data-en="Browse projects meanwhile" data-es="Mientras tanto, explora los proyectos">Browse projects meanwhile</a>
+        </div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('contact') }}" novalidate class="contact-form">
+          <div class="mb-3">
+            <label class="form-label" for="name" data-en="Your name *" data-es="Tu nombre *">Your name *</label>
+            <input class="form-control {% if 'name' in errors %}is-invalid{% endif %}" id="name" name="name"
+                   type="text" value="{{ form.name }}" autocomplete="name"
+                   placeholder="e.g. Alex Rivera" data-en-ph="e.g. Alex Rivera" data-es-ph="p. ej. Alex Rivera">
+            {% if 'name' in errors %}<div class="invalid-feedback d-block" data-en="{{ errors.name[0] }}" data-es="{{ errors.name[1] }}">{{ errors.name[0] }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="email" data-en="Email *" data-es="Correo electrónico *">Email *</label>
+            <input class="form-control {% if 'email' in errors %}is-invalid{% endif %}" id="email" name="email"
+                   type="email" value="{{ form.email }}" autocomplete="email"
+                   placeholder="you@example.com" data-en-ph="you@example.com" data-es-ph="tu@ejemplo.com">
+            {% if 'email' in errors %}<div class="invalid-feedback d-block" data-en="{{ errors.email[0] }}" data-es="{{ errors.email[1] }}">{{ errors.email[0] }}</div>{% endif %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="project_type" data-en="Project type *" data-es="Tipo de proyecto *">Project type *</label>
+              <select class="form-select {% if 'project_type' in errors %}is-invalid{% endif %}" id="project_type" name="project_type">
+                {% for category in categories[1:] %}
+                <option value="{{ category }}" {% if form.project_type == category %}selected{% endif %}
+                        data-en="{{ category }}" data-es="{{ {'Residential':'Residencial','Cultural':'Cultural','Workplace':'Laboral','Landscape':'Paisaje'}[category] }}">{{ category }}</option>
+                {% endfor %}
+              </select>
+              {% if 'project_type' in errors %}<div class="invalid-feedback d-block" data-en="{{ errors.project_type[0] }}" data-es="{{ errors.project_type[1] }}">{{ errors.project_type[0] }}</div>{% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="budget" data-en="Indicative budget (€, optional)" data-es="Presupuesto orientativo (€, opcional)">Indicative budget (€, optional)</label>
+              <input class="form-control {% if 'budget' in errors %}is-invalid{% endif %}" id="budget" name="budget"
+                     type="number" min="0" step="1000" value="{{ form.budget }}"
+                     placeholder="e.g. 250000" data-en-ph="e.g. 250000" data-es-ph="p. ej. 250000">
+              {% if 'budget' in errors %}<div class="invalid-feedback d-block" data-en="{{ errors.budget[0] }}" data-es="{{ errors.budget[1] }}">{{ errors.budget[0] }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="message" data-en="About the site and your goals *" data-es="Sobre el lugar y tus objetivos *">About the site and your goals *</label>
+            <textarea class="form-control {% if 'message' in errors %}is-invalid{% endif %}" id="message" name="message"
+                      rows="5" placeholder="Where is the site, what stands there now, and what would success look like?"
+                      data-en-ph="Where is the site, what stands there now, and what would success look like?"
+                      data-es-ph="¿Dónde está el lugar, qué hay ahora y cómo sería el éxito?">{{ form.message }}</textarea>
+            {% if 'message' in errors %}<div class="invalid-feedback d-block" data-en="{{ errors.message[0] }}" data-es="{{ errors.message[1] }}">{{ errors.message[0] }}</div>{% endif %}
+          </div>
+
+          <button class="btn btn-accent btn-lg" type="submit" data-en="Send consultation request" data-es="Enviar solicitud de consulta">Send consultation request</button>
+          <p class="form-note" data-en="Demo form: validation runs in Python; no data leaves this page."
+             data-es="Formulario de demostración: la validación corre en Python; ningún dato sale de esta página.">
+            Demo form: validation runs in Python; no data leaves this page.</p>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <aside class="fact-sheet">
+          <h2 data-en="Before you write" data-es="Antes de escribir">Before you write</h2>
+          <ul class="principle-list">
+            <li><span data-en="A rough location and site size help more than a finished brief."
+                      data-es="Una ubicación y un tamaño aproximados ayudan más que un programa terminado.">A rough location and site size help more than a finished brief.</span></li>
+            <li><span data-en="Photos of what already stands there are gold."
+                      data-es="Las fotos de lo que ya hay en el lugar valen oro.">Photos of what already stands there are gold.</span></li>
+            <li><span data-en="An honest budget range lets us design the right building, not the wrong one beautifully."
+                      data-es="Un rango de presupuesto honesto permite diseñar el edificio adecuado, no el equivocado con belleza.">An honest budget range lets us design the right building, not the wrong one beautifully.</span></li>
+          </ul>
+          <hr>
+          <p data-en="Prefer to look around first?" data-es="¿Prefieres mirar antes?">Prefer to look around first?</p>
+          <a class="btn btn-outline-dark" href="{{ url_for('projects') }}" data-en="See the portfolio" data-es="Ver el portafolio">See the portfolio</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

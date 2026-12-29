@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Form &amp; Field Architecture Studio{% endblock %}
+{% block content %}
+<section class="section text-center">
+  <div class="container">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 data-en="This room does not exist (yet)" data-es="Esta estancia no existe (todavía)">This room does not exist (yet)</h1>
+    <p class="lead" data-en="The page you are looking for is not on our drawings. Head back to the portfolio and pick a built one."
+       data-es="La página que buscas no está en nuestros planos. Vuelve al portafolio y elige una construida.">
+      The page you are looking for is not on our drawings. Head back to the portfolio and pick a built one.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+      <a class="btn btn-accent btn-lg" href="{{ url_for('home') }}" data-en="Go home" data-es="Ir al inicio">Go home</a>
+      <a class="btn btn-outline-dark btn-lg" href="{{ url_for('projects') }}" data-en="View projects" data-es="Ver proyectos">View projects</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

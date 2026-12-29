@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Studio — Form &amp; Field Architecture Studio{% endblock %}
+{% block description %}Meet the fictional Form & Field team and the principles behind their architecture: listen first, build for shade, repair before replacing.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="The studio" data-es="El estudio">The studio</p>
+    <h1 data-en="Small team, long attention." data-es="Equipo pequeño, atención larga.">Small team, long attention.</h1>
+    <p class="lead" data-en="Form &amp; Field is a fictional practice of four people who share one long table, one kettle and a stubborn belief: a building should be judged by how it feels on an ordinary Tuesday, not by its opening photograph."
+       data-es="Form &amp; Field es un estudio ficticio de cuatro personas que comparten una mesa larga, una tetera y una creencia obstinada: un edificio debe juzgarse por cómo se siente un martes cualquiera, no por su foto de inauguración.">
+      Form &amp; Field is a fictional practice of four people who share one long table, one kettle and a stubborn belief: a building should be judged by how it feels on an ordinary Tuesday, not by its opening photograph.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for name, role_en, role_es, bio_en, bio_es in team %}
+      <div class="col-md-6 col-lg-3">
+        <article class="team-card h-100">
+          <p class="avatar" aria-hidden="true">{{ name.split()[0][0] }}{{ name.split()[-1][0] }}</p>
+          <h2 class="h5">{{ name }}</h2>
+          <p class="team-role" data-en="{{ role_en }}" data-es="{{ role_es }}">{{ role_en }}</p>
+          <p data-en="{{ bio_en }}" data-es="{{ bio_es }}">{{ bio_en }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="row g-5 mt-4 align-items-start">
+      <div class="col-lg-6">
+        <h2 data-en="Our principles" data-es="Nuestros principios">Our principles</h2>
+        <ul class="principle-list">
+          <li><strong data-en="Listen before drawing." data-es="Escuchar antes de dibujar.">Listen before drawing.</strong>
+              <span data-en="The site, the neighbours and the budget all get a say." data-es="El lugar, los vecinos y el presupuesto tienen voz.">The site, the neighbours and the budget all get a say.</span></li>
+          <li><strong data-en="Shade is a material." data-es="La sombra es un material.">Shade is a material.</strong>
+              <span data-en="Porches, shutters and trees do work that machines should not have to." data-es="Porches, contraventanas y árboles hacen un trabajo que no deberían hacer las máquinas.">Porches, shutters and trees do work that machines should not have to.</span></li>
+          <li><strong data-en="Repair before replacing." data-es="Reparar antes que sustituir.">Repair before replacing.</strong>
+              <span data-en="Old walls carry memory and embodied carbon; both are worth keeping." data-es="Los muros viejos guardan memoria y carbono incorporado; ambos merecen conservarse.">Old walls carry memory and embodied carbon; both are worth keeping.</span></li>
+          <li><strong data-en="Design for the second use." data-es="Diseñar para el segundo uso.">Design for the second use.</strong>
+              <span data-en="A generous structure outlives its first programme." data-es="Una estructura generosa sobrevive a su primer programa.">A generous structure outlives its first programme.</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h2 data-en="How we work" data-es="Cómo trabajamos">How we work</h2>
+        <ol class="process-list">
+          {% for title_en, title_es, text_en, text_es in process %}
+          <li>
+            <span class="process-number">{{ loop.index }}</span>
+            <div>
+              <h3 class="h5" data-en="{{ title_en }}" data-es="{{ title_es }}">{{ title_en }}</h3>
+              <p data-en="{{ text_en }}" data-es="{{ text_es }}">{{ text_en }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

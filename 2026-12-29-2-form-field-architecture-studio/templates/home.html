@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Form &amp; Field Architecture Studio — Homes, Workplaces &amp; Public Buildings{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow" data-en="Architecture · Landscape · Retrofit" data-es="Arquitectura · Paisaje · Rehabilitación">Architecture · Landscape · Retrofit</p>
+        <h1 data-en="Buildings that belong to their ground." data-es="Edificios que pertenecen a su suelo.">Buildings that belong to their ground.</h1>
+        <p class="lead" data-en="Form &amp; Field is a fictional studio designing homes, workplaces and public buildings shaped by light, shade and landscape — drawn slowly, built to last."
+           data-es="Form &amp; Field es un estudio ficticio que diseña viviendas, espacios de trabajo y edificios públicos moldeados por la luz, la sombra y el paisaje: dibujados sin prisa, construidos para durar.">
+          Form &amp; Field is a fictional studio designing homes, workplaces and public buildings shaped by light, shade and landscape — drawn slowly, built to last.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-accent btn-lg" href="{{ url_for('projects') }}" data-en="Explore projects" data-es="Explorar proyectos">Explore projects</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('contact') }}" data-en="Start a conversation" data-es="Iniciar una conversación">Start a conversation</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt data-count="{{ stats.projects }}">0</dt><dd data-en="projects drawn" data-es="proyectos dibujados">projects drawn</dd></div>
+          <div><dt data-count="{{ stats.completed }}">0</dt><dd data-en="buildings completed" data-es="edificios terminados">buildings completed</dd></div>
+          <div><dt data-count="{{ stats.years }}">0</dt><dd data-en="years of practice" data-es="años de práctica">years of practice</dd></div>
+        </dl>
+      </div>
+      <div class="col-lg-6" aria-hidden="true">
+        <div class="hero-scene">
+          <span class="scene-sun"></span>
+          <span class="scene-arch arch-1"></span>
+          <span class="scene-arch arch-2"></span>
+          <span class="scene-arch arch-3"></span>
+          <span class="scene-wall"></span>
+          <span class="scene-tree tree-1"></span>
+          <span class="scene-tree tree-2"></span>
+          <span class="scene-ground"></span>
+          <span class="scene-badge badge-top" data-en="Courtyard House · 2025" data-es="Courtyard House · 2025">Courtyard House · 2025</span>
+          <span class="scene-badge badge-bottom" data-en="Limestone · Oak · Shade" data-es="Caliza · Roble · Sombra">Limestone · Oak · Shade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow dark" data-en="Selected work" data-es="Obra seleccionada">Selected work</p>
+      <h2 data-en="Three recent projects" data-es="Tres proyectos recientes">Three recent projects</h2>
+      <p data-en="A home, a library and a market hall — different programmes, the same patience with place."
+         data-es="Una vivienda, una biblioteca y un mercado: programas distintos, la misma paciencia con el lugar.">
+        A home, a library and a market hall — different programmes, the same patience with place.</p>
+    </div>
+    <div class="row g-4">
+      {% for project in featured %}
+      <div class="col-md-6 col-lg-4">{% include "_project_card.html" %}</div>
+      {% endfor %}
+    </div>
+    <p class="text-center mt-4">
+      <a class="btn btn-dark btn-lg" href="{{ url_for('projects') }}" data-en="See all 9 projects" data-es="Ver los 9 proyectos">See all 9 projects</a>
+    </p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow dark" data-en="What we do" data-es="Qué hacemos">What we do</p>
+      <h2 data-en="From first walk to final key" data-es="Del primer paseo a la llave final">From first walk to final key</h2>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-4">
+        <article class="service-card h-100">
+          <p class="service-icon" aria-hidden="true">{{ service.icon }}</p>
+          <h3 data-en="{{ service.title_en }}" data-es="{{ service.title_es }}">{{ service.title_en }}</h3>
+          <p data-en="{{ service.text_en }}" data-es="{{ service.text_es }}">{{ service.text_en }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow dark" data-en="How we work" data-es="Cómo trabajamos">How we work</p>
+      <h2 data-en="A calm, four-step process" data-es="Un proceso tranquilo en cuatro pasos">A calm, four-step process</h2>
+    </div>
+    <ol class="process-grid">
+      {% for title_en, title_es, text_en, text_es in process %}
+      <li>
+        <span class="process-number">{{ loop.index }}</span>
+        <h3 data-en="{{ title_en }}" data-es="{{ title_es }}">{{ title_en }}</h3>
+        <p data-en="{{ text_en }}" data-es="{{ text_es }}">{{ text_en }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="cta-band">
+      <h2 data-en="Have a site, a barn, or a blank page?" data-es="¿Tienes un terreno, un pajar o una página en blanco?">Have a site, a barn, or a blank page?</h2>
+      <p data-en="Tell us about it. The first conversation is always free and always honest."
+         data-es="Cuéntanoslo. La primera conversación siempre es gratuita y siempre honesta.">
+        Tell us about it. The first conversation is always free and always honest.</p>
+      <a class="btn btn-accent btn-lg" href="{{ url_for('contact') }}" data-en="Request a consultation" data-es="Solicitar una consulta">Request a consultation</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

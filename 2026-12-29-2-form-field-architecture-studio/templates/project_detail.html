@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Form &amp; Field Architecture Studio{% endblock %}
+{% block description %}{{ project.summary_en }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="breadcrumb-line">
+      <a href="{{ url_for('projects') }}" data-en="← All projects" data-es="← Todos los proyectos">← All projects</a>
+    </p>
+    <p class="eyebrow">
+      <span data-en="{{ project.category }}" data-es="{{ project.category_es }}">{{ project.category }}</span>
+      · {{ project.location }} · {{ project.year }}
+    </p>
+    <h1>{{ project.title }}</h1>
+    <p class="lead" data-en="{{ project.summary_en }}" data-es="{{ project.summary_es }}">{{ project.summary_en }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <div class="project-art project-art-large tone-{{ project.tone }}" aria-hidden="true">
+          <span class="art-sun"></span>
+          <span class="art-block block-a"></span>
+          <span class="art-block block-b"></span>
+          <span class="art-block block-c"></span>
+          <span class="art-ground"></span>
+        </div>
+        <h2 class="mt-5" data-en="The idea" data-es="La idea">The idea</h2>
+        <p data-en="{{ project.highlight_en }}" data-es="{{ project.highlight_es }}">{{ project.highlight_en }}</p>
+        <p data-en="Like every Form &amp; Field project, this building began with a walk around the site and a short written brief. Orientation, shade and existing trees or walls were treated as fixed gifts, not obstacles, and the plan was drawn around them before any façade was considered."
+           data-es="Como cada proyecto de Form &amp; Field, este edificio empezó con un paseo por el lugar y un programa escrito breve. La orientación, la sombra y los árboles o muros existentes se trataron como dones fijos, no como obstáculos, y la planta se dibujó en torno a ellos antes de pensar en cualquier fachada.">
+          Like every Form &amp; Field project, this building began with a walk around the site and a short written brief. Orientation, shade and existing trees or walls were treated as fixed gifts, not obstacles, and the plan was drawn around them before any façade was considered.</p>
+        <p data-en="Materials were chosen for how they age, not only how they photograph on day one: surfaces that weather gracefully, details a local builder can repair, and structure that can adapt if the use of the building changes in twenty years."
+           data-es="Los materiales se eligieron por cómo envejecen, no solo por cómo se fotografían el primer día: superficies que maduran con gracia, detalles que un constructor local puede reparar y una estructura capaz de adaptarse si el uso cambia dentro de veinte años.">
+          Materials were chosen for how they age, not only how they photograph on day one: surfaces that weather gracefully, details a local builder can repair, and structure that can adapt if the use of the building changes in twenty years.</p>
+      </div>
+      <div class="col-lg-5">
+        <aside class="fact-sheet">
+          <h2 data-en="Project facts" data-es="Datos del proyecto">Project facts</h2>
+          <dl>
+            <div><dt data-en="Category" data-es="Categoría">Category</dt>
+                 <dd data-en="{{ project.category }}" data-es="{{ project.category_es }}">{{ project.category }}</dd></div>
+            <div><dt data-en="Location" data-es="Lugar">Location</dt><dd>{{ project.location }}</dd></div>
+            <div><dt data-en="Year" data-es="Año">Year</dt><dd>{{ project.year }}</dd></div>
+            <div><dt data-en="Floor area" data-es="Superficie">Floor area</dt><dd>{{ "{:,}".format(project.area) }} m²</dd></div>
+            <div><dt data-en="Status" data-es="Estado">Status</dt>
+                 <dd data-en="{{ project.status }}" data-es="{{ project.status_es }}">{{ project.status }}</dd></div>
+            <div><dt data-en="Materials" data-es="Materiales">Materials</dt>
+                 <dd data-en="{{ project.materials_en }}" data-es="{{ project.materials_es }}">{{ project.materials_en }}</dd></div>
+          </dl>
+          <a class="btn btn-accent w-100" href="{{ url_for('contact') }}"
+             data-en="Discuss a similar project" data-es="Hablar de un proyecto similar">Discuss a similar project</a>
+        </aside>
+      </div>
+    </div>
+
+    <h2 class="mt-5 mb-4" data-en="Related projects" data-es="Proyectos relacionados">Related projects</h2>
+    <div class="row g-4">
+      {% for project in related %}
+      <div class="col-md-6 col-lg-4">{% include "_project_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Services — Form &amp; Field Architecture Studio{% endblock %}
+{% block description %}Feasibility studies, architecture and interiors, landscape and retrofit services from the fictional Form & Field studio.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Services" data-es="Servicios">Services</p>
+    <h1 data-en="What we can do for your project" data-es="Qué podemos hacer por tu proyecto">What we can do for your project</h1>
+    <p class="lead" data-en="Three ways to work with the studio, from a two-week feasibility study to full design and site supervision."
+       data-es="Tres formas de trabajar con el estudio, desde un estudio de viabilidad de dos semanas hasta el diseño completo y la dirección de obra.">
+      Three ways to work with the studio, from a two-week feasibility study to full design and site supervision.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-4">
+        <article class="service-card h-100">
+          <p class="service-icon" aria-hidden="true">{{ service.icon }}</p>
+          <h2 class="h4" data-en="{{ service.title_en }}" data-es="{{ service.title_es }}">{{ service.title_en }}</h2>
+          <p data-en="{{ service.text_en }}" data-es="{{ service.text_es }}">{{ service.text_en }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="table-responsive mt-5">
+      <table class="table service-table align-middle">
+        <caption data-en="Typical engagement stages and what you receive at each one."
+                 data-es="Etapas habituales del encargo y qué recibes en cada una.">
+          Typical engagement stages and what you receive at each one.</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-en="Stage" data-es="Etapa">Stage</th>
+            <th scope="col" data-en="What happens" data-es="Qué ocurre">What happens</th>
+            <th scope="col" data-en="You receive" data-es="Recibes">You receive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-en="1 · Feasibility" data-es="1 · Viabilidad">1 · Feasibility</th>
+            <td data-en="Site visit, planning check, rough areas and budget." data-es="Visita al lugar, comprobación urbanística, superficies y presupuesto orientativos.">Site visit, planning check, rough areas and budget.</td>
+            <td data-en="Written report with options" data-es="Informe escrito con opciones">Written report with options</td>
+          </tr>
+          <tr>
+            <th scope="row" data-en="2 · Concept" data-es="2 · Concepto">2 · Concept</th>
+            <td data-en="Sketches, models and material direction." data-es="Esbozos, maquetas y dirección de materiales.">Sketches, models and material direction.</td>
+            <td data-en="Concept drawings and cost outline" data-es="Dibujos de concepto y estimación de coste">Concept drawings and cost outline</td>
+          </tr>
+          <tr>
+            <th scope="row" data-en="3 · Development" data-es="3 · Desarrollo">3 · Development</th>
+            <td data-en="Detailed design, structure and services coordinated." data-es="Diseño detallado, estructura e instalaciones coordinados.">Detailed design, structure and services coordinated.</td>
+            <td data-en="Planning submission set" data-es="Documentación para licencia">Planning submission set</td>
+          </tr>
+          <tr>
+            <th scope="row" data-en="4 · Construction" data-es="4 · Obra">4 · Construction</th>
+            <td data-en="Tender, builder selection and site visits." data-es="Licitación, selección de constructor y visitas de obra.">Tender, builder selection and site visits.</td>
+            <td data-en="Finished building and handover notes" data-es="Edificio terminado y notas de entrega">Finished building and handover notes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-band mt-5">
+      <h2 data-en="Not sure which stage you are at?" data-es="¿No sabes en qué etapa estás?">Not sure which stage you are at?</h2>
+      <p data-en="Describe the site and the dream; we will reply with the honest next step."
+         data-es="Describe el lugar y el sueño; responderemos con el siguiente paso honesto.">
+        Describe the site and the dream; we will reply with the honest next step.</p>
+      <a class="btn btn-accent btn-lg" href="{{ url_for('contact') }}" data-en="Request a consultation" data-es="Solicitar una consulta">Request a consultation</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

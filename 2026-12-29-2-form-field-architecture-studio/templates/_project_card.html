@@ -1,0 +1,19 @@
+<article class="card project-card h-100">
+  <div class="project-art tone-{{ project.tone }}" aria-hidden="true">
+    <span class="art-sun"></span>
+    <span class="art-block block-a"></span>
+    <span class="art-block block-b"></span>
+    <span class="art-block block-c"></span>
+    <span class="art-ground"></span>
+  </div>
+  <div class="card-body d-flex flex-column">
+    <p class="project-meta">
+      <span data-en="{{ project.category }}" data-es="{{ project.category_es }}">{{ project.category }}</span>
+      · {{ project.year }} · {{ project.location }}
+    </p>
+    <h3 class="card-title h5"><a href="{{ url_for('project_detail', slug=project.slug) }}">{{ project.title }}</a></h3>
+    <p class="card-text" data-en="{{ project.summary_en }}" data-es="{{ project.summary_es }}">{{ project.summary_en }}</p>
+    <a class="btn btn-outline-dark mt-auto align-self-start" href="{{ url_for('project_detail', slug=project.slug) }}"
+       data-en="View project →" data-es="Ver proyecto →">View project →</a>
+  </div>
+</article>

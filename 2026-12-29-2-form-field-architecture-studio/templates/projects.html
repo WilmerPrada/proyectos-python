@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Projects — Form &amp; Field Architecture Studio{% endblock %}
+{% block description %}Nine fictional architecture projects by Form & Field: homes, a library, a market hall, a school and more. Filter by category or search by place.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Portfolio" data-es="Portafolio">Portfolio</p>
+    <h1 data-en="Projects" data-es="Proyectos">Projects</h1>
+    <p class="lead" data-en="Nine fictional buildings across four kinds of work. Filter by category or search by name and place — the filtering happens in Python, on the server."
+       data-es="Nueve edificios ficticios en cuatro tipos de trabajo. Filtra por categoría o busca por nombre y lugar: el filtrado ocurre en Python, en el servidor.">
+      Nine fictional buildings across four kinds of work. Filter by category or search by name and place — the filtering happens in Python, on the server.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="filter-bar" method="get" action="{{ url_for('projects') }}" role="search">
+      <div class="filter-group" role="group" aria-label="Project categories">
+        {% for category in categories %}
+        <button type="submit" name="category" value="{{ category }}"
+                class="btn filter-btn {% if category == active_category %}active{% endif %}"
+                data-en="{{ category }}" data-es="{{ {'All':'Todos','Residential':'Residencial','Cultural':'Cultural','Workplace':'Laboral','Landscape':'Paisaje'}[category] }}">{{ category }}</button>
+        {% endfor %}
+      </div>
+      <div class="search-group">
+        <label class="visually-hidden" for="q" data-en="Search projects" data-es="Buscar proyectos">Search projects</label>
+        <input id="q" name="q" type="search" class="form-control" value="{{ query }}"
+               placeholder="Search by name or place…"
+               data-en-ph="Search by name or place…" data-es-ph="Busca por nombre o lugar…">
+        <input type="hidden" name="category" value="{{ active_category }}">
+        <button class="btn btn-dark" type="submit" data-en="Search" data-es="Buscar">Search</button>
+      </div>
+    </form>
+
+    <p class="results-count" aria-live="polite">
+      <strong>{{ projects|length }}</strong>
+      <span data-en="project(s) shown" data-es="proyecto(s) mostrado(s)">project(s) shown</span>
+      {% if active_category != 'All' %}· <span data-en="{{ active_category }}" data-es="{{ {'Residential':'Residencial','Cultural':'Cultural','Workplace':'Laboral','Landscape':'Paisaje'}[active_category] }}">{{ active_category }}</span>{% endif %}
+      {% if query %}· “{{ query }}”{% endif %}
+    </p>
+
+    {% if projects %}
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">{% include "_project_card.html" %}</div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p class="empty-icon" aria-hidden="true">🧭</p>
+      <h2 data-en="Nothing on this drawing board" data-es="Nada en este tablero de dibujo">Nothing on this drawing board</h2>
+      <p data-en="No project matches that search yet. Try another word, or browse the full portfolio."
+         data-es="Ningún proyecto coincide con esa búsqueda. Prueba otra palabra o explora el portafolio completo.">
+        No project matches that search yet. Try another word, or browse the full portfolio.</p>
+      <a class="btn btn-dark" href="{{ url_for('projects') }}" data-en="Show all projects" data-es="Mostrar todos los proyectos">Show all projects</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
