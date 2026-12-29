@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container text-center">
+    <p class="empty-emoji" aria-hidden="true">🪼</p>
+    <h1>404</h1>
+    <p class="hero-lead mx-auto"
+       data-en="This page drifted away with the current. The jellyfish have no idea where it went either."
+       data-es="Esta página se fue con la corriente. Las medusas tampoco saben a dónde fue.">
+      This page drifted away with the current. The jellyfish have no idea where it went either.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+      <a class="btn btn-coral btn-lg" href="{{ url_for('home') }}" data-en="Back to the surface (home)" data-es="Volver a la superficie (inicio)">Back to the surface (home)</a>
+      <a class="btn btn-ghost-light btn-lg" href="{{ url_for('exhibits') }}" data-en="Browse exhibits" data-es="Ver hábitats">Browse exhibits</a>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+{% endblock %}

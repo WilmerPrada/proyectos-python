@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Exhibits — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Nine habitats · Three zones" data-es="Nueve hábitats · Tres zonas">Nine habitats · Three zones</p>
+    <h1 data-en="Exhibits" data-es="Hábitats">Exhibits</h1>
+    <p class="hero-lead"
+       data-en="From the open ocean to a flooded Amazon forest. Filter by zone or search for a favourite animal."
+       data-es="Del océano abierto a un bosque inundado del Amazonas. Filtra por zona o busca tu animal favorito.">
+      From the open ocean to a flooded Amazon forest. Filter by zone or search for a favourite animal.</p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="filter-bar" method="get" action="{{ url_for('exhibits') }}" role="search">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label class="form-label" for="q" data-en="Search habitats" data-es="Buscar hábitats">Search habitats</label>
+          <input class="form-control" id="q" name="q" type="search" value="{{ query }}"
+                 data-en-ph="Try “shark”, “coral” or “otter”…" data-es-ph="Prueba «tiburón», «coral» o «nutria»…"
+                 placeholder="Try “shark”, “coral” or “otter”…">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="zone" data-en="Zone" data-es="Zona">Zone</label>
+          <select class="form-select" id="zone" name="zone">
+            <option value="" data-en="All zones" data-es="Todas las zonas">All zones</option>
+            {% for zone in zones %}
+            <option value="{{ zone }}" {% if zone == selected_zone %}selected{% endif %}>{{ zone }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+          <button class="btn btn-aqua flex-grow-1" type="submit" data-en="Filter" data-es="Filtrar">Filter</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('exhibits') }}" data-en="Reset" data-es="Limpiar">Reset</a>
+        </div>
+      </div>
+    </form>
+
+    <p class="results-count" aria-live="polite">
+      {{ exhibits|length }}
+      <span data-en="habitat(s) found" data-es="hábitat(s) encontrado(s)">habitat(s) found</span>
+      {% if selected_zone %}· {{ selected_zone }}{% endif %}
+      {% if query %}· “{{ query }}”{% endif %}
+    </p>
+
+    {% if exhibits %}
+    <div class="row g-4">
+      {% for exhibit in exhibits %}
+      <div class="col-md-6 col-lg-4">{% include "_exhibit_card.html" %}</div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p class="empty-emoji" aria-hidden="true">🐚</p>
+      <h2 data-en="Nothing washed up here" data-es="Nada apareció por aquí">Nothing washed up here</h2>
+      <p data-en="No habitat matches that search. Try a different word or clear the filters."
+         data-es="Ningún hábitat coincide con esa búsqueda. Prueba otra palabra o limpia los filtros.">
+        No habitat matches that search. Try a different word or clear the filters.</p>
+      <a class="btn btn-aqua" href="{{ url_for('exhibits') }}" data-en="Show all habitats" data-es="Mostrar todos los hábitats">Show all habitats</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

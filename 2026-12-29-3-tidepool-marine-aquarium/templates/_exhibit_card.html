@@ -1,0 +1,18 @@
+<article class="exhibit-card h-100">
+  <div class="exhibit-art zone-{{ exhibit.zone|lower|replace(' ', '-')|replace('&', 'and') }}" aria-hidden="true">
+    <span class="exhibit-emoji">{{ exhibit.emoji }}</span>
+    <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+  </div>
+  <div class="exhibit-body">
+    <p class="exhibit-zone" data-en="{{ exhibit.zone }}" data-es="{{ exhibit.zone_es }}">{{ exhibit.zone }}</p>
+    <h3><a href="{{ url_for('exhibit_detail', slug=exhibit.slug) }}" data-en="{{ exhibit.name }}" data-es="{{ exhibit.name_es }}">{{ exhibit.name }}</a></h3>
+    <p data-en="{{ exhibit.tagline }}" data-es="{{ exhibit.tagline_es }}">{{ exhibit.tagline }}</p>
+    <ul class="exhibit-meta">
+      <li>🐟 {{ exhibit.species }} <span data-en="species" data-es="especies">species</span></li>
+      <li>⏱️ {{ exhibit.minutes }} min</li>
+      <li>🌡️ {{ exhibit.temp }}</li>
+    </ul>
+    <a class="btn btn-outline-aqua btn-sm" href="{{ url_for('exhibit_detail', slug=exhibit.slug) }}"
+       data-en="Discover this habitat" data-es="Descubre este hábitat">Discover this habitat</a>
+  </div>
+</article>

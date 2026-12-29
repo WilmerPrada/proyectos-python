@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Conservation — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Rescue · Breed · Release" data-es="Rescatar · Criar · Liberar">Rescue · Breed · Release</p>
+    <h1 data-en="Conservation" data-es="Conservación">Conservation</h1>
+    <p class="hero-lead"
+       data-en="An aquarium should give back more than it takes. Here is how a fictional ticket becomes real-world-style good."
+       data-es="Un acuario debería devolver más de lo que toma. Así es como una entrada ficticia se convierte en bien real.">
+      An aquarium should give back more than it takes. Here is how a fictional ticket becomes real-world-style good.</p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🛟</p>
+          <h3 data-en="Rescue &amp; rehabilitation" data-es="Rescate y rehabilitación">Rescue &amp; rehabilitation</h3>
+          <p data-en="Stranded seals, injured turtles and orphaned otter pups recover in our hospital wing.  214 animals have been treated and released so far."
+             data-es="Focas varadas, tortugas heridas y crías de nutria huérfanas se recuperan en nuestro hospital.  Ya se han tratado y liberado 214 animales.">
+            Stranded seals, injured turtles and orphaned otter pups recover in our hospital wing.
+            214 animals have been treated and released so far.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🪸</p>
+          <h3 data-en="Coral propagation" data-es="Propagación de coral">Coral propagation</h3>
+          <p data-en="Every coral on show was grown from a fragment in our nursery — none was collected from a wild reef.  Surplus frags are shared with partner aquariums."
+             data-es="Cada coral en exhibición creció de un fragmento en nuestro vivero: ninguno se extrajo de un arrecife.  Los fragmentos sobrantes se comparten con acuarios asociados.">
+            Every coral on show was grown from a fragment in our nursery — none was collected from a wild reef.
+            Surplus frags are shared with partner aquariums.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🧹</p>
+          <h3 data-en="Beach clean-ups" data-es="Limpiezas de playa">Beach clean-ups</h3>
+          <p data-en="On the last Saturday of each month our keepers lead a public clean-up.  Gloves, bags and hot drinks are provided; bring your curiosity."
+             data-es="El último sábado de cada mes, nuestros cuidadores lideran una limpieza pública.  Guantes, bolsas y bebidas calientes incluidos; trae tu curiosidad.">
+            On the last Saturday of each month our keepers lead a public clean-up.
+            Gloves, bags and hot drinks are provided; bring your curiosity.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="row g-5 align-items-center mt-4">
+      <div class="col-lg-6">
+        <h2 data-en="Where each ticket goes" data-es="A dónde va cada entrada">Where each ticket goes</h2>
+        <p data-en="We publish the split because trust matters. Animal care comes first, then the rescue hospital,  then education programmes that reach 30,000 schoolchildren a year."
+           data-es="Publicamos el reparto porque la confianza importa. Primero el cuidado animal, luego el hospital de rescates  y después los programas educativos que llegan a 30.000 escolares al año.">
+          We publish the split because trust matters. Animal care comes first, then the rescue hospital,
+          then education programmes that reach 30,000 schoolchildren a year.</p>
+        <ul class="split-list">
+          <li><span data-en="Animal care &amp; habitats" data-es="Cuidado animal y hábitats">Animal care &amp; habitats</span><strong>55%</strong></li>
+          <li><span data-en="Rescue hospital" data-es="Hospital de rescates">Rescue hospital</span><strong>20%</strong></li>
+          <li><span data-en="Education &amp; outreach" data-es="Educación y divulgación">Education &amp; outreach</span><strong>15%</strong></li>
+          <li><span data-en="Research partnerships" data-es="Alianzas de investigación">Research partnerships</span><strong>10%</strong></li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="visit-card">
+          <h3 data-en="Three things you can do today" data-es="Tres cosas que puedes hacer hoy">Three things you can do today</h3>
+          <ol class="steps">
+            <li><strong data-en="Refill, don't landfill" data-es="Rellena, no tires">Refill, don't landfill</strong>
+              <span data-en="Carry a reusable bottle; free refill stations sit beside every zone entrance."
+                    data-es="Lleva una botella reutilizable; hay fuentes gratuitas junto a cada zona.">
+                Carry a reusable bottle; free refill stations sit beside every zone entrance.</span></li>
+            <li><strong data-en="Choose certified seafood" data-es="Elige pescado certificado">Choose certified seafood</strong>
+              <span data-en="Look for sustainability labels and ask where your fish was caught."
+                    data-es="Busca etiquetas de sostenibilidad y pregunta dónde se pescó tu pescado.">
+                Look for sustainability labels and ask where your fish was caught.</span></li>
+            <li><strong data-en="Leave shells on the shore" data-es="Deja las conchas en la orilla">Leave shells on the shore</strong>
+              <span data-en="Empty shells become homes for hermit crabs and shelter for tiny fish."
+                    data-es="Las conchas vacías se convierten en hogar de cangrejos ermitaños y refugio de peces pequeños.">
+                Empty shells become homes for hermit crabs and shelter for tiny fish.</span></li>
+          </ol>
+          <a class="btn btn-aqua w-100" href="{{ url_for('visit') }}" data-en="Visit and support the work" data-es="Visítanos y apoya el trabajo">Visit and support the work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

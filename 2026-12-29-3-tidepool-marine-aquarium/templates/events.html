@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Events — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Talks, tours &amp; quiet hours" data-es="Charlas, visitas y horas tranquilas">Talks, tours &amp; quiet hours</p>
+    <h1 data-en="Events" data-es="Eventos">Events</h1>
+    <p class="hero-lead"
+       data-en="Something happens at Tidepool every day of the week — most of it is included with your ticket."
+       data-es="En Tidepool pasa algo cada día de la semana, y casi todo está incluido con tu entrada.">
+      Something happens at Tidepool every day of the week — most of it is included with your ticket.</p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="table-responsive event-table-wrap">
+      <table class="table event-table align-middle">
+        <caption class="visually-hidden" data-en="Weekly events at Tidepool Marine Aquarium"
+                 data-es="Eventos semanales en el Acuario Marino Tidepool">Weekly events at Tidepool Marine Aquarium</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-en="When" data-es="Cuándo">When</th>
+            <th scope="col" data-en="Time" data-es="Hora">Time</th>
+            <th scope="col" data-en="Event" data-es="Evento">Event</th>
+            <th scope="col" data-en="Where" data-es="Dónde">Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for event in events %}
+          <tr>
+            <td data-en="{{ event.day }}" data-es="{{ event.day_es }}">{{ event.day }}</td>
+            <td><span class="time-pill">{{ event.time }}</span></td>
+            <td><strong data-en="{{ event.title }}" data-es="{{ event.title_es }}">{{ event.title }}</strong></td>
+            <td data-en="{{ event.place }}" data-es="{{ event.place_es }}">{{ event.place }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🎓</p>
+          <h3 data-en="Schools &amp; groups" data-es="Colegios y grupos">Schools &amp; groups</h3>
+          <p data-en="Curriculum-linked workshops for ages 4–16, with a free planning visit for teachers."
+             data-es="Talleres vinculados al currículo para edades de 4 a 16 años, con visita gratuita de planificación para docentes.">
+            Curriculum-linked workshops for ages 4–16, with a free planning visit for teachers.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🎂</p>
+          <h3 data-en="Birthdays under the sea" data-es="Cumpleaños bajo el mar">Birthdays under the sea</h3>
+          <p data-en="Party room beside the jellyfish drift, a keeper-led tour and a cake shaped like a turtle."
+             data-es="Sala de fiestas junto a las medusas, visita guiada por un cuidador y una tarta con forma de tortuga.">
+            Party room beside the jellyfish drift, a keeper-led tour and a cake shaped like a turtle.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="info-card">
+          <p class="info-emoji" aria-hidden="true">🌙</p>
+          <h3 data-en="After Dark nights" data-es="Noches Al Anochecer">After Dark nights</h3>
+          <p data-en="Once a month the aquarium stays open late for adults, with talks and a cash bar by the reef."
+             data-es="Una vez al mes el acuario abre hasta tarde solo para adultos, con charlas y bar junto al arrecife.">
+            Once a month the aquarium stays open late for adults, with talks and a cash bar by the reef.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h2 data-en="Coming for an event?" data-es="¿Vienes a un evento?">Coming for an event?</h2>
+        <p data-en="Book a timed entry slot so you arrive before it starts."
+           data-es="Reserva una franja horaria para llegar antes de que empiece.">
+          Book a timed entry slot so you arrive before it starts.</p>
+      </div>
+      <a class="btn btn-coral btn-lg" href="{{ url_for('visit') }}" data-en="Book tickets" data-es="Reservar entradas">Book tickets</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

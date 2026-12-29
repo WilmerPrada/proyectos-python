@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ exhibit.name }} — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="{{ exhibit.zone }}" data-es="{{ exhibit.zone_es }}">{{ exhibit.zone }}</p>
+    <h1><span aria-hidden="true">{{ exhibit.emoji }}</span>
+      <span data-en="{{ exhibit.name }}" data-es="{{ exhibit.name_es }}">{{ exhibit.name }}</span></h1>
+    <p class="hero-lead" data-en="{{ exhibit.tagline }}" data-es="{{ exhibit.tagline_es }}">{{ exhibit.tagline }}</p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h2 data-en="About this habitat" data-es="Sobre este hábitat">About this habitat</h2>
+        <p class="lead-text" data-en="{{ exhibit.description }}" data-es="{{ exhibit.description_es }}">{{ exhibit.description }}</p>
+        <div class="highlight-box">
+          <span aria-hidden="true">⭐</span>
+          <span data-en="{{ exhibit.highlight }}" data-es="{{ exhibit.highlight_es }}">{{ exhibit.highlight }}</span>
+        </div>
+        <a class="btn btn-coral mt-4" href="{{ url_for('visit') }}" data-en="Book tickets to see it" data-es="Reservar entradas para verlo">Book tickets to see it</a>
+        <a class="btn btn-outline-aqua mt-4" href="{{ url_for('exhibits') }}" data-en="← All exhibits" data-es="← Todos los hábitats">← All exhibits</a>
+      </div>
+      <div class="col-lg-5">
+        <aside class="fact-sheet" aria-label="Habitat facts">
+          <h3 data-en="Habitat facts" data-es="Datos del hábitat">Habitat facts</h3>
+          <dl>
+            <div><dt data-en="Zone" data-es="Zona">Zone</dt>
+                 <dd data-en="{{ exhibit.zone }}" data-es="{{ exhibit.zone_es }}">{{ exhibit.zone }}</dd></div>
+            <div><dt data-en="Species" data-es="Especies">Species</dt><dd>{{ exhibit.species }}</dd></div>
+            <div><dt data-en="Water volume" data-es="Volumen de agua">{{ "Water volume" }}</dt><dd>{{ exhibit.volume }}</dd></div>
+            <div><dt data-en="Temperature" data-es="Temperatura">Temperature</dt><dd>{{ exhibit.temp }}</dd></div>
+            <div><dt data-en="Suggested time" data-es="Tiempo sugerido">Suggested time</dt><dd>{{ exhibit.minutes }} min</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    {% if related %}
+    <h2 class="mt-5 mb-4" data-en="More in this zone" data-es="Más en esta zona">More in this zone</h2>
+    <div class="row g-4">
+      {% for exhibit in related %}
+      <div class="col-md-6 col-lg-4">{% include "_exhibit_card.html" %}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

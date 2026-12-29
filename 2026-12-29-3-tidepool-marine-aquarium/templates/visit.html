@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Tickets &amp; Visit — Tidepool Marine Aquarium{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-en="Timed entry · Skip the queue" data-es="Entrada por franjas · Sin colas">Timed entry · Skip the queue</p>
+    <h1 data-en="Tickets &amp; visit" data-es="Entradas y visita">Tickets &amp; visit</h1>
+    <p class="hero-lead"
+       data-en="Choose a day, an entry time and your tickets. This demo validates everything on the server and calculates your total — nothing is stored or charged."
+       data-es="Elige un día, una hora de entrada y tus entradas. Esta demo valida todo en el servidor y calcula tu total: no se guarda ni se cobra nada.">
+      Choose a day, an entry time and your tickets. This demo validates everything on the server and calculates your total — nothing is stored or charged.</p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        {% if confirmation %}
+        <div class="confirmation" role="status">
+          <p class="confirmation-emoji" aria-hidden="true">🎟️</p>
+          <h2 data-en="You're booked in!" data-es="¡Reserva confirmada!">You're booked in!</h2>
+          <p>
+            <span data-en="Thanks," data-es="Gracias,">Thanks,</span> {{ confirmation.name }}.
+            <span data-en="Show this code at the entrance:" data-es="Muestra este código en la entrada:">Show this code at the entrance:</span>
+          </p>
+          <p class="confirmation-code">{{ confirmation.code }}</p>
+          <ul class="confirmation-facts">
+            <li>📅 {{ confirmation.date }} · 🕘 {{ confirmation.slot }}</li>
+            <li>🎫 {{ confirmation.tickets }} <span data-en="ticket(s)" data-es="entrada(s)">ticket(s)</span>
+              · <span data-en="Total" data-es="Total">Total</span> <strong>€{{ confirmation.total }}</strong></li>
+          </ul>
+          <a class="btn btn-aqua" href="{{ url_for('exhibits') }}" data-en="Plan what to see first" data-es="Planifica qué ver primero">Plan what to see first</a>
+        </div>
+        {% else %}
+        {% if errors %}
+        <div class="alert alert-danger" role="alert">
+          <p class="mb-1"><strong data-en="Please fix the following:" data-es="Corrige lo siguiente:">Please fix the following:</strong></p>
+          <ul class="mb-0">
+            {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <form class="booking-form" method="post" action="{{ url_for('visit') }}" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="name" data-en="Your name" data-es="Tu nombre">Your name</label>
+              <input class="form-control" id="name" name="name" type="text" required
+                     value="{{ form.name }}" autocomplete="name"
+                     data-en-ph="e.g. Alex Rivera" data-es-ph="ej. Alex Rivera" placeholder="e.g. Alex Rivera">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email" data-en="Email" data-es="Correo electrónico">Email</label>
+              <input class="form-control" id="email" name="email" type="email" required
+                     value="{{ form.email }}" autocomplete="email"
+                     data-en-ph="you@example.com" data-es-ph="tu@ejemplo.com" placeholder="you@example.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="date" data-en="Visit date" data-es="Fecha de visita">Visit date</label>
+              <input class="form-control" id="date" name="date" type="date" required value="{{ form.date }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="slot" data-en="Entry time" data-es="Hora de entrada">Entry time</label>
+              <select class="form-select" id="slot" name="slot">
+                {% for slot in slots %}
+                <option value="{{ slot }}" {% if slot == form.slot %}selected{% endif %}>{{ slot }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="ticket-fieldset">
+            <legend data-en="Tickets" data-es="Entradas">Tickets</legend>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label" for="adult">
+                  <span data-en="Adult" data-es="Adulto">Adult</span> · €{{ prices.adult }}</label>
+                <input class="form-control ticket-count" id="adult" name="adult" type="number"
+                       min="0" max="20" value="{{ form.adult }}" data-price="{{ prices.adult }}">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="child">
+                  <span data-en="Child (3–12)" data-es="Niño (3–12)">Child (3–12)</span> · €{{ prices.child }}</label>
+                <input class="form-control ticket-count" id="child" name="child" type="number"
+                       min="0" max="20" value="{{ form.child }}" data-price="{{ prices.child }}">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="senior">
+                  <span data-en="Senior (65+)" data-es="Mayor (65+)">Senior (65+)</span> · €{{ prices.senior }}</label>
+                <input class="form-control ticket-count" id="senior" name="senior" type="number"
+                       min="0" max="20" value="{{ form.senior }}" data-price="{{ prices.senior }}">
+              </div>
+            </div>
+            <p class="live-total" aria-live="polite">
+              <span data-en="Estimated total:" data-es="Total estimado:">Estimated total:</span>
+              <strong id="liveTotal">€0</strong>
+            </p>
+          </fieldset>
+
+          <button class="btn btn-coral btn-lg w-100" type="submit"
+                  data-en="Confirm booking (demo)" data-es="Confirmar reserva (demo)">Confirm booking (demo)</button>
+          <p class="form-note"
+             data-en="Demo only: your details are validated on the server and then discarded. No payment is taken."
+             data-es="Solo demo: tus datos se validan en el servidor y luego se descartan. No se realiza ningún pago.">
+            Demo only: your details are validated on the server and then discarded. No payment is taken.</p>
+        </form>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-5">
+        <aside class="fact-sheet">
+          <h3 data-en="Good to know" data-es="Bueno saberlo">Good to know</h3>
+          <dl>
+            <div><dt data-en="Opening hours" data-es="Horario">Opening hours</dt>
+                 <dd data-en="Mon–Fri 09:30–18:00 · Weekends 09:00–19:00"
+                     data-es="Lun–vie 09:30–18:00 · Fines de semana 09:00–19:00">Mon–Fri 09:30–18:00 · Weekends 09:00–19:00</dd></div>
+            <div><dt data-en="Typical visit" data-es="Visita típica">Typical visit</dt>
+                 <dd data-en="2.5 to 3.5 hours" data-es="De 2,5 a 3,5 horas">2.5 to 3.5 hours</dd></div>
+            <div><dt data-en="Accessibility" data-es="Accesibilidad">Accessibility</dt>
+                 <dd data-en="Step-free throughout, wheelchairs available"
+                     data-es="Sin escalones en todo el recorrido, sillas de ruedas disponibles">Step-free throughout, wheelchairs available</dd></div>
+            <div><dt data-en="Quiet hour" data-es="Hora tranquila">Quiet hour</dt>
+                 <dd data-en="Sundays 09:00, low sensory" data-es="Domingos 09:00, baja estimulación">Sundays 09:00, low sensory</dd></div>
+          </dl>
+        </aside>
+        <div class="info-card mt-4">
+          <p class="info-emoji" aria-hidden="true">💙</p>
+          <h3 data-en="Every ticket helps" data-es="Cada entrada ayuda">Every ticket helps</h3>
+          <p data-en="20% of ticket income funds our rescue hospital. See how the rest is split on the conservation page."
+             data-es="El 20% de los ingresos por entradas financia nuestro hospital de rescates. Mira el resto del reparto en la página de conservación.">
+            20% of ticket income funds our rescue hospital. See how the rest is split on the conservation page.</p>
+          <a class="btn btn-outline-aqua btn-sm" href="{{ url_for('conservation') }}"
+             data-en="Our conservation work" data-es="Nuestro trabajo de conservación">Our conservation work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

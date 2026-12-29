@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Tidepool Marine Aquarium — Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="bubble hb1" aria-hidden="true"></span>
+  <span class="bubble hb2" aria-hidden="true"></span>
+  <span class="bubble hb3" aria-hidden="true"></span>
+  <span class="bubble hb4" aria-hidden="true"></span>
+  <span class="bubble hb5" aria-hidden="true"></span>
+  <div class="container position-relative">
+    <p class="eyebrow" data-en="Open every day · Fictional aquarium" data-es="Abierto todos los días · Acuario ficticio">Open every day · Fictional aquarium</p>
+    <h1 data-en="The ocean, one tidepool at a time." data-es="El océano, poza a poza.">The ocean, one tidepool at a time.</h1>
+    <p class="hero-lead"
+       data-en="Nine habitats, hundreds of species and one very curious octopus. Walk the shark tunnel, drift with the jellyfish and meet the otters — all in a single visit."
+       data-es="Nueve hábitats, cientos de especies y un pulpo muy curioso. Cruza el túnel de tiburones, deriva con las medusas y conoce a las nutrias, todo en una sola visita.">
+      Nine habitats, hundreds of species and one very curious octopus. Walk the shark tunnel, drift with the jellyfish and meet the otters — all in a single visit.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4">
+      <a class="btn btn-coral btn-lg" href="{{ url_for('visit') }}" data-en="Book tickets" data-es="Reservar entradas">Book tickets</a>
+      <a class="btn btn-ghost-light btn-lg" href="{{ url_for('exhibits') }}" data-en="Explore exhibits" data-es="Explorar hábitats">Explore exhibits</a>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge">🦈 <span data-en="Shark tunnel" data-es="Túnel de tiburones">Shark tunnel</span></span>
+      <span class="hero-badge">🪼 <span data-en="Jellyfish drift" data-es="Deriva de medusas">Jellyfish drift</span></span>
+      <span class="hero-badge">🦦 <span data-en="Rescued otters" data-es="Nutrias rescatadas">Rescued otters</span></span>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row text-center g-4 stats-row">
+      <div class="col-6 col-md-3">
+        <p class="stat-number"><span class="counter" data-target="{{ stats.exhibits }}">0</span></p>
+        <p class="stat-label" data-en="Habitats to explore" data-es="Hábitats para explorar">Habitats to explore</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-number"><span class="counter" data-target="{{ stats.species }}">0</span></p>
+        <p class="stat-label" data-en="Species on show" data-es="Especies en exhibición">Species on show</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-number">{{ stats.litres }}</p>
+        <p class="stat-label" data-en="Litres of water" data-es="Litros de agua">Litres of water</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="stat-number"><span class="counter" data-target="{{ stats.rescued }}">0</span></p>
+        <p class="stat-label" data-en="Animals rescued &amp; released" data-es="Animales rescatados y liberados">Animals rescued &amp; released</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <p class="eyebrow eyebrow-dark" data-en="Start here" data-es="Empieza aquí">Start here</p>
+        <h2 data-en="Featured habitats" data-es="Hábitats destacados">Featured habitats</h2>
+      </div>
+      <a class="btn btn-outline-aqua" href="{{ url_for('exhibits') }}" data-en="See all nine habitats" data-es="Ver los nueve hábitats">See all nine habitats</a>
+    </div>
+    <div class="row g-4">
+      {% for exhibit in featured %}
+      <div class="col-md-6 col-lg-4">{% include "_exhibit_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <p class="eyebrow eyebrow-dark" data-en="Plan your day" data-es="Planifica tu día">Plan your day</p>
+        <h2 data-en="A perfect visit, in three stops" data-es="Una visita perfecta, en tres paradas">A perfect visit, in three stops</h2>
+        <ol class="steps">
+          <li>
+            <strong data-en="Morning in the Open Ocean" data-es="Mañana en el Océano abierto">Morning in the Open Ocean</strong>
+            <span data-en="Arrive at 09:30, watch the penguin march and walk the shark tunnel before the crowds."
+                  data-es="Llega a las 09:30, mira el desfile de pingüinos y cruza el túnel de tiburones antes de las multitudes.">Arrive at 09:30, watch the penguin march and walk the shark tunnel before the crowds.</span>
+          </li>
+          <li>
+            <strong data-en="Midday on the Coral Reef" data-es="Mediodía en el Arrecife de coral">Midday on the Coral Reef</strong>
+            <span data-en="Coral gardens, the jellyfish room and the seahorse nursery, with the diver talk at 12:30."
+                  data-es="Jardines de coral, la sala de medusas y la guardería de caballitos, con la charla de buzos a las 12:30.">Coral gardens, the jellyfish room and the seahorse nursery, with the diver talk at 12:30.</span>
+          </li>
+          <li>
+            <strong data-en="Afternoon by the river" data-es="Tarde junto al río">Afternoon by the river</strong>
+            <span data-en="Finish with the otters' enrichment session and the archerfish demonstration."
+                  data-es="Termina con la sesión de enriquecimiento de las nutrias y la demostración del pez arquero.">Finish with the otters' enrichment session and the archerfish demonstration.</span>
+          </li>
+        </ol>
+        <a class="btn btn-coral" href="{{ url_for('events') }}" data-en="See today's events" data-es="Ver los eventos de hoy">See today's events</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="visit-card">
+          <h3 data-en="Tickets from €11" data-es="Entradas desde 11 €">Tickets from €11</h3>
+          <ul class="price-list">
+            <li><span data-en="Adult" data-es="Adulto">Adult</span><strong>€18</strong></li>
+            <li><span data-en="Child (3–12)" data-es="Niño (3–12)">Child (3–12)</span><strong>€11</strong></li>
+            <li><span data-en="Senior (65+)" data-es="Mayor (65+)">Senior (65+)</span><strong>€13</strong></li>
+            <li><span data-en="Under 3" data-es="Menores de 3">Under 3</span><strong data-en="Free" data-es="Gratis">Free</strong></li>
+          </ul>
+          <p data-en="Book a timed entry slot and skip the queue. Every ticket funds rescue and release work."
+             data-es="Reserva una franja horaria y evita la cola. Cada entrada financia rescates y liberaciones.">
+            Book a timed entry slot and skip the queue. Every ticket funds rescue and release work.</p>
+          <a class="btn btn-aqua w-100" href="{{ url_for('visit') }}" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
