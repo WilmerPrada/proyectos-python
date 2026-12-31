@@ -1,0 +1,23 @@
+name: CuentaClara tests
+
+on:
+  push:
+    paths:
+      - "2026-12-31-cuentaclara-expense-accounting/**"
+      - ".github/workflows/cuentaclara.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2026-12-31-cuentaclara-expense-accounting
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile app.py tests/test_app.py
+      - run: python -m pytest -q
