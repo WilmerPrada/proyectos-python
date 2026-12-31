@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Not found{% endblock %}{% block content %}
+<div class="text-center py-5"><p class="display-1 fw-bold">404</p>
+<h1 data-en="That ticket wandered off." data-es="Ese ticket se ha perdido.">That ticket wandered off.</h1>
+<a class="btn btn-accent btn-lg" href="{{ url_for('index') }}" data-en="Back to dashboard" data-es="Volver al panel">Back to dashboard</a></div>
+{% endblock %}

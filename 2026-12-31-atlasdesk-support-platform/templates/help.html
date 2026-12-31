@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Help & SLA{% endblock %}{% block content %}
+<h1 data-en="Help & SLA targets" data-es="Ayuda y objetivos SLA">Help &amp; SLA targets</h1>
+<p data-en="Response targets are calculated on the server when a ticket is created." data-es="Los objetivos de respuesta se calculan en el servidor al crear un ticket.">Response targets are calculated on the server when a ticket is created.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Priority</th><th>SLA target</th></tr></thead>
+<tbody>{% for p,h in sla.items() %}<tr><td><span class="badge priority-{{p|lower}}">{{p}}</span></td><td>{{h}} hours</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

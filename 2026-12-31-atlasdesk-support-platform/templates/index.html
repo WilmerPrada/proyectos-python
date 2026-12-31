@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<section class="hero"><p class="kicker" data-en="SUPPORT OPERATIONS" data-es="OPERACIONES DE SOPORTE">SUPPORT OPERATIONS</p>
+<h1 data-en="Every request, tracked to resolution." data-es="Cada solicitud, seguida hasta su resolución.">Every request, tracked to resolution.</h1>
+<p class="lead" data-en="A professional help-desk platform built with Python, Flask and SQLite: priorities, SLA targets, agents and replies in one place." data-es="Plataforma profesional de soporte con Python, Flask y SQLite: prioridades, objetivos SLA, agentes y respuestas en un solo lugar.">A professional help-desk platform built with Python, Flask and SQLite: priorities, SLA targets, agents and replies in one place.</p>
+<a class="btn btn-accent btn-lg" href="{{ url_for('new_ticket') }}" data-en="Open a ticket" data-es="Abrir un ticket">Open a ticket</a>
+<a class="btn btn-outline-light btn-lg" href="{{ url_for('tickets') }}" data-en="View queue" data-es="Ver cola">View queue</a></section>
+<section class="row g-3 my-4">
+{% for label,value in [("Total tickets",stats.total),("Open",stats["Open"]),("In progress",stats["In progress"]),("Overdue SLA",stats.overdue)] %}
+<div class="col-6 col-lg-3"><div class="stat"><strong>{{value}}</strong><span>{{label}}</span></div></div>{% endfor %}</section>
+<h2 data-en="Latest tickets" data-es="Tickets recientes">Latest tickets</h2>
+<div class="list-group">{% for t in recent %}<a class="list-group-item ticket-row" href="{{ url_for('ticket_detail',ticket_id=t.id) }}">
+<span><strong>{{t.code}}</strong> · {{t.subject}}<br><small>{{t.requester}} · {{t.agent or "Unassigned"}}</small></span>
+<span class="badge priority-{{t.priority|lower}}">{{t.priority}}</span><span class="badge text-bg-secondary">{{t.status}}</span></a>{% endfor %}</div>
+{% endblock %}
