@@ -1,37 +1,39 @@
-# ◐ CuentaClara — Contabilidad de gastos
+# ◐ CuentaClara — Expense Accounting
 
-**Wilmer Prada · Python Developer · Backend & Full Stack · Madrid, España**
+**Wilmer Prada · Python Developer · Backend & Full Stack · Madrid, Spain**
 
-Aplicación completa y original de contabilidad personal construida con **Python, Flask, SQLite y Jinja2**. Registra ingresos y gastos con precisión de céntimos, controla presupuestos mensuales por categoría y resume la salud financiera del mes en un panel en vivo.
+**▶ Live demo:** https://wilmerprada.github.io/cuentaclara/
 
-## ✨ Funcionalidades
+A complete, original personal-finance app built with **Python, Flask, SQLite and Jinja2**. Track income and expenses with cent-level precision, manage monthly budgets by category, and see the month's financial health on a live dashboard.
 
-- Panel mensual con ingresos, gastos, balance y tasa de ahorro calculados en el servidor
-- Alta, edición y eliminación de movimientos con validación completa en el servidor
-- Importes guardados como céntimos enteros (`Decimal`), sin errores de coma flotante
-- Buscador y filtros por tipo, categoría y mes
-- Presupuestos mensuales por categoría con barras de progreso y aviso al superar el límite
-- Desglose de gastos por categoría con porcentaje sobre el total
-- Exportación de movimientos a CSV y resumen JSON en `/api/resumen`
-- Datos de ejemplo ficticios, diseño responsive y página 404 personalizada
-- Base de datos SQLite con 3 tablas relacionadas: `categories`, `transactions`, `budgets`
-- Tests automatizados con `pytest`
+## ✨ Features
 
-## ▶️ Ejecutar
+- Monthly dashboard with income, expenses, balance and savings rate calculated server-side
+- Create, edit and delete transactions with full server-side validation
+- Amounts stored as integer cents (`Decimal`) — no floating-point errors
+- Search and filters by type, category and month
+- Monthly category budgets with progress bars and over-budget warnings
+- Expense breakdown by category with share of total
+- CSV export and a JSON summary at `/api/summary`
+- Fictional sample data, responsive design and a custom 404 page
+- SQLite database with 3 related tables: `categories`, `transactions`, `budgets`
+- Automated tests with `pytest`, verified in GitHub Actions
+
+## ▶️ Run it
 
 ```bash
 cd 2026-12-31-cuentaclara-expense-accounting
 pip install -r requirements.txt
 python app.py
-# Abre http://127.0.0.1:5000
+# Open http://127.0.0.1:5000
 ```
 
-## 🧪 Verificar
+## 🧪 Verify
 
 ```bash
 python -m pytest -q
 ```
 
-Todos los nombres y datos son ficticios y originales.
+All names and data are fictional and original.
 
-© 2026 Wilmer Prada. Todos los derechos reservados.
+© 2026 Wilmer Prada. All rights reserved.
