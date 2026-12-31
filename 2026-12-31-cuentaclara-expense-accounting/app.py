@@ -1,8 +1,8 @@
-"""CuentaClara — contabilidad de gastos con Flask y SQLite.
+"""CuentaClara — expense accounting with Flask and SQLite.
 
-Autor: Wilmer Prada, Python Developer, Madrid.
-Los importes se guardan como céntimos enteros para evitar errores de
-coma flotante. Todos los datos de ejemplo son ficticios.
+Author: Wilmer Prada, Python Developer, Madrid.
+Amounts are stored as integer cents to avoid floating-point errors.
+All sample data is fictional.
 """
 import csv
 import io
@@ -17,44 +17,45 @@ from jinja2 import DictLoader
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CATEGORIES = [
-    ("Nómina", "income", "#0f766e"), ("Freelance", "income", "#15803d"),
-    ("Otros ingresos", "income", "#65a30d"), ("Vivienda", "expense", "#7c3aed"),
-    ("Alimentación", "expense", "#ea580c"), ("Transporte", "expense", "#0284c7"),
-    ("Salud", "expense", "#db2777"), ("Ocio", "expense", "#d97706"),
-    ("Servicios", "expense", "#475569"), ("Educación", "expense", "#4f46e5"),
+    ("Salary", "income", "#0f766e"), ("Freelance", "income", "#15803d"),
+    ("Other income", "income", "#65a30d"), ("Housing", "expense", "#7c3aed"),
+    ("Food", "expense", "#ea580c"), ("Transport", "expense", "#0284c7"),
+    ("Health", "expense", "#db2777"), ("Leisure", "expense", "#d97706"),
+    ("Utilities", "expense", "#475569"), ("Education", "expense", "#4f46e5"),
 ]
 SEED = [
-    ("Nómina diciembre", "Nómina", "income", 245000, 1, "Transferencia"),
-    ("Proyecto freelance", "Freelance", "income", 42000, 12, "Transferencia"),
-    ("Alquiler", "Vivienda", "expense", 95000, 2, "Domiciliación"),
-    ("Supermercado semanal", "Alimentación", "expense", 8640, 5, "Tarjeta"),
-    ("Abono transporte", "Transporte", "expense", 5500, 3, "Tarjeta"),
-    ("Fibra y móvil", "Servicios", "expense", 4990, 8, "Domiciliación"),
-    ("Cena con amigos", "Ocio", "expense", 3850, 14, "Tarjeta"),
-    ("Curso de Python", "Educación", "expense", 7900, 18, "Tarjeta"),
-    ("Farmacia", "Salud", "expense", 2345, 20, "Tarjeta"),
+    ("December salary", "Salary", "income", 245000, 1, "Bank transfer"),
+    ("Freelance project", "Freelance", "income", 42000, 12, "Bank transfer"),
+    ("Rent", "Housing", "expense", 95000, 2, "Direct debit"),
+    ("Weekly groceries", "Food", "expense", 8640, 5, "Card"),
+    ("Transport pass", "Transport", "expense", 5500, 3, "Card"),
+    ("Fibre and mobile", "Utilities", "expense", 4990, 8, "Direct debit"),
+    ("Dinner with friends", "Leisure", "expense", 3850, 14, "Card"),
+    ("Python course", "Education", "expense", 7900, 18, "Card"),
+    ("Pharmacy", "Health", "expense", 2345, 20, "Card"),
 ]
-SEED_BUDGETS = {"Vivienda": 100000, "Alimentación": 40000, "Transporte": 8000,
-                "Ocio": 15000, "Servicios": 12000, "Educación": 10000}
+SEED_BUDGETS = {"Housing": 100000, "Food": 40000, "Transport": 8000,
+                "Leisure": 15000, "Utilities": 12000, "Education": 10000}
+PAYMENT_METHODS = ("Card", "Bank transfer", "Direct debit", "Cash")
 
 
 def euros(cents):
     sign = "-" if cents < 0 else ""
     cents = abs(int(cents))
-    return f"{sign}{cents // 100:,}".replace(",", ".") + f",{cents % 100:02d} €"
+    return f"{sign}€{cents // 100:,}.{cents % 100:02d}"
 
 
 def parse_amount(raw):
-    """Convierte '12,50' o '12.50' a céntimos enteros positivos."""
+    """Convert '12.50' or '12,50' to positive integer cents."""
     text = (raw or "").strip().replace("€", "").replace(" ", "")
     if not re.fullmatch(r"\d+([.,]\d{1,2})?", text):
-        raise ValueError("Introduce un importe válido, por ejemplo 24,90.")
+        raise ValueError("Enter a valid amount, for example 24.90.")
     try:
         cents = int((Decimal(text.replace(",", ".")) * 100).to_integral_value())
     except InvalidOperation:
-        raise ValueError("Introduce un importe válido, por ejemplo 24,90.")
+        raise ValueError("Enter a valid amount, for example 24.90.")
     if cents <= 0 or cents > 100_000_000:
-        raise ValueError("El importe debe estar entre 0,01 € y 1.000.000 €.")
+        raise ValueError("The amount must be between €0.01 and €1,000,000.")
     return cents
 
 
@@ -65,7 +66,7 @@ def valid_month(raw):
 
 
 TEMPLATES = {
-"base.html": """<!doctype html><html lang="es"><head><meta charset="utf-8">
+"base.html": """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}CuentaClara{% endblock %}</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f3;color:#17211b}
@@ -83,61 +84,61 @@ input,select,textarea{width:100%;margin-top:6px;padding:11px;border:1px solid #c
 .pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800}.pill.expense{background:#fff7ed;color:#c2410c}
 footer{padding:26px 5vw;color:#68776e;border-top:1px solid #dfe7e1}.muted{color:#68776e}.danger{background:#fef2f2;color:#b91c1c;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:700}
 </style></head><body><header><a class="logo" href="/">◐ Cuenta<span>Clara</span></a>
-<nav><a href="/">Panel</a><a href="/movimientos">Movimientos</a><a href="/presupuestos">Presupuestos</a><a href="/exportar.csv">Exportar CSV</a></nav>
-<a class="btn" href="/nuevo" style="margin-left:auto">+ Nuevo movimiento</a></header>
+<nav><a href="/">Dashboard</a><a href="/transactions">Transactions</a><a href="/budgets">Budgets</a><a href="/export.csv">Export CSV</a></nav>
+<a class="btn" href="/new" style="margin-left:auto">+ New transaction</a></header>
 <main>{% block content %}{% endblock %}</main>
-<footer>CuentaClara · Proyecto original de <strong>Wilmer Prada</strong>, Python Developer en Madrid · Datos de ejemplo ficticios</footer></body></html>""",
+<footer>CuentaClara · An original project by <strong>Wilmer Prada</strong>, Python Developer in Madrid · Fictional sample data</footer></body></html>""",
 "dashboard.html": """{% extends 'base.html' %}{% block content %}
-<h1>Tu dinero, claro.</h1><p class="sub">Resumen de {{ month }} calculado en el servidor desde SQLite.</p>
-<form class="filters card" method="get" style="margin-bottom:16px"><label>Mes<input type="month" name="mes" value="{{ month }}"></label><button class="btn">Ver mes</button></form>
+<h1>Your money, made clear.</h1><p class="sub">Summary for {{ month }}, calculated server-side from SQLite.</p>
+<form class="filters card" method="get" style="margin-bottom:16px"><label>Month<input type="month" name="month" value="{{ month }}"></label><button class="btn">View month</button></form>
 <section class="grid">
-<div class="card"><div class="k">Ingresos</div><div class="big pos">{{ income|euros }}</div></div>
-<div class="card"><div class="k">Gastos</div><div class="big neg">{{ expense|euros }}</div></div>
+<div class="card"><div class="k">Income</div><div class="big pos">{{ income|euros }}</div></div>
+<div class="card"><div class="k">Expenses</div><div class="big neg">{{ expense|euros }}</div></div>
 <div class="card"><div class="k">Balance</div><div class="big {{ 'pos' if balance>=0 else 'neg' }}">{{ balance|euros }}</div></div>
-<div class="card"><div class="k">Tasa de ahorro</div><div class="big">{{ savings_rate }}%</div><span class="muted">de tus ingresos</span></div></section>
-<section class="two"><div class="card"><h2>Gastos por categoría</h2>
+<div class="card"><div class="k">Savings rate</div><div class="big">{{ savings_rate }}%</div><span class="muted">of your income</span></div></section>
+<section class="two"><div class="card"><h2>Expenses by category</h2>
 {% for c in breakdown %}<div class="row"><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:{{c.color}}"></i> {{c.name}}</span><strong>{{c.total|euros}} · {{c.pct}}%</strong></div>
-<div class="bar" style="margin:7px 0 15px"><i style="width:{{c.pct}}%;background:{{c.color}}"></i></div>{% else %}<p class="muted">Sin gastos este mes.</p>{% endfor %}</div>
-<div class="card"><h2>Presupuestos</h2>{% for b in budgets %}<div class="row"><span>{{b.name}}</span><strong>{{b.spent|euros}} / {{b.limit_cents|euros}}</strong></div>
+<div class="bar" style="margin:7px 0 15px"><i style="width:{{c.pct}}%;background:{{c.color}}"></i></div>{% else %}<p class="muted">No expenses this month.</p>{% endfor %}</div>
+<div class="card"><h2>Budgets</h2>{% for b in budgets %}<div class="row"><span>{{b.name}}</span><strong>{{b.spent|euros}} / {{b.limit_cents|euros}}</strong></div>
 <div class="bar" style="margin:7px 0 15px"><i style="width:{{[b.pct,100]|min}}%;background:{{'#dc2626' if b.pct>100 else '#0f766e'}}"></i></div>
-{% if b.pct>100 %}<p class="neg">⚠ Presupuesto superado en {{(b.spent-b.limit_cents)|euros}}</p>{% endif %}{% else %}<p class="muted">Aún no hay presupuestos.</p>{% endfor %}
-<a href="/presupuestos">Gestionar presupuestos →</a></div></section>
-<section class="card" style="margin-top:16px"><div class="row"><h2>Movimientos recientes</h2><a href="/movimientos?mes={{month}}">Ver todos →</a></div>
-<table><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Importe</th></tr>
-{% for t in recent %}<tr><td>{{t.occurred_on}}</td><td>{{t.concept}}</td><td>{{t.category}}</td><td class="{{'pos' if t.kind=='income' else 'neg'}}"><strong>{{'+' if t.kind=='income' else '−'}}{{t.amount_cents|euros}}</strong></td></tr>{% else %}<tr><td colspan="4" class="muted">Sin movimientos.</td></tr>{% endfor %}</table></section>{% endblock %}""",
-"list.html": """{% extends 'base.html' %}{% block title %}Movimientos · CuentaClara{% endblock %}{% block content %}
-<h1>Movimientos</h1><p class="sub">{{ items|length }} resultado(s) · Ingresos {{income|euros}} · Gastos {{expense|euros}}</p>
-<form class="filters card" method="get" style="margin-bottom:16px"><label>Buscar<input name="q" value="{{q}}" placeholder="Concepto…"></label>
-<label>Mes<input type="month" name="mes" value="{{month}}"></label><label>Tipo<select name="tipo"><option value="">Todos</option><option value="income" {{'selected' if kind=='income'}}>Ingresos</option><option value="expense" {{'selected' if kind=='expense'}}>Gastos</option></select></label>
-<label>Categoría<select name="categoria"><option value="">Todas</option>{% for c in categories %}<option value="{{c.id}}" {{'selected' if category_id==c.id}}>{{c.name}}</option>{% endfor %}</select></label><button class="btn">Filtrar</button></form>
-<section class="card"><table><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Pago</th><th>Importe</th><th></th></tr>
+{% if b.pct>100 %}<p class="neg">⚠ Budget exceeded by {{(b.spent-b.limit_cents)|euros}}</p>{% endif %}{% else %}<p class="muted">No budgets yet.</p>{% endfor %}
+<a href="/budgets">Manage budgets →</a></div></section>
+<section class="card" style="margin-top:16px"><div class="row"><h2>Recent transactions</h2><a href="/transactions?month={{month}}">View all →</a></div>
+<table><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr>
+{% for t in recent %}<tr><td>{{t.occurred_on}}</td><td>{{t.concept}}</td><td>{{t.category}}</td><td class="{{'pos' if t.kind=='income' else 'neg'}}"><strong>{{'+' if t.kind=='income' else '−'}}{{t.amount_cents|euros}}</strong></td></tr>{% else %}<tr><td colspan="4" class="muted">No transactions.</td></tr>{% endfor %}</table></section>{% endblock %}""",
+"list.html": """{% extends 'base.html' %}{% block title %}Transactions · CuentaClara{% endblock %}{% block content %}
+<h1>Transactions</h1><p class="sub">{{ items|length }} result(s) · Income {{income|euros}} · Expenses {{expense|euros}}</p>
+<form class="filters card" method="get" style="margin-bottom:16px"><label>Search<input name="q" value="{{q}}" placeholder="Description…"></label>
+<label>Month<input type="month" name="month" value="{{month}}"></label><label>Type<select name="type"><option value="">All</option><option value="income" {{'selected' if kind=='income'}}>Income</option><option value="expense" {{'selected' if kind=='expense'}}>Expenses</option></select></label>
+<label>Category<select name="category"><option value="">All</option>{% for c in categories %}<option value="{{c.id}}" {{'selected' if category_id==c.id}}>{{c.name}}</option>{% endfor %}</select></label><button class="btn">Filter</button></form>
+<section class="card"><table><tr><th>Date</th><th>Description</th><th>Category</th><th>Payment</th><th>Amount</th><th></th></tr>
 {% for t in items %}<tr><td>{{t.occurred_on}}</td><td><strong>{{t.concept}}</strong>{% if t.notes %}<br><span class="muted">{{t.notes}}</span>{% endif %}</td><td><span class="pill {{t.kind}}">{{t.category}}</span></td><td>{{t.payment_method}}</td>
 <td class="{{'pos' if t.kind=='income' else 'neg'}}"><strong>{{'+' if t.kind=='income' else '−'}}{{t.amount_cents|euros}}</strong></td>
-<td><a href="/movimiento/{{t.id}}/editar">Editar</a> <form method="post" action="/movimiento/{{t.id}}/eliminar" style="display:inline" onsubmit="return confirm('¿Eliminar este movimiento?')"><button class="danger">Eliminar</button></form></td></tr>
-{% else %}<tr><td colspan="6" class="muted">Ningún movimiento coincide con los filtros.</td></tr>{% endfor %}</table></section>{% endblock %}""",
+<td><a href="/transaction/{{t.id}}/edit">Edit</a> <form method="post" action="/transaction/{{t.id}}/delete" style="display:inline" onsubmit="return confirm('Delete this transaction?')"><button class="danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No transactions match these filters.</td></tr>{% endfor %}</table></section>{% endblock %}""",
 "form.html": """{% extends 'base.html' %}{% block title %}{{heading}} · CuentaClara{% endblock %}{% block content %}
-<h1>{{heading}}</h1><p class="sub">El importe se guarda en céntimos exactos.</p>
+<h1>{{heading}}</h1><p class="sub">The amount is stored in exact cents.</p>
 {% if error %}<div class="error">{{error}}</div>{% endif %}
 <form class="entry card" method="post" style="max-width:680px">
-<label>Concepto<input name="concept" required maxlength="90" value="{{values.get('concept','')}}" placeholder="Ej.: Supermercado"></label>
-<label>Tipo<select name="kind" id="kind"><option value="expense" {{'selected' if values.get('kind')=='expense'}}>Gasto</option><option value="income" {{'selected' if values.get('kind')=='income'}}>Ingreso</option></select></label>
-<label>Categoría<select name="category_id" required>{% for c in categories %}<option value="{{c.id}}" data-kind="{{c.kind}}" {{'selected' if values.get('category_id')|string==c.id|string}}>{{c.name}}</option>{% endfor %}</select></label>
-<label>Importe (€)<input name="amount" required inputmode="decimal" value="{{values.get('amount','')}}" placeholder="24,90"></label>
-<label>Fecha<input type="date" name="occurred_on" required value="{{values.get('occurred_on', today)}}"></label>
-<label>Método de pago<select name="payment_method">{% for m in ['Tarjeta','Transferencia','Domiciliación','Efectivo'] %}<option {{'selected' if values.get('payment_method')==m}}>{{m}}</option>{% endfor %}</select></label>
-<label>Notas<textarea name="notes" maxlength="240" rows="3">{{values.get('notes','')}}</textarea></label>
-<div><button class="btn">Guardar movimiento</button> <a class="btn light" href="/movimientos">Cancelar</a></div></form>
+<label>Description<input name="concept" required maxlength="90" value="{{values.get('concept','')}}" placeholder="E.g. Groceries"></label>
+<label>Type<select name="kind" id="kind"><option value="expense" {{'selected' if values.get('kind')=='expense'}}>Expense</option><option value="income" {{'selected' if values.get('kind')=='income'}}>Income</option></select></label>
+<label>Category<select name="category_id" required>{% for c in categories %}<option value="{{c.id}}" data-kind="{{c.kind}}" {{'selected' if values.get('category_id')|string==c.id|string}}>{{c.name}}</option>{% endfor %}</select></label>
+<label>Amount (€)<input name="amount" required inputmode="decimal" value="{{values.get('amount','')}}" placeholder="24.90"></label>
+<label>Date<input type="date" name="occurred_on" required value="{{values.get('occurred_on', today)}}"></label>
+<label>Payment method<select name="payment_method">{% for m in payment_methods %}<option {{'selected' if values.get('payment_method')==m}}>{{m}}</option>{% endfor %}</select></label>
+<label>Notes<textarea name="notes" maxlength="240" rows="3">{{values.get('notes','')}}</textarea></label>
+<div><button class="btn">Save transaction</button> <a class="btn light" href="/transactions">Cancel</a></div></form>
 <script>const k=document.getElementById('kind'),c=document.querySelector('[name=category_id]');function sync(){let first=null;[...c.options].forEach(o=>{o.hidden=o.dataset.kind!==k.value;if(!o.hidden&&!first)first=o});if(c.selectedOptions[0]?.hidden&&first)c.value=first.value}k.onchange=sync;sync()</script>{% endblock %}""",
-"budgets.html": """{% extends 'base.html' %}{% block title %}Presupuestos · CuentaClara{% endblock %}{% block content %}
-<h1>Presupuestos</h1><p class="sub">Límites mensuales por categoría de gasto para {{month}}.</p>
+"budgets.html": """{% extends 'base.html' %}{% block title %}Budgets · CuentaClara{% endblock %}{% block content %}
+<h1>Budgets</h1><p class="sub">Monthly spending limits by expense category for {{month}}.</p>
 {% if error %}<div class="error">{{error}}</div>{% endif %}
-<form class="filters card" method="get" style="margin-bottom:16px"><label>Mes<input type="month" name="mes" value="{{month}}"></label><button class="btn">Ver mes</button></form>
+<form class="filters card" method="get" style="margin-bottom:16px"><label>Month<input type="month" name="month" value="{{month}}"></label><button class="btn">View month</button></form>
 <form class="filters card" method="post" style="margin-bottom:16px"><input type="hidden" name="month" value="{{month}}">
-<label>Categoría<select name="category_id">{% for c in categories %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}</select></label>
-<label>Límite (€)<input name="amount" required inputmode="decimal" placeholder="300,00"></label><button class="btn">Guardar presupuesto</button></form>
-<section class="card">{% for b in budgets %}<div class="row"><span><strong>{{b.name}}</strong></span><span>{{b.spent|euros}} de {{b.limit_cents|euros}} · {{b.pct}}%</span></div>
-<div class="bar" style="margin:7px 0 16px"><i style="width:{{[b.pct,100]|min}}%;background:{{'#dc2626' if b.pct>100 else '#0f766e'}}"></i></div>{% else %}<p class="muted">Sin presupuestos para este mes.</p>{% endfor %}</section>{% endblock %}""",
-"404.html": """{% extends 'base.html' %}{% block content %}<h1>404</h1><p class="sub">Esta página no existe en tu contabilidad.</p><a class="btn" href="/">Volver al panel</a>{% endblock %}""",
+<label>Category<select name="category_id">{% for c in categories %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}</select></label>
+<label>Limit (€)<input name="amount" required inputmode="decimal" placeholder="300.00"></label><button class="btn">Save budget</button></form>
+<section class="card">{% for b in budgets %}<div class="row"><span><strong>{{b.name}}</strong></span><span>{{b.spent|euros}} of {{b.limit_cents|euros}} · {{b.pct}}%</span></div>
+<div class="bar" style="margin:7px 0 16px"><i style="width:{{[b.pct,100]|min}}%;background:{{'#dc2626' if b.pct>100 else '#0f766e'}}"></i></div>{% else %}<p class="muted">No budgets for this month.</p>{% endfor %}</section>{% endblock %}""",
+"404.html": """{% extends 'base.html' %}{% block content %}<h1>404</h1><p class="sub">This page does not exist in your accounts.</p><a class="btn" href="/">Back to the dashboard</a>{% endblock %}""",
 }
 
 
@@ -217,7 +218,7 @@ def create_app(db_path=None):
 
     @app.route("/")
     def dashboard():
-        month = valid_month(request.args.get("mes"))
+        month = valid_month(request.args.get("month"))
         income, expense, balance = summary(month)
         rows = db().execute("""SELECT c.name,c.color,SUM(t.amount_cents) total
           FROM transactions t JOIN categories c ON c.id=t.category_id
@@ -232,12 +233,12 @@ def create_app(db_path=None):
                                balance=balance, savings_rate=rate, breakdown=breakdown,
                                budgets=budget_rows(month), recent=recent)
 
-    @app.route("/movimientos")
+    @app.route("/transactions")
     def transactions():
-        month = valid_month(request.args.get("mes"))
+        month = valid_month(request.args.get("month"))
         q = request.args.get("q", "").strip()
-        kind = request.args.get("tipo", "")
-        category_id = request.args.get("categoria", type=int)
+        kind = request.args.get("type", "")
+        category_id = request.args.get("category", type=int)
         sql = """SELECT t.*,c.name category FROM transactions t
                  JOIN categories c ON c.id=t.category_id
                  WHERE substr(t.occurred_on,1,7)=?"""
@@ -259,22 +260,22 @@ def create_app(db_path=None):
         values = {k: request.form.get(k, "").strip() for k in
                   ("concept", "kind", "category_id", "amount", "occurred_on", "payment_method", "notes")}
         if not 2 <= len(values["concept"]) <= 90:
-            raise ValueError("El concepto debe tener entre 2 y 90 caracteres.")
+            raise ValueError("The description must be between 2 and 90 characters.")
         if values["kind"] not in ("income", "expense"):
-            raise ValueError("Selecciona un tipo válido.")
+            raise ValueError("Select a valid type.")
         category = db().execute("SELECT * FROM categories WHERE id=?",
                                 (values["category_id"],)).fetchone()
         if not category or category["kind"] != values["kind"]:
-            raise ValueError("La categoría no corresponde al tipo seleccionado.")
+            raise ValueError("The category does not match the selected type.")
         try:
             occurred = date.fromisoformat(values["occurred_on"])
         except ValueError:
-            raise ValueError("Introduce una fecha válida.")
-        if values["payment_method"] not in ("Tarjeta", "Transferencia", "Domiciliación", "Efectivo"):
-            raise ValueError("Selecciona un método de pago válido.")
+            raise ValueError("Enter a valid date.")
+        if values["payment_method"] not in PAYMENT_METHODS:
+            raise ValueError("Select a valid payment method.")
         return values, parse_amount(values["amount"]), occurred.isoformat()
 
-    @app.route("/nuevo", methods=["GET", "POST"])
+    @app.route("/new", methods=["GET", "POST"])
     def new_transaction():
         values, error = {}, None
         if request.method == "POST":
@@ -285,19 +286,20 @@ def create_app(db_path=None):
                   VALUES(?,?,?,?,?,?,?)""", (values["concept"], values["category_id"],
                   values["kind"], cents, occurred, values["payment_method"], values["notes"]))
                 db().commit()
-                return redirect(url_for("transactions", mes=occurred[:7]))
+                return redirect(url_for("transactions", month=occurred[:7]))
             except ValueError as exc:
                 values = dict(request.form); error = str(exc)
-        return render_template("form.html", heading="Nuevo movimiento", values=values,
-                               categories=categories(), error=error, today=date.today().isoformat())
+        return render_template("form.html", heading="New transaction", values=values,
+                               categories=categories(), error=error,
+                               payment_methods=PAYMENT_METHODS, today=date.today().isoformat())
 
-    @app.route("/movimiento/<int:item_id>/editar", methods=["GET", "POST"])
+    @app.route("/transaction/<int:item_id>/edit", methods=["GET", "POST"])
     def edit_transaction(item_id):
         item = db().execute("SELECT * FROM transactions WHERE id=?", (item_id,)).fetchone()
         if not item:
             abort(404)
         values = dict(item)
-        values["amount"] = f"{item['amount_cents'] / 100:.2f}".replace(".", ",")
+        values["amount"] = f"{item['amount_cents'] / 100:.2f}"
         error = None
         if request.method == "POST":
             try:
@@ -307,59 +309,60 @@ def create_app(db_path=None):
                   (values["concept"], values["category_id"], values["kind"], cents,
                    occurred, values["payment_method"], values["notes"], item_id))
                 db().commit()
-                return redirect(url_for("transactions", mes=occurred[:7]))
+                return redirect(url_for("transactions", month=occurred[:7]))
             except ValueError as exc:
                 values = dict(request.form); error = str(exc)
-        return render_template("form.html", heading="Editar movimiento", values=values,
-                               categories=categories(), error=error, today=date.today().isoformat())
+        return render_template("form.html", heading="Edit transaction", values=values,
+                               categories=categories(), error=error,
+                               payment_methods=PAYMENT_METHODS, today=date.today().isoformat())
 
-    @app.route("/movimiento/<int:item_id>/eliminar", methods=["POST"])
+    @app.route("/transaction/<int:item_id>/delete", methods=["POST"])
     def delete_transaction(item_id):
         item = db().execute("SELECT occurred_on FROM transactions WHERE id=?", (item_id,)).fetchone()
         if not item:
             abort(404)
         db().execute("DELETE FROM transactions WHERE id=?", (item_id,))
         db().commit()
-        return redirect(url_for("transactions", mes=item["occurred_on"][:7]))
+        return redirect(url_for("transactions", month=item["occurred_on"][:7]))
 
-    @app.route("/presupuestos", methods=["GET", "POST"])
+    @app.route("/budgets", methods=["GET", "POST"])
     def budgets():
-        month = valid_month(request.values.get("mes") or request.values.get("month"))
+        month = valid_month(request.values.get("month"))
         error = None
         if request.method == "POST":
             try:
                 category = db().execute("SELECT * FROM categories WHERE id=? AND kind='expense'",
                                         (request.form.get("category_id"),)).fetchone()
                 if not category:
-                    raise ValueError("Selecciona una categoría de gasto válida.")
+                    raise ValueError("Select a valid expense category.")
                 cents = parse_amount(request.form.get("amount"))
                 db().execute("""INSERT INTO budgets(category_id,month,limit_cents) VALUES(?,?,?)
                   ON CONFLICT(category_id,month) DO UPDATE SET limit_cents=excluded.limit_cents""",
                   (category["id"], month, cents))
                 db().commit()
-                return redirect(url_for("budgets", mes=month))
+                return redirect(url_for("budgets", month=month))
             except ValueError as exc:
                 error = str(exc)
         return render_template("budgets.html", month=month, budgets=budget_rows(month),
                                categories=categories("expense"), error=error)
 
-    @app.route("/exportar.csv")
+    @app.route("/export.csv")
     def export_csv():
-        month = valid_month(request.args.get("mes"))
+        month = valid_month(request.args.get("month"))
         rows = db().execute("""SELECT t.occurred_on,t.concept,c.name,t.kind,
           t.amount_cents,t.payment_method,t.notes FROM transactions t
           JOIN categories c ON c.id=t.category_id WHERE substr(t.occurred_on,1,7)=?
           ORDER BY t.occurred_on,t.id""", (month,)).fetchall()
-        output = io.StringIO(); writer = csv.writer(output, delimiter=";")
-        writer.writerow(["fecha", "concepto", "categoria", "tipo", "importe_eur", "pago", "notas"])
+        output = io.StringIO(); writer = csv.writer(output)
+        writer.writerow(["date", "description", "category", "type", "amount_eur", "payment_method", "notes"])
         for r in rows:
             writer.writerow([r[0], r[1], r[2], r[3], f"{r[4] / 100:.2f}", r[5], r[6]])
-        return Response("\ufeff" + output.getvalue(), mimetype="text/csv",
+        return Response(output.getvalue(), mimetype="text/csv",
                         headers={"Content-Disposition": f"attachment; filename=cuentaclara-{month}.csv"})
 
-    @app.route("/api/resumen")
+    @app.route("/api/summary")
     def api_summary():
-        month = valid_month(request.args.get("mes"))
+        month = valid_month(request.args.get("month"))
         income, expense, balance = summary(month)
         return jsonify(month=month, income_cents=income, expense_cents=expense,
                        balance_cents=balance, currency="EUR",
