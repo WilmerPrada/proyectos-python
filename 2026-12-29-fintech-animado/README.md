@@ -6,6 +6,10 @@
 
 A complete, original and fictional fintech website by **Wilmer Prada**: a large hero with a CSS-drawn phone, floating cards, smooth scroll animations, clean sections and rounded buttons — the visual language of modern fintech, with an invented brand, palette, copy and figures. No real brand, logo, text or code was copied. The site is in English with an **ES/EN button** that translates the whole interface into Spanish.
 
+## ▶ Live demo
+
+https://wilmerprada.github.io/proyectos-web/demos/2026-12-29-fintech-animado/
+
 ## ✨ About this design
 
 - **Concept:** Velora is a calm, confident money app for travellers and everyday savers. Ink, violet, coral and mint on soft off-white; oversized display typography and generous white space.
