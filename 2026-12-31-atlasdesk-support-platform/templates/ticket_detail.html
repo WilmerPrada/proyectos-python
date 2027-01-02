@@ -7,7 +7,7 @@
 {% for c in comments %}<div class="comment"><strong>{{c.author}}</strong> <small>{{c.created_at|replace("T"," ")}}</small><p>{{c.body}}</p></div>
 {% else %}<p data-en="No replies yet." data-es="Aún no hay respuestas.">No replies yet.</p>{% endfor %}
 <form method="post" class="mt-3"><input type="hidden" name="action" value="comment">
-<textarea class="form-control" name="body" rows="3" placeholder="Write a reply…" required></textarea>
+<textarea class="form-control" name="body" rows="3" placeholder="Write a reply…" data-ph-en="Write a reply…" data-ph-es="Escribe una respuesta…" required></textarea>
 <button class="btn btn-accent mt-2" data-en="Add reply" data-es="Añadir respuesta">Add reply</button></form></div>
 <div class="col-lg-4"><div class="form-card"><h2 class="h5">Status</h2><p><span class="badge priority-{{ticket.priority|lower}}">{{ticket.priority}}</span>
 <span class="badge text-bg-secondary">{{ticket.status}}</span></p>

@@ -6,6 +6,12 @@
 
 A complete, fictional help-desk platform built with **Python, Flask, SQLite, Jinja2 and Bootstrap 5**. It shows real backend logic: a live dashboard, a searchable ticket queue, server-side validation, priority-based SLA calculation, agent assignment, status updates and threaded replies.
 
+## ▶ Live demo
+
+https://wilmerprada.github.io/proyectos-web/demos/2026-12-31-atlasdesk-support-platform/
+
+The static demo mirrors this app page by page: dashboard, ticket queue with search and filters, new-ticket form with SLA preview, agents, help & SLA, one detail page per ticket with replies, and a custom 404. Every menu, button, card and footer link leads to a real page or section, in English by default with a working ES/EN toggle.
+
 ## ✨ Features
 
 - Dashboard with live totals, open / in-progress counts and overdue-SLA detection
