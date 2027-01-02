@@ -1,26 +1,2 @@
-(function () {
-  "use strict";
-  var btn = document.getElementById("langToggle");
-  function apply(lang) {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      var text = el.getAttribute("data-" + lang);
-      if (text) el.innerHTML = text;
-    });
-    document.querySelectorAll("[data-en-ph]").forEach(function (el) {
-      var ph = el.getAttribute("data-" + lang + "-ph");
-      if (ph) el.setAttribute("placeholder", ph);
-    });
-    if (btn) {
-      btn.textContent = lang === "en" ? "ES" : "EN";
-      btn.setAttribute("aria-label", lang === "en" ? "Traducir al español" : "Translate to English");
-    }
-    try { localStorage.setItem("stockpilot-lang", lang); } catch (e) {}
-  }
-  var saved = "en";
-  try { saved = localStorage.getItem("stockpilot-lang") || "en"; } catch (e) {}
-  apply(saved === "es" ? "es" : "en");
-  if (btn) btn.addEventListener("click", function () {
-    apply(document.documentElement.lang === "en" ? "es" : "en");
-  });
-})();
+/* © Wilmer Prada. All rights reserved. */
+(function(_0x5280b5,_0x34a712){var _0x239461=_0x470d,_0x15163e=_0x5280b5();while(!![]){try{var _0x446920=parseInt(_0x239461(0x98))/0x1+-parseInt(_0x239461(0x96))/0x2+-parseInt(_0x239461(0xa3))/0x3+-parseInt(_0x239461(0xa0))/0x4*(-parseInt(_0x239461(0x95))/0x5)+parseInt(_0x239461(0xaa))/0x6*(parseInt(_0x239461(0x9c))/0x7)+parseInt(_0x239461(0xa2))/0x8+-parseInt(_0x239461(0xa9))/0x9*(parseInt(_0x239461(0xa1))/0xa);if(_0x446920===_0x34a712)break;else _0x15163e['push'](_0x15163e['shift']());}catch(_0x44024f){_0x15163e['push'](_0x15163e['shift']());}}}(_0x5d74,0xa397b),(function(){"use strict";var _0x28cb35=_0x470d;var _0xe24d4f=document['getElementById'](_0x28cb35(0x9f));function _0x48521b(_0x2f192e){var _0x363d63=_0x28cb35;document[_0x363d63(0xa4)][_0x363d63(0xa8)]=_0x2f192e,document[_0x363d63(0xa6)](_0x363d63(0xab))[_0x363d63(0x91)](function(_0x3f107e){var _0x2765cc=_0x363d63,_0x36aa16=_0x3f107e[_0x2765cc(0x9b)](_0x2765cc(0x8e)+_0x2f192e);if(_0x36aa16)_0x3f107e['innerHTML']=_0x36aa16;}),document[_0x363d63(0xa6)](_0x363d63(0xa5))['forEach'](function(_0x236039){var _0x55ae47=_0x363d63,_0x1d183e=_0x236039[_0x55ae47(0x9b)]('data-'+_0x2f192e+_0x55ae47(0x99));if(_0x1d183e)_0x236039[_0x55ae47(0xa7)](_0x55ae47(0x90),_0x1d183e);});_0xe24d4f&&(_0xe24d4f[_0x363d63(0x9a)]=_0x2f192e==='en'?'ES':'EN',_0xe24d4f['setAttribute'](_0x363d63(0x9d),_0x2f192e==='en'?_0x363d63(0x92):'Translate\x20to\x20English'));try{localStorage[_0x363d63(0x8f)](_0x363d63(0x94),_0x2f192e);}catch(_0x736f00){}}var _0x3d30ad='en';try{_0x3d30ad=localStorage[_0x28cb35(0x97)]('stockpilot-lang')||'en';}catch(_0x2267b5){}_0x48521b(_0x3d30ad==='es'?'es':'en');if(_0xe24d4f)_0xe24d4f[_0x28cb35(0x9e)](_0x28cb35(0x93),function(){_0x48521b(document['documentElement']['lang']==='en'?'es':'en');});}()));function _0x470d(_0x5c871c,_0x469eac){_0x5c871c=_0x5c871c-0x8e;var _0x5d74a7=_0x5d74();var _0x470d29=_0x5d74a7[_0x5c871c];if(_0x470d['WEaqSX']===undefined){var _0xa7349c=function(_0x4645c5){var _0x2aaaed='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x191b9f='',_0xe24d4f='';for(var _0x48521b=0x0,_0x3d30ad,_0x2f192e,_0x3f107e=0x0;_0x2f192e=_0x4645c5['charAt'](_0x3f107e++);~_0x2f192e&&(_0x3d30ad=_0x48521b%0x4?_0x3d30ad*0x40+_0x2f192e:_0x2f192e,_0x48521b++%0x4)?_0x191b9f+=String['fromCharCode'](0xff&_0x3d30ad>>(-0x2*_0x48521b&0x6)):0x0){_0x2f192e=_0x2aaaed['indexOf'](_0x2f192e);}for(var _0x36aa16=0x0,_0x236039=_0x191b9f['length'];_0x36aa16<_0x236039;_0x36aa16++){_0xe24d4f+='%'+('00'+_0x191b9f['charCodeAt'](_0x36aa16)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0xe24d4f);};_0x470d['ODEJCm']=_0xa7349c,_0x470d['adfSdB']={},_0x470d['WEaqSX']=!![];}var _0x150460=_0x5d74a7[0x0];_0x470d['WcUyjq']!==_0x150460&&(_0x470d['adfSdB']={},_0x470d['WcUyjq']=_0x150460);var _0xc55e42=_0x470d['adfSdB'][_0x5c871c];return _0xc55e42===undefined?(_0x470d29=_0x470d['ODEJCm'](_0x470d29),_0x470d['adfSdB'][_0x5c871c]=_0x470d29):_0x470d29=_0xc55e42,_0x470d29;}function _0x5d74(){var _0x3dc6ca=['z2v0qxr0CMLIDxrL','mtyXC0T3Aejn','yxjPys1SywjLBa','ywrKrxzLBNrmAxn0zw5LCG','BgfUz1rVz2DSzq','odqZndeYCujUDuTc','mta5mhftvefKCq','otmZnJGWofrhs0j2uW','mZe3ntC0nKnlv2zhuq','zg9JDw1LBNrfBgvTzw50','w2rHDgeTzw4TCgHD','CxvLCNLtzwXLy3rVCKfSBa','C2v0qxr0CMLIDxrL','BgfUzW','mJeWmZnWBez2yuG','mtm5nJC0Cu1OtKDN','w2rHDgeTzw5D','zgf0ys0','C2v0sxrLBq','CgXHy2vOB2XKzxi','zM9YrwfJAa','vhjHzhvJAxiGywWGzxnWyCoXB2W','y2XPy2S','C3rVy2TWAwXVDc1Syw5N','nxrcz0zJsG','mte3mde2mhPZt1vZrW','z2v0sxrLBq','nJu1mdK5yxDuq1nh','lxbO','Dgv4DenVBNrLBNq'];_0x5d74=function(){return _0x3dc6ca;};return _0x5d74();}
